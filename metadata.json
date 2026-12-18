@@ -1,0 +1,6 @@
+{
+  "name": "PickupMe Laundry",
+  "description": "Layanan laundry antar-jemput modern khusus wilayah Malang Kota, Jawa Timur. Laundry Made Easy, Delivered to You.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
