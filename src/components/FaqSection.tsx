@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { siteConfig } from '../config/siteConfig';
+import { useTranslation } from '../contexts/LanguageContext';
 import { RevealOnScroll } from './RevealOnScroll';
 
 export function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>(siteConfig.faqs[0].id);
+  const { t } = useTranslation();
+  const [openId, setOpenId] = useState<string | null>(t.faq.items[0]?.id ?? null);
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -14,17 +15,15 @@ export function FaqSection() {
     <section id="faq" className="bg-[#F7F6F8] py-20 lg:py-24 scroll-mt-20">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <RevealOnScroll className="text-center">
-          <p className="text-xs font-bold tracking-wide text-[#5C3D68]">
-            Need a quick answer?
-          </p>
+          <p className="text-xs font-bold tracking-wide text-[#5C3D68]">{t.faq.eyebrow}</p>
           <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
-            Frequently Asked Questions
+            {t.faq.title}
           </h2>
         </RevealOnScroll>
 
         <RevealOnScroll className="mt-12" delayMs={80}>
           <div className="divide-y divide-[#32143F]/12 border-t border-b border-[#32143F]/12">
-            {siteConfig.faqs.map((faq) => {
+            {t.faq.items.map((faq) => {
               const isOpen = openId === faq.id;
               return (
                 <div key={faq.id}>
@@ -44,11 +43,7 @@ export function FaqSection() {
                     />
                   </button>
 
-                  <div
-                    id={`${faq.id}-panel`}
-                    data-open={isOpen}
-                    className="accordion-panel"
-                  >
+                  <div id={`${faq.id}-panel`} data-open={isOpen} className="accordion-panel">
                     <div className="accordion-inner">
                       <p className="pb-5 pr-8 text-sm sm:text-base leading-relaxed text-[#5C3D68]">
                         {faq.answer}

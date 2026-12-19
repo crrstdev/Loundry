@@ -17,6 +17,7 @@ export type SelectedServiceDistrict = MalangKotaDistrict | typeof OUTSIDE_AREA_O
 
 export interface AreaValidationResult {
   valid: boolean;
+  code?: 'OUTSIDE_AREA' | 'MISSING_DISTRICT';
   message: string;
 }
 
@@ -197,6 +198,7 @@ export function validateMalangKotaArea(params: {
   if (selectedDistrict === OUTSIDE_AREA_OPTION) {
     return {
       valid: false,
+      code: 'OUTSIDE_AREA',
       message: OUTSIDE_AREA_ERROR_MESSAGE,
     };
   }
@@ -204,6 +206,7 @@ export function validateMalangKotaArea(params: {
   if (hasOutsideMalangKotaKeyword(pickupAddress) || hasOutsideMalangKotaKeyword(deliveryAddress)) {
     return {
       valid: false,
+      code: 'OUTSIDE_AREA',
       message: OUTSIDE_AREA_ERROR_MESSAGE,
     };
   }
@@ -211,6 +214,7 @@ export function validateMalangKotaArea(params: {
   if (!isValidMalangKotaDistrict(selectedDistrict)) {
     return {
       valid: false,
+      code: 'MISSING_DISTRICT',
       message: 'Pilih kecamatan wilayah Malang Kota terlebih dahulu.',
     };
   }

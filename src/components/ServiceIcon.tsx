@@ -1,4 +1,4 @@
-import { Flame, Package, Shirt, Sparkles, Zap } from 'lucide-react';
+import { BedDouble, Flame, Layers, Package, Shirt, Sparkles, Zap } from 'lucide-react';
 import type { ServiceIconKey } from '../config/siteConfig';
 
 interface ServiceIconProps {
@@ -17,6 +17,10 @@ export function ServiceIcon({ icon, className = 'h-5 w-5' }: ServiceIconProps) {
     case 'setrika-saja':
       return <Flame className={className} aria-hidden="true" />;
     case 'bed-cover':
+      return <BedDouble className={className} aria-hidden="true" />;
+    case 'sprei':
+      return <Layers className={className} aria-hidden="true" />;
+    case 'satuan':
       return <Package className={className} aria-hidden="true" />;
   }
 }

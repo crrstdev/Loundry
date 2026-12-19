@@ -1,46 +1,32 @@
 import type { AppRoute } from '../components/Header';
 import { siteConfig } from '../config/siteConfig';
+import type { SupportedLanguage, TranslationDict } from '../contexts/LanguageContext';
 
-interface PageSeoMeta {
-  title: string;
-  description: string;
+function getRouteSeo(route: AppRoute, dict: TranslationDict) {
+  switch (route) {
+    case '/about-us':
+      return dict.seo.about;
+    case '/contact':
+      return dict.seo.contact;
+    case '/booking':
+      return dict.seo.booking;
+    case '/privacy-policy':
+      return dict.seo.privacy;
+    case '/terms-conditions':
+      return dict.seo.terms;
+    case '/':
+    default:
+      return dict.seo.home;
+  }
 }
 
-const ROUTE_SEO_MAP: Record<AppRoute, PageSeoMeta> = {
-  '/': {
-    title: 'PickupMe Laundry – Laundry Antar Jemput Malang Kota',
-    description:
-      'PickupMe Laundry Malang: layanan laundry pickup delivery modern khusus wilayah Malang Kota. Dijemput, dicuci bersih, diantar wangi ke depan pintu Anda.',
-  },
-  '/about-us': {
-    title: 'About Us – PickupMe Laundry Malang Kota',
-    description:
-      'More than laundry. More time for life. Kenali cerita, misi, dan komitmen PickupMe Laundry melayani masyarakat Malang Kota.',
-  },
-  '/contact': {
-    title: 'Contact Us – PickupMe Laundry Malang Kota',
-    description:
-      'Hubungi PickupMe Laundry melalui WhatsApp, Instagram @pickupmelaundry.mlg, atau kunjungi area layanan Malang Kota kami.',
-  },
-  '/booking': {
-    title: 'Book Your Pickup – PickupMe Laundry Malang',
-    description:
-      'Jadwalkan penjemputan laundry antar-jemput khusus wilayah Malang Kota dengan konfirmasi cepat langsung ke WhatsApp resmi PickupMe Laundry.',
-  },
-  '/privacy-policy': {
-    title: 'Privacy Policy – PickupMe Laundry',
-    description:
-      'Kebijakan privasi pengelolaan data pemesanan layanan antar-jemput PickupMe Laundry di Malang Kota.',
-  },
-  '/terms-conditions': {
-    title: 'Terms & Conditions – PickupMe Laundry',
-    description:
-      'Syarat dan ketentuan layanan penjemputan, pencucian, dan pengantaran PickupMe Laundry di Malang Kota.',
-  },
-};
-
-export function applyRouteSeo(route: AppRoute): void {
-  const meta = ROUTE_SEO_MAP[route] ?? ROUTE_SEO_MAP['/'];
+export function applyRouteSeo(
+  route: AppRoute,
+  language: SupportedLanguage,
+  dict: TranslationDict
+): void {
+  const meta = getRouteSeo(route, dict);
+  document.documentElement.lang = language;
   document.title = meta.title;
 
   const setMeta = (selector: string, content: string) => {
@@ -51,6 +37,7 @@ export function applyRouteSeo(route: AppRoute): void {
   setMeta('meta[name="description"]', meta.description);
   setMeta('meta[property="og:title"]', meta.title);
   setMeta('meta[property="og:description"]', meta.description);
+  setMeta('meta[property="og:locale"]', language === 'en' ? 'en_US' : 'id_ID');
   setMeta('meta[name="twitter:title"]', meta.title);
   setMeta('meta[name="twitter:description"]', meta.description);
 
@@ -62,6 +49,22 @@ export function applyRouteSeo(route: AppRoute): void {
     canonical.setAttribute('href', canonicalUrl);
   }
 
+  // Ensure dynamic hreflang alternates exist for id, en, and x-default
+  const setAlternateLink = (hreflang: string, href: string) => {
+    let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', hreflang);
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', href);
+  };
+
+  setAlternateLink('id', canonicalUrl);
+  setAlternateLink('en', `${canonicalUrl}${canonicalUrl.includes('?') ? '&' : '?'}lang=en`);
+  setAlternateLink('x-default', canonicalUrl);
+
   const ldScript = document.querySelector('script[type="application/ld+json"]');
   if (ldScript) {
     ldScript.textContent = JSON.stringify({
@@ -69,6 +72,7 @@ export function applyRouteSeo(route: AppRoute): void {
       '@type': 'LocalBusiness',
       name: siteConfig.brandName,
       url: canonicalUrl,
+      inLanguage: language,
       telephone: `+${siteConfig.whatsapp.number}`,
       sameAs: [siteConfig.social.instagramUrl],
       description: meta.description,

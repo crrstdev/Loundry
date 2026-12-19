@@ -1,5 +1,6 @@
 import { ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { useTranslation } from '../contexts/LanguageContext';
 import { BrandMark } from './BrandMark';
 import type { AppRoute } from './Header';
 
@@ -8,6 +9,8 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const { t, formatText } = useTranslation();
+
   const handleRoute = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
     e.preventDefault();
     onNavigate(path);
@@ -38,18 +41,17 @@ export function Footer({ onNavigate }: FooterProps) {
               <span>{siteConfig.brandName}</span>
             </a>
             <p className="mt-4 font-display text-2xl font-bold tracking-tight text-[#DCCCF5]">
-              {siteConfig.tagline}
+              {t.common.tagline}
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/75">
-              Layanan laundry antar-jemput modern khusus wilayah {siteConfig.serviceAreaLabel}.
-              Praktis, bersih, dan tepat waktu.
+              {t.footer.description}
             </p>
             <a
               href="/booking"
               onClick={(e) => handleRoute(e, '/booking')}
               className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FFC3A5] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#32143F] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#ffb48f]"
             >
-              <span>Book Your Pickup</span>
+              <span>{t.footer.cta}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
@@ -57,32 +59,32 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Quick Links */}
           <div className="md:col-span-2">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#DCCCF5]">
-              Quick Links
+              {t.footer.quickLinksTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               <li>
                 <a href="/" onClick={(e) => handleRoute(e, '/')} className="hover:text-white transition-colors">
-                  Home
+                  {t.nav.home}
                 </a>
               </li>
               <li>
                 <a href="/#how-it-works" onClick={(e) => handleHash(e, 'how-it-works')} className="hover:text-white transition-colors">
-                  How It Works
+                  {t.nav.howItWorks}
                 </a>
               </li>
               <li>
                 <a href="/#pricing" onClick={(e) => handleHash(e, 'pricing')} className="hover:text-white transition-colors">
-                  Pricing
+                  {t.nav.pricing}
                 </a>
               </li>
               <li>
                 <a href="/about-us" onClick={(e) => handleRoute(e, '/about-us')} className="hover:text-white transition-colors">
-                  About Us
+                  {t.nav.about}
                 </a>
               </li>
               <li>
                 <a href="/contact" onClick={(e) => handleRoute(e, '/contact')} className="hover:text-white transition-colors">
-                  Contact Us
+                  {t.nav.contact}
                 </a>
               </li>
             </ul>
@@ -91,7 +93,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Our Services */}
           <div className="md:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#DCCCF5]">
-              Our Services
+              {t.footer.servicesTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               {siteConfig.services.map((service) => (
@@ -101,7 +103,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     onClick={(e) => handleServiceBook(e, service.id)}
                     className="hover:text-white transition-colors"
                   >
-                    {service.name}
+                    {t.services[service.id].name}
                   </a>
                 </li>
               ))}
@@ -111,7 +113,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Connect */}
           <div className="md:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#DCCCF5]">
-              Connect
+              {t.footer.connectTitle}
             </h3>
             <div className="mt-4 space-y-3 text-sm text-white/85">
               <a
@@ -137,28 +139,28 @@ export function Footer({ onNavigate }: FooterProps) {
                 <span>{siteConfig.social.instagramHandle}</span>
               </a>
               <p className="pt-2 text-xs text-white/65">
-                {siteConfig.domain} · {siteConfig.operatingHours.days} ({siteConfig.operatingHours.hours})
+                {siteConfig.domain} · {t.common.operatingDays} ({t.common.operatingHours})
               </p>
             </div>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</p>
+          <p>{formatText(t.footer.copyright, { year: new Date().getFullYear() })}</p>
           <div className="flex items-center gap-5">
             <a
               href="/privacy-policy"
               onClick={(e) => handleRoute(e, '/privacy-policy')}
               className="hover:text-white transition-colors"
             >
-              Privacy Policy
+              {t.footer.privacy}
             </a>
             <a
               href="/terms-conditions"
               onClick={(e) => handleRoute(e, '/terms-conditions')}
               className="hover:text-white transition-colors"
             >
-              Terms &amp; Conditions
+              {t.footer.terms}
             </a>
           </div>
         </div>

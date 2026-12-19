@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "langName": "Bahasa Indonesia",
+    "shortCode": "ID",
+    "flag": "🇮🇩",
+    "switchLanguageLabel": "Pilih Bahasa",
+    "activeIndicator": "Aktif",
+    "currentLanguageAria": "Bahasa aktif: Bahasa Indonesia. Klik untuk mengganti bahasa."
+  },
+  "seo": {
+    "home": {
+      "title": "PickupMe Laundry – Laundry Antar Jemput Malang Kota",
+      "description": "PickupMe Laundry Malang: layanan laundry pickup delivery modern khusus wilayah Malang Kota. Dijemput, dicuci bersih, diantar wangi ke depan pintu Anda."
+    },
+    "about": {
+      "title": "Tentang Kami – PickupMe Laundry Malang Kota",
+      "description": "Lebih dari sekadar laundry, lebih banyak waktu untuk hidup. Kenali cerita, misi, dan komitmen PickupMe Laundry melayani masyarakat Malang Kota."
+    },
+    "contact": {
+      "title": "Hubungi Kami – PickupMe Laundry Malang Kota",
+      "description": "Hubungi PickupMe Laundry melalui WhatsApp, Instagram @pickupmelaundry.mlg, atau cek area layanan Malang Kota kami."
+    },
+    "booking": {
+      "title": "Pesan Jemput Laundry – PickupMe Laundry Malang Kota",
+      "description": "Jadwalkan penjemputan laundry antar-jemput khusus wilayah Malang Kota dengan konfirmasi cepat langsung ke WhatsApp resmi PickupMe Laundry."
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi – PickupMe Laundry",
+      "description": "Kebijakan privasi pengelolaan data pemesanan layanan antar-jemput PickupMe Laundry di Malang Kota."
+    },
+    "terms": {
+      "title": "Syarat & Ketentuan – PickupMe Laundry",
+      "description": "Syarat dan ketentuan layanan penjemputan, pencucian, dan pengantaran PickupMe Laundry di Malang Kota."
+    }
+  },
+  "common": {
+    "brandName": "PickupMe Laundry",
+    "tagline": "Cucian Beres. Hidup Lebih Santai.",
+    "serviceArea": "Malang Kota, Jawa Timur",
+    "operatingDays": "Senin – Minggu",
+    "operatingHours": "07.00 – 20.00 WIB",
+    "perKg": "kg",
+    "perItem": "item",
+    "requiredMark": "*",
+    "optional": "Opsional"
+  },
+  "nav": {
+    "mainAria": "Navigasi utama",
+    "mobileAria": "Navigasi seluler",
+    "openMenuAria": "Buka menu navigasi",
+    "closeMenuAria": "Tutup menu navigasi",
+    "home": "Beranda",
+    "howItWorks": "Cara Kerja",
+    "services": "Layanan",
+    "pricing": "Harga",
+    "about": "Tentang Kami",
+    "contact": "Hubungi Kami",
+    "bookNow": "Pesan Sekarang"
+  },
+  "hero": {
+    "eyebrow": "Pakaian bersih. Waktu luang lebih banyak. · Malang Kota, Jawa Timur",
+    "headlineBefore": "Hidup terlalu singkat untuk urusan",
+    "headlineHighlight": "cucian.",
+    "subtitle": "Kami jemput, kami cuci, dan kami antar kembali dalam keadaan bersih dan segar. Nikmati waktu luangmu tanpa memikirkan cucian.",
+    "ctaPrimary": "Pesan Jemput Laundry",
+    "ctaSecondary": "Lihat Layanan",
+    "clayImageAlt": "Ilustrasi 3D mesin cuci lembut berwarna biru pastel dengan jam pengingat 24 jam PickupMe Laundry",
+    "badgeLine1": "Cucian Segar",
+    "badgeLine2": "Siap Jemput",
+    "badgeLine3": "Pesan 24/7",
+    "miniTitle": "Saatnya meringankan cucianmu.",
+    "miniCta": "Hitung harga",
+    "miniStep1": "Cuci bersih",
+    "miniStep2": "Perawatan rapi",
+    "miniStep3": "Segar kembali"
+  },
+  "highlights": {
+    "ariaLabel": "Keunggulan layanan",
+    "item1": "Jemput Langsung di Depan Pintu",
+    "item2": "Dicuci & Dikeringkan dengan Teliti",
+    "item3": "Dikemas Rapi & Diantar Segar"
+  },
+  "howItWorks": {
+    "eyebrow": "Tugas termudah di daftar harianmu",
+    "titleLine1": "Rencana besar.",
+    "titleLine2": "Tumpukan cucian kecil.",
+    "subtitle": "Minggumu sudah cukup padat. Biarkan kami yang mengurus semua cucianmu.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "PESAN PENJEMPUTAN",
+        "description": "Pilih jadwal penjemputan yang paling pas, lalu tim kami akan menjemput cucian langsung dari depan pintumu."
+      },
+      {
+        "number": "02",
+        "title": "KAMI CUCI DENGAN RAPI",
+        "description": "Pakaianmu dipilah, dicuci terpisah, dikeringkan secara higienis, dan dirapikan dengan penuh ketelitian."
+      },
+      {
+        "number": "03",
+        "title": "ANTAR SEGAR KE PINTUMU",
+        "description": "Cucian bersih, wangi, dan rapi diantar kembali tepat ke lokasi yang kamu pilih, siap langsung dipakai."
+      }
+    ]
+  },
+  "servicesSection": {
+    "eyebrow": "Perhatian ekstra di setiap putaran",
+    "titleLine1": "Pakaian favoritmu.",
+    "titleLine2": "Di tangan yang tepat.",
+    "subtitle": "Dari pakaian harian hingga sprei dan item khusus, setiap helai mendapatkan perawatan yang sesuai.",
+    "clayImageAlt": "Ilustrasi 3D botol deterjen biru dan keranjang pakaian bersih berwarna lembut PickupMe Laundry",
+    "estimatePrefix": "Estimasi:",
+    "bookPrefix": "Pesan",
+    "aboutLink": "Kenali cara kami merawat pakaianmu di halaman Tentang Kami →"
+  },
+  "services": {
+    "laundry-kiloan": {
+      "name": "Laundry Kiloan",
+      "description": "Cocok untuk pakaian harian mahasiswa, pekerja, maupun keluarga. Dicuci terpisah per pelanggan, dikeringkan higienis, dan dilipat rapi siap masuk lemari.",
+      "highlights": ["Pemisahan per pelanggan", "Deterjen lembut ramah serat", "Lipat rapi & wangi segar"],
+      "turnaround": "2 – 3 hari kerja"
+    },
+    "laundry-express": {
+      "name": "Laundry Express",
+      "description": "Butuh pakaian bersih dalam waktu singkat? Layanan prioritas kami mengerjakan pesanan Anda lebih cepat sesuai ketersediaan slot harian.",
+      "highlights": ["Antrean prioritas", "Cuci, kering & setrika rapi", "Update status via WhatsApp"],
+      "turnaround": "6 – 12 jam (sesuai slot)"
+    },
+    "cuci-dan-setrika": {
+      "name": "Cuci dan Setrika",
+      "description": "Paket lengkap dari pencucian, pengeringan, setrika uap rapi, hingga pengemasan siap pakai agar kamu tinggal mengambil dan langsung memakai.",
+      "highlights": ["Setrika uap suhu terkontrol", "Bebas kusut & rapi", "Pilihan lipat atau gantung"],
+      "turnaround": "2 – 3 hari kerja"
+    },
+    "setrika-saja": {
+      "name": "Setrika Saja",
+      "description": "Sudah mencuci di rumah tapi malas menyetrika? Serahkan pakaian bersih dan kering Anda untuk hasil setrika uap rapi tanpa bikin lelah.",
+      "highlights": ["Khusus pakaian bersih & kering", "Setrika uap aman untuk kain", "Siap simpan atau dipakai"],
+      "turnaround": "1 – 2 hari kerja"
+    },
+    "bed-cover": {
+      "name": "Bed Cover",
+      "description": "Pencucian kapasitas besar khusus bed cover tebal dan selimut agar kembali empuk, bersih dari debu, dan segar di tempat tidur.",
+      "highlights": ["Mesin kapasitas besar", "Bilas bersih bebas residu", "Kemasan rapi tertutup"],
+      "turnaround": "2 – 3 hari kerja"
+    },
+    "sprei": {
+      "name": "Sprei",
+      "description": "Layanan cuci dan rapikan sprei beserta sarung bantal dan guling agar tidur malammu selalu nyaman, higienis, dan wangi.",
+      "highlights": ["Pencucian lembut & higienis", "Setrika halus nyaman di kulit", "Terpisah per set"],
+      "turnaround": "2 – 3 hari kerja"
+    },
+    "laundry-satuan": {
+      "name": "Laundry Satuan",
+      "description": "Perawatan khusus per potong untuk jaket, jas, kemeja pesta, kebaya, atau pakaian berbahan sensitif yang memerlukan penanganan ekstra.",
+      "highlights": ["Penanganan per potong", "Pemeriksaan label bahan", "Kemasan gantung rapi"],
+      "turnaround": "2 – 4 hari kerja"
+    }
+  },
+  "pricing": {
+    "eyebrow": "Tanpa biaya tersembunyi. Harga transparan.",
+    "titleLine1": "Cucian lebih ringan.",
+    "titleLine2": "Harga lebih jelas.",
+    "subtitle": "Tanpa langganan rumit. Cukup bayar sesuai kebutuhan dengan estimasi biaya transparan sebelum kurir menjemput di wilayah Malang Kota.",
+    "disclaimer": "Harga akhir akan dikonfirmasi kembali setelah penimbangan aktual.",
+    "freePickupNote": "Gratis ongkir antar-jemput untuk pesanan kiloan minimal {threshold} kg di Malang Kota.",
+    "cardTitle": "Estimasi Mingguanmu",
+    "cardBadge": "Bayar sesuai pakai",
+    "serviceLabel": "Pilih jenis layanan",
+    "weightLabelKg": "Seberapa besar cucianmu?",
+    "weightLabelItem": "Berapa banyak item?",
+    "decreaseAria": "Kurangi jumlah {unit}",
+    "increaseAria": "Tambah jumlah {unit}",
+    "minLabel": "Ringan / {min} {unit}",
+    "maxLabel": "Penuh / {max} {unit}",
+    "pickupToggle": "Antar-Jemput (Malang Kota)",
+    "additionalFeeLabel": "Biaya tambahan layanan",
+    "pickupFeeLabel": "Biaya antar-jemput",
+    "selfDropLabel": "Antar sendiri",
+    "freeLabel": "Gratis",
+    "totalLabel": "Total estimasi pembayaran",
+    "cta": "Pesan Laundry Sekarang"
+  },
+  "pickupArea": {
+    "eyebrow": "Malang Kota saja · 5 Kecamatan",
+    "title": "Jemput antar laundry jadi lebih mudah.",
+    "subtitle": "Kami datang langsung ke depan pintumu. Nikmati layanan laundry tanpa repot di seluruh wilayah Malang Kota.",
+    "infoItems": [
+      { "label": "Alamat penjemputan", "desc": "Alamat lengkap rumah, kos, atau kantor di Malang Kota." },
+      { "label": "Alamat pengantaran", "desc": "Bisa sama atau berbeda selama tetap di area Malang Kota." },
+      { "label": "Jadwal penjemputan", "desc": "Pilih slot pagi, siang, atau sore sesuai waktumu." },
+      { "label": "Kontak pelanggan", "desc": "Nomor WhatsApp aktif untuk konfirmasi kurir." },
+      { "label": "Instruksi khusus", "desc": "Catatan pemisahan baju, parfum, atau patokan lokasi." }
+    ],
+    "noticeTitle": "Area layanan terbatas:",
+    "noticeText": "Saat ini kami hanya menerima pemesanan otomatis untuk wilayah Malang Kota (tidak melayani Kota Batu atau Kabupaten Malang).",
+    "filterAria": "Pilih kecamatan Malang Kota",
+    "filterAll": "Semua",
+    "mapLoading": "Memuat peta interaktif OpenStreetMap Malang Kota…",
+    "mapTitleAll": "Peta wilayah layanan PickupMe Laundry - Malang Kota",
+    "mapTitleDistrict": "Peta wilayah layanan PickupMe Laundry - Kecamatan {district}",
+    "coverageAll": "Mencakup: {districts} · Malang Kota.",
+    "coverageDistrictPrefix": "Kec. {district}:",
+    "openMapLink": "Buka OpenStreetMap"
+  },
+  "pickupSlots": {
+    "morning": "Pagi (08.00 – 11.00 WIB)",
+    "afternoon": "Siang (12.00 – 15.00 WIB)",
+    "evening": "Sore (16.00 – 19.00 WIB)"
+  },
+  "booking": {
+    "eyebrow": "Antar-Jemput · Khusus Malang Kota",
+    "titleHome": "Siap meringankan beban cucianmu?",
+    "titleStandalone": "Pesan Jemput Laundry.",
+    "subtitle": "Lengkapi detail penjemputan di bawah ini. Pesan terformat otomatis akan disiapkan dan siap dikirim langsung ke WhatsApp resmi PickupMe Laundry.",
+    "outsideAreaTitle": "Maaf, untuk saat ini PickupMe Laundry hanya melayani area Malang Kota.",
+    "outsideAreaDetail": "Saat ini layanan penjemputan hanya mencakup kecamatan Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang (Malang Kota).",
+    "selectDistrictError": "Pilih kecamatan wilayah Malang Kota terlebih dahulu.",
+    "name": "Nama Lengkap",
+    "namePlaceholder": "Contoh: Nadia Putri",
+    "whatsapp": "Nomor WhatsApp",
+    "whatsappPlaceholder": "081234567890",
+    "district": "Kecamatan (Malang Kota Saja)",
+    "districtPlaceholder": "Pilih Kecamatan di Malang Kota",
+    "districtItem": "Kec. {district} (Malang Kota)",
+    "districtOutside": "Luar Malang Kota (Kota Batu / Kab. Malang / Lainnya)",
+    "pickup": "Alamat Penjemputan",
+    "pickupPlaceholder": "Jl. Soekarno Hatta No. 45, Mojolangu, Malang Kota",
+    "landmark": "Detail Alamat & Patokan",
+    "landmarkPlaceholder": "Pagar putih, sebelah minimarket / kos kamar No. 4",
+    "sameDelivery": "Alamat pengantaran sama dengan alamat penjemputan",
+    "delivery": "Alamat Pengantaran",
+    "deliveryPlaceholder": "Jl. Ijen No. 18, Klojen, Malang Kota",
+    "date": "Tanggal Penjemputan",
+    "time": "Jam Penjemputan",
+    "service": "Jenis Layanan",
+    "weight": "Berat Cucian",
+    "weightPlaceholder": "Contoh: 5 kg atau 2 item",
+    "notes": "Catatan Tambahan",
+    "notesPlaceholder": "Contoh: Pisahkan pakaian putih, parfum lembut, hubungi sebelum kurir tiba",
+    "submit": "Kirim Pesanan",
+    "validation": {
+      "fullName": "Masukkan nama lengkap yang valid.",
+      "whatsapp": "Masukkan nomor WhatsApp aktif (contoh: 081234567890).",
+      "pickupAddress": "Masukkan alamat penjemputan lengkap di Malang Kota.",
+      "addressLandmark": "Tambahkan detail alamat atau patokan lokasi.",
+      "deliveryAddress": "Masukkan alamat pengantaran di wilayah Malang Kota.",
+      "pickupDate": "Pilih tanggal penjemputan.",
+      "pickupTime": "Pilih jam penjemputan.",
+      "serviceId": "Pilih salah satu jenis layanan laundry.",
+      "estimatedWeight": "Masukkan estimasi berat atau jumlah item laundry."
+    },
+    "summary": {
+      "ariaLabel": "Ringkasan Pesanan WhatsApp",
+      "title": "Pesanan Siap Dikirim ke WhatsApp",
+      "nameWhatsapp": "Nama & WhatsApp",
+      "serviceEstimate": "Layanan & Estimasi",
+      "districtSchedule": "Kecamatan & Jadwal",
+      "rate": "Tarif Referensi",
+      "pickupAddress": "Alamat Penjemputan",
+      "deliveryAddress": "Alamat Pengantaran",
+      "notes": "Catatan Tambahan",
+      "estimatedCost": "Estimasi Biaya",
+      "estimatedCostNote": "Harga akhir dikonfirmasi setelah penimbangan aktual.",
+      "sameAsPickupSuffix": "(Sama dengan alamat penjemputan)",
+      "helperText": "Klik tombol untuk membuka WhatsApp resmi PickupMe Laundry dengan pesan otomatis.",
+      "openWhatsApp": "Buka WhatsApp Sekarang",
+      "notCalculated": "Dikonfirmasi setelah penimbangan"
+    }
+  },
+  "whatsappMessages": {
+    "greeting": "Halo *{brandName}*, saya ingin memesan layanan laundry antar-jemput:",
+    "sectionCustomer": "*Informasi Pelanggan*",
+    "labelName": "Nama Lengkap",
+    "labelWhatsapp": "Nomor WhatsApp",
+    "sectionPickup": "*Detail Penjemputan*",
+    "labelDistrict": "Kecamatan (Malang Kota)",
+    "labelPickupAddress": "Alamat Penjemputan",
+    "labelLandmark": "Detail & Patokan",
+    "labelPickupDate": "Tanggal Penjemputan",
+    "labelPickupTime": "Jam Penjemputan",
+    "sectionLaundry": "*Detail Laundry*",
+    "labelService": "Jenis Layanan",
+    "labelWeight": "Berat / Jumlah Cucian",
+    "labelNotes": "Catatan Tambahan",
+    "sectionDelivery": "*Detail Pengantaran*",
+    "labelDeliveryAddress": "Alamat Pengantaran",
+    "sameAsPickup": "Sama dengan alamat penjemputan",
+    "sectionCost": "*Estimasi Biaya*",
+    "labelRate": "Tarif Layanan",
+    "labelEstimate": "Perkiraan Total",
+    "labelEstimateFallback": "Dikonfirmasi setelah penimbangan aktual",
+    "estimateDisclaimer": "Harga akhir akan dikonfirmasi kembali setelah penimbangan.",
+    "sectionConfirm": "*Permintaan Konfirmasi*",
+    "confirmText": "Mohon konfirmasi jadwal penjemputan kurir dan estimasi biaya pesanan saya. Terima kasih!",
+    "websiteLabel": "Website",
+    "floatingPrefill": "Halo PickupMe Laundry, saya ingin bertanya tentang layanan laundry antar-jemput di Malang Kota.",
+    "contactGreeting": "Halo *{brandName}*, saya ingin bertanya:",
+    "contactName": "Nama",
+    "contactWhatsapp": "WhatsApp",
+    "contactEmail": "Email",
+    "contactMessage": "Pesan"
+  },
+  "faq": {
+    "eyebrow": "Butuh jawaban cepat?",
+    "title": "Pertanyaan yang Sering Diajukan",
+    "items": [
+      {
+        "id": "faq-booking",
+        "question": "Bagaimana cara booking laundry?",
+        "answer": "Cukup isi formulir pemesanan di halaman ini dengan nama, nomor WhatsApp, alamat di Malang Kota, jadwal penjemputan, serta jenis layanan. Setelah dikirim, pesan terformat otomatis akan langsung terbuka di WhatsApp PickupMe Laundry untuk konfirmasi kurir."
+      },
+      {
+        "id": "faq-pickup",
+        "question": "Apakah tersedia layanan antar-jemput?",
+        "answer": "Ya! Kami menyediakan layanan antar-jemput langsung ke depan pintu rumah, kos, apartemen, atau kantor Anda sesuai jadwal pagi, siang, atau sore yang Anda pilih."
+      },
+      {
+        "id": "faq-area",
+        "question": "Apakah melayani seluruh wilayah Malang?",
+        "answer": "Saat ini PickupMe Laundry khusus melayani wilayah administratif Malang Kota saja (Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang). Kami belum melayani otomatis untuk area di luar Malang Kota seperti Kota Batu atau Kabupaten Malang."
+      },
+      {
+        "id": "faq-duration",
+        "question": "Berapa lama proses laundry?",
+        "answer": "Setrika Saja membutuhkan 1–2 hari kerja, Laundry Kiloan / Cuci dan Setrika / Bed Cover / Sprei membutuhkan 2–3 hari kerja, Laundry Satuan 2–4 hari kerja, sedangkan Laundry Express dapat selesai dalam 6–12 jam tergantung ketersediaan slot harian."
+      },
+      {
+        "id": "faq-price",
+        "question": "Bagaimana cara mengetahui harga?",
+        "answer": "Gunakan kalkulator estimasi harga di atas untuk menghitung perkiraan biaya sesuai berat atau jumlah item. Total akhir akan dikonfirmasi kembali oleh tim kami setelah penimbangan aktual saat cucian tiba."
+      },
+      {
+        "id": "faq-separate",
+        "question": "Apakah pakaian dipisahkan berdasarkan pelanggan?",
+        "answer": "Tentu saja. Setiap pesanan pelanggan dicuci di mesin secara terpisah dan diberi label pencatatan agar tidak tercampur dengan milik pelanggan lain."
+      },
+      {
+        "id": "faq-payment",
+        "question": "Bagaimana metode pembayaran?",
+        "answer": "Pembayaran dapat dilakukan dengan mudah secara tunai saat pengantaran maupun transfer bank atau QRIS setelah berat akhir dikonfirmasi oleh admin melalui WhatsApp."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "Tentang PickupMe Laundry · Malang Kota, Jawa Timur",
+    "headlineLine1": "Lebih dari sekadar laundry.",
+    "headlineHighlight": "Lebih banyak waktu",
+    "headlineAfter": "untuk hidup.",
+    "subtitle": "PickupMe Laundry hadir untuk memberikan kemudahan mencuci pakaian melalui layanan antar-jemput yang praktis, bersih, dan terpercaya bagi masyarakat Malang Kota.",
+    "clayImageAlt": "Ilustrasi 3D tumpukan pakaian terlipat rapi siap diantar PickupMe Laundry",
+    "facilityImageAlt": "Mesin cuci modern bersih di fasilitas PickupMe Laundry",
+    "storyEyebrow": "Cerita Kami",
+    "storyTitle": "Lahir dari rutinitas sibuk di Malang Kota.",
+    "storyBody": "Kami melihat mahasiswa, pekerja, hingga keluarga muda di Malang Kota sering kehilangan waktu istirahat hanya untuk mengurus tumpukan cucian. PickupMe Laundry dibangun agar urusan laundry bisa selesai hanya dalam beberapa ketukan dari ponselmu.",
+    "missionTitle": "Misi Kami",
+    "missionBody": "Menyederhanakan rutinitas mencuci pakaian dengan sistem antar-jemput yang tepat waktu, standar pencucian higienis, dan pelayanan yang hangat serta transparan.",
+    "whyEyebrow": "Mengapa Memilih PickupMe",
+    "whyTitle": "Dirancang untuk gaya hidup modern tanpa repot.",
+    "whyItems": [
+      {
+        "title": "Antar-Jemput Tanpa Ribet",
+        "desc": "Tidak perlu antre atau terjebak macet. Kurir menjemput langsung dari depan pintu kos, rumah, atau kantor di Malang Kota."
+      },
+      {
+        "title": "Pencucian Terpisah",
+        "desc": "Setiap pesanan pelanggan diproses terpisah untuk menjaga kebersihan dan mencegah pakaian tertukar."
+      },
+      {
+        "title": "Harga Transparan",
+        "desc": "Gunakan kalkulator estimasi sebelum memesan, tanpa biaya langganan yang membingungkan."
+      },
+      {
+        "title": "Layanan Responsif",
+        "desc": "Konfirmasi jadwal dan pembaruan status pencucian langsung melalui WhatsApp resmi."
+      }
+    ],
+    "commitmentEyebrow": "Komitmen Kami",
+    "commitmentTitle": "Pakaianmu dirawat seperti milik sendiri.",
+    "commitmentBody": "Kami berkomitmen menjaga kualitas hasil pencucian, ketepatan jadwal antar-jemput di lima kecamatan Malang Kota (Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang), serta kejelasan harga pada setiap pesanan.",
+    "courierImageAlt": "Tim kurir PickupMe Laundry mengantar pakaian bersih rapi di Malang Kota",
+    "cta": "Pesan Jemput Laundry"
+  },
+  "contact": {
+    "eyebrow": "Hubungi Kami · pickupmelaundry.my.id",
+    "title": "Mari ngobrol soal cucianmu.",
+    "subtitle": "Ada pertanyaan tentang estimasi pengerjaan, harga, atau area penjemputan di Malang Kota? Tim layanan pelanggan PickupMe Laundry siap membantu.",
+    "areaLabel": "Area Pelayanan",
+    "areaValue": "Malang Kota saja ({districts})",
+    "whatsappLabel": "WhatsApp Layanan Pelanggan",
+    "instagramLabel": "Instagram",
+    "websiteLabel": "Situs Web",
+    "hoursLabel": "Jam Operasional",
+    "chatNow": "Chat WhatsApp Sekarang",
+    "mapCardTitle": "Lokasi & Area Operasional",
+    "mapNote": "Pin Google Maps lokasi outlet resmi akan tampil otomatis setelah alamat outlet dikonfigurasi. Sementara ini menampilkan peta area Malang Kota (OpenStreetMap).",
+    "mapOpenLink": "Buka Peta Area Malang Kota",
+    "mapIframeTitle": "Peta Malang Kota OpenStreetMap PickupMe Laundry",
+    "formTitle": "Kirim Pesan via WhatsApp",
+    "formSubtitle": "Isi data berikut untuk langsung menyiapkan pesan ke admin PickupMe Laundry.",
+    "name": "Nama Lengkap",
+    "namePlaceholder": "Contoh: Nadia Putri",
+    "whatsapp": "Nomor WhatsApp",
+    "whatsappPlaceholder": "081234567890",
+    "email": "Email",
+    "emailPlaceholder": "nama@email.com",
+    "message": "Pesan / Pertanyaan",
+    "messagePlaceholder": "Tulis pertanyaan Anda tentang layanan antar-jemput kami...",
+    "submit": "Kirim Pesan",
+    "errors": {
+      "name": "Masukkan nama lengkap Anda.",
+      "whatsapp": "Masukkan nomor WhatsApp aktif yang valid.",
+      "email": "Format email tidak valid.",
+      "message": "Tulis pesan atau pertanyaan Anda terlebih dahulu."
+    },
+    "successTitle": "Pesan siap dikirim ke WhatsApp!",
+    "successSubtitle": "Klik tombol di bawah untuk melanjutkan percakapan dengan admin kami.",
+    "openWhatsApp": "Buka WhatsApp"
+  },
+  "legal": {
+    "privacyTitle": "Kebijakan Privasi",
+    "termsTitle": "Syarat & Ketentuan",
+    "privacySections": [
+      {
+        "title": "1. Data yang Kami Kumpulkan",
+        "body": "Saat Anda mengisi formulir pemesanan atau kontak, kami hanya meminta data yang diperlukan untuk penjemputan dan pengantaran laundry di wilayah Malang Kota (nama, nomor WhatsApp, alamat, jadwal penjemputan, dan catatan pesanan)."
+      },
+      {
+        "title": "2. Pengiriman via WhatsApp",
+        "body": "Data formulir dirangkum secara otomatis untuk dikirimkan langsung melalui tautan WhatsApp resmi ke tim PickupMe Laundry atas persetujuan Anda."
+      },
+      {
+        "title": "3. Kerahasiaan Informasi",
+        "body": "Kami tidak menjual atau membagikan data pribadi pelanggan kepada pihak ketiga di luar kebutuhan operasional antar-jemput PickupMe Laundry."
+      }
+    ],
+    "termsSections": [
+      {
+        "title": "1. Wilayah Layanan",
+        "body": "PickupMe Laundry khusus melayani antar-jemput di wilayah Malang Kota (Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang)."
+      },
+      {
+        "title": "2. Estimasi Harga & Penimbangan",
+        "body": "Nominal pada kalkulator adalah estimasi awal. Harga final dikonfirmasi kembali melalui WhatsApp setelah penimbangan aktual oleh tim operasional kami."
+      },
+      {
+        "title": "3. Persiapan Sebelum Penjemputan",
+        "body": "Mohon periksa saku pakaian sebelum diserahkan kepada kurir dan tulis catatan khusus untuk pakaian berwarna luntur atau bahan sensitif."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Layanan laundry antar-jemput modern khusus wilayah Malang Kota, Jawa Timur. Praktis, bersih, dan tepat waktu.",
+    "cta": "Pesan Sekarang",
+    "quickLinksTitle": "Tautan Cepat",
+    "servicesTitle": "Layanan Kami",
+    "connectTitle": "Terhubung",
+    "copyright": "© {year} PickupMe Laundry. Seluruh hak cipta dilindungi.",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Syarat & Ketentuan"
+  },
+  "floating": {
+    "whatsappLabel": "Chat WhatsApp",
+    "whatsappAria": "Chat WhatsApp PickupMe Laundry",
+    "mobileBookCta": "Pesan Sekarang",
+    "backToTopTooltip": "Kembali ke atas",
+    "backToTopAria": "Kembali ke bagian atas halaman"
+  }
+}

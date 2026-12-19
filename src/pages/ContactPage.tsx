@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -10,54 +10,63 @@ import {
   Send,
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
+import { useTranslation } from '../contexts/LanguageContext';
 import { MALANG_KOTA_DISTRICTS } from '../utils/areaValidation';
 import { buildContactWhatsAppUrl, isValidIndonesianPhone } from '../utils/whatsappBooking';
 
 export function ContactPage() {
+  const { language, t, formatText } = useTranslation();
   const [name, setName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
+  const [hasSubmittedInvalid, setHasSubmittedInvalid] = useState(false);
+  const [hasSubmittedValid, setHasSubmittedValid] = useState(false);
+
+  const validateFields = () => {
+    const nextErrors: Record<string, string> = {};
+    if (name.trim().length < 2) nextErrors.name = t.contact.errors.name;
+    if (!isValidIndonesianPhone(whatsapp.trim())) nextErrors.whatsapp = t.contact.errors.whatsapp;
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      nextErrors.email = t.contact.errors.email;
+    }
+    if (message.trim().length < 5) nextErrors.message = t.contact.errors.message;
+    return nextErrors;
+  };
+
+  const errors = useMemo(() => {
+    if (!hasSubmittedInvalid) return {};
+    return validateFields();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasSubmittedInvalid, name, whatsapp, email, message, language]);
+
+  const submittedUrl = useMemo(() => {
+    if (!hasSubmittedValid) return null;
+    return buildContactWhatsAppUrl({ name, whatsapp, email, message }, siteConfig.whatsapp.number, language);
+  }, [hasSubmittedValid, name, whatsapp, email, message, language]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const nextErrors: Record<string, string> = {};
-
-    if (name.trim().length < 2) nextErrors.name = 'Masukkan nama Anda.';
-    if (!isValidIndonesianPhone(whatsapp.trim())) {
-      nextErrors.whatsapp = 'Masukkan nomor WhatsApp aktif yang valid.';
-    }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      nextErrors.email = 'Format email tidak valid.';
-    }
-    if (message.trim().length < 5) {
-      nextErrors.message = 'Tulis pesan atau pertanyaan Anda terlebih dahulu.';
-    }
-
-    setErrors(nextErrors);
+    const nextErrors = validateFields();
     if (Object.keys(nextErrors).length > 0) {
-      setSubmittedUrl(null);
+      setHasSubmittedInvalid(true);
+      setHasSubmittedValid(false);
       return;
     }
-
-    setSubmittedUrl(buildContactWhatsAppUrl({ name, whatsapp, email, message }));
+    setHasSubmittedInvalid(false);
+    setHasSubmittedValid(true);
   };
 
   return (
     <div className="bg-white">
       <section className="bg-[#DCCCF5] py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
-            Contact Us · {siteConfig.domain}
-          </p>
+          <p className="text-xs font-bold tracking-wide text-[#32143F]/80">{t.contact.eyebrow}</p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
-            Let&rsquo;s talk laundry.
+            {t.contact.title}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
-            Ada pertanyaan tentang estimasi pengerjaan, harga, atau area penjemputan di Malang
-            Kota? Tim Customer Service PickupMe Laundry siap membantu.
+            {t.contact.subtitle}
           </p>
         </div>
       </section>
@@ -75,15 +84,19 @@ export function ContactPage() {
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-[#32143F]">Area Pelayanan</dt>
-                    <dd className="text-[#5C3D68]">Malang Kota saja ({MALANG_KOTA_DISTRICTS.join(', ')})</dd>
+                    <dt className="font-bold text-[#32143F]">{t.contact.areaLabel}</dt>
+                    <dd className="text-[#5C3D68]">
+                      {formatText(t.contact.areaValue, {
+                        districts: MALANG_KOTA_DISTRICTS.join(', '),
+                      })}
+                    </dd>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <MessageCircle className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-[#32143F]">WhatsApp Customer Service</dt>
+                    <dt className="font-bold text-[#32143F]">{t.contact.whatsappLabel}</dt>
                     <dd className="text-[#5C3D68] tabular-nums">{siteConfig.whatsapp.display}</dd>
                   </div>
                 </div>
@@ -91,7 +104,7 @@ export function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Instagram className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-[#32143F]">Instagram</dt>
+                    <dt className="font-bold text-[#32143F]">{t.contact.instagramLabel}</dt>
                     <dd>
                       <a
                         href={siteConfig.social.instagramUrl}
@@ -108,7 +121,7 @@ export function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Globe className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-[#32143F]">Website</dt>
+                    <dt className="font-bold text-[#32143F]">{t.contact.websiteLabel}</dt>
                     <dd className="text-[#5C3D68]">{siteConfig.domain}</dd>
                   </div>
                 </div>
@@ -116,9 +129,9 @@ export function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Clock className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-[#32143F]">Operating Hours</dt>
+                    <dt className="font-bold text-[#32143F]">{t.contact.hoursLabel}</dt>
                     <dd className="text-[#5C3D68]">
-                      {siteConfig.operatingHours.days} · {siteConfig.operatingHours.hours}
+                      {t.common.operatingDays} · {t.common.operatingHours}
                     </dd>
                   </div>
                 </div>
@@ -131,19 +144,18 @@ export function ContactPage() {
                 className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
               >
                 <MessageCircle className="h-4 w-4 text-[#FFC3A5]" aria-hidden="true" />
-                <span>Chat WhatsApp Sekarang</span>
+                <span>{t.contact.chatNow}</span>
               </a>
             </div>
 
-            {/* Outlet Map: Google Maps when configured, otherwise OpenStreetMap Malang Kota */}
             <div className="rounded-[32px] bg-[#F7F6F8] p-6">
               <h2 className="font-display text-lg font-extrabold text-[#32143F]">
-                Lokasi &amp; Area Operasional
+                {t.contact.mapCardTitle}
               </h2>
               {siteConfig.location.googleMapsEmbedUrl ? (
                 <div className="mt-4 aspect-[4/3] overflow-hidden rounded-2xl">
                   <iframe
-                    title="Google Maps Lokasi Outlet PickupMe Laundry Malang Kota"
+                    title={t.contact.mapIframeTitle}
                     src={siteConfig.location.googleMapsEmbedUrl}
                     className="h-full w-full border-0"
                     loading="lazy"
@@ -153,12 +165,11 @@ export function ContactPage() {
               ) : (
                 <>
                   <p className="mt-2 text-xs text-[#5C3D68]">
-                    {siteConfig.location.officialOutletAddress ||
-                      'Pin Google Maps lokasi outlet resmi akan tampil otomatis setelah alamat outlet dikonfigurasi di siteConfig.ts. Sementara ini menampilkan peta area Malang Kota (OpenStreetMap).'}
+                    {siteConfig.location.officialOutletAddress || t.contact.mapNote}
                   </p>
                   <div className="mt-4 aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFE8FC]">
                     <iframe
-                      title="Peta Malang Kota OpenStreetMap PickupMe Laundry"
+                      title={t.contact.mapIframeTitle}
                       src={siteConfig.location.openStreetMapEmbedUrl}
                       className="h-full w-full border-0"
                       loading="lazy"
@@ -170,7 +181,7 @@ export function ContactPage() {
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#32143F] hover:underline"
                   >
-                    <span>Buka Peta Area Malang Kota</span>
+                    <span>{t.contact.mapOpenLink}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </>
@@ -182,23 +193,24 @@ export function ContactPage() {
           <div className="lg:col-span-7">
             <div className="rounded-[32px] bg-[#F7F6F8] p-7 sm:p-10">
               <h2 className="font-display text-2xl font-extrabold text-[#32143F]">
-                Kirim Pesan via WhatsApp
+                {t.contact.formTitle}
               </h2>
-              <p className="mt-2 text-sm text-[#5C3D68]">
-                Isi data berikut untuk langsung menyiapkan pesan ke admin PickupMe Laundry.
-              </p>
+              <p className="mt-2 text-sm text-[#5C3D68]">{t.contact.formSubtitle}</p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div>
                   <label htmlFor="c-name" className="block text-xs font-bold text-[#32143F]">
-                    Nama Lengkap <span className="text-red-600">*</span>
+                    {t.contact.name} <span className="text-red-600">{t.common.requiredMark}</span>
                   </label>
                   <input
                     id="c-name"
                     type="text"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Contoh: Nadia Putri"
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setHasSubmittedValid(false);
+                    }}
+                    placeholder={t.contact.namePlaceholder}
                     className="mt-1.5 w-full min-h-[46px] rounded-2xl bg-white border border-[#32143F]/15 px-4 py-2.5 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                   />
                   {errors.name && (
@@ -211,14 +223,18 @@ export function ContactPage() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="c-wa" className="block text-xs font-bold text-[#32143F]">
-                      Nomor WhatsApp <span className="text-red-600">*</span>
+                      {t.contact.whatsapp}{' '}
+                      <span className="text-red-600">{t.common.requiredMark}</span>
                     </label>
                     <input
                       id="c-wa"
                       type="tel"
                       value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
-                      placeholder="081234567890"
+                      onChange={(e) => {
+                        setWhatsapp(e.target.value);
+                        setHasSubmittedValid(false);
+                      }}
+                      placeholder={t.contact.whatsappPlaceholder}
                       className="mt-1.5 w-full min-h-[46px] rounded-2xl bg-white border border-[#32143F]/15 px-4 py-2.5 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                     />
                     {errors.whatsapp && (
@@ -230,14 +246,17 @@ export function ContactPage() {
 
                   <div>
                     <label htmlFor="c-email" className="block text-xs font-bold text-[#32143F]">
-                      Email (Opsional)
+                      {t.contact.email} ({t.common.optional})
                     </label>
                     <input
                       id="c-email"
                       type="email"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="nama@email.com"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        setHasSubmittedValid(false);
+                      }}
+                      placeholder={t.contact.emailPlaceholder}
                       className="mt-1.5 w-full min-h-[46px] rounded-2xl bg-white border border-[#32143F]/15 px-4 py-2.5 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                     />
                     {errors.email && (
@@ -250,14 +269,18 @@ export function ContactPage() {
 
                 <div>
                   <label htmlFor="c-msg" className="block text-xs font-bold text-[#32143F]">
-                    Pesan / Pertanyaan <span className="text-red-600">*</span>
+                    {t.contact.message}{' '}
+                    <span className="text-red-600">{t.common.requiredMark}</span>
                   </label>
                   <textarea
                     id="c-msg"
                     rows={4}
                     value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tulis pertanyaan Anda tentang layanan pickup delivery kami..."
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      setHasSubmittedValid(false);
+                    }}
+                    placeholder={t.contact.messagePlaceholder}
                     className="mt-1.5 w-full rounded-2xl bg-white border border-[#32143F]/15 px-4 py-3 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                   />
                   {errors.message && (
@@ -272,7 +295,7 @@ export function ContactPage() {
                   className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-8 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Send Message</span>
+                  <span>{t.contact.submit}</span>
                 </button>
               </form>
 
@@ -284,10 +307,8 @@ export function ContactPage() {
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <p className="font-display font-bold">Pesan siap dikirim ke WhatsApp!</p>
-                      <p className="mt-1 text-xs text-[#32143F]/80">
-                        Klik tombol di bawah untuk melanjutkan percakapan dengan admin kami.
-                      </p>
+                      <p className="font-display font-bold">{t.contact.successTitle}</p>
+                      <p className="mt-1 text-xs text-[#32143F]/80">{t.contact.successSubtitle}</p>
                       <a
                         href={submittedUrl}
                         target="_blank"
@@ -295,7 +316,7 @@ export function ContactPage() {
                         className="mt-3 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-5 py-2 text-xs font-bold text-white hover:bg-[#431c54]"
                       >
                         <MessageCircle className="h-4 w-4 text-[#FFC3A5]" aria-hidden="true" />
-                        <span>Buka WhatsApp</span>
+                        <span>{t.contact.openWhatsApp}</span>
                       </a>
                     </div>
                   </div>

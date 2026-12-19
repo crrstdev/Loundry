@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
+import { BackToTop } from './components/BackToTop';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Footer } from './components/Footer';
 import { AppRoute, Header } from './components/Header';
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { BookingPage } from './pages/BookingPage';
 import { ContactPage } from './pages/ContactPage';
@@ -26,13 +28,14 @@ function normalizePath(pathname: string): AppRoute {
   return '/';
 }
 
-export default function App() {
+function AppShell() {
+  const { language, t } = useLanguage();
   const [route, setRoute] = useState<AppRoute>(() => normalizePath(window.location.pathname));
   const [search, setSearch] = useState<string>(() => window.location.search);
 
   useEffect(() => {
-    applyRouteSeo(route);
-  }, [route]);
+    applyRouteSeo(route, language, t);
+  }, [route, language, t]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -93,7 +96,16 @@ export default function App() {
       </main>
 
       <Footer onNavigate={navigate} />
+      <BackToTop />
       <FloatingWhatsAppButton onNavigate={(path) => navigate(path)} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   );
 }
