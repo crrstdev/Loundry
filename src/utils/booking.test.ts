@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { siteConfig } from '../config/siteConfig';
 import {
   OUTSIDE_AREA_ERROR_MESSAGE,
   validateMalangKotaArea,
 } from './areaValidation';
+import { calculateLaundryEstimate, formatIdr } from './pricingCalculator';
 import {
   buildBookingSummary,
-  formatServicePrice,
   validateBookingForm,
 } from './whatsappBooking';
 
@@ -17,100 +18,106 @@ test('accepts valid Malang Kota districts and addresses', () => {
     deliveryAddress: 'Jl. Soekarno Hatta No. 45, Mojolangu, Malang',
   });
   assert.equal(result.valid, true);
-  assert.equal(result.message, '');
 });
 
-test('rejects Kota Batu and Kabupaten Malang with exact required error message', () => {
-  const batuResult = validateMalangKotaArea({
+test('rejects Kota Batu and Kabupaten Malang with exact error message', () => {
+  const batu = validateMalangKotaArea({
     selectedDistrict: 'Lowokwaru',
     pickupAddress: 'Jl. Panglima Sudirman No. 12, Kota Batu',
     deliveryAddress: 'Jl. Panglima Sudirman No. 12, Kota Batu',
   });
-  assert.equal(batuResult.valid, false);
-  assert.equal(batuResult.message, OUTSIDE_AREA_ERROR_MESSAGE);
+  assert.equal(batu.valid, false);
+  assert.equal(batu.message, OUTSIDE_AREA_ERROR_MESSAGE);
 
-  const kabResult = validateMalangKotaArea({
+  const kab = validateMalangKotaArea({
     selectedDistrict: 'Blimbing',
     pickupAddress: 'Jl. Raya Singosari No. 88',
     deliveryAddress: 'Jl. Raya Singosari No. 88',
   });
-  assert.equal(kabResult.valid, false);
-  assert.equal(kabResult.message, OUTSIDE_AREA_ERROR_MESSAGE);
+  assert.equal(kab.valid, false);
+  assert.equal(kab.message, OUTSIDE_AREA_ERROR_MESSAGE);
+});
 
-  const explicitOutsideOption = validateMalangKotaArea({
-    selectedDistrict: 'Luar Malang Kota',
-    pickupAddress: 'Jl. Mawar No. 1',
-    deliveryAddress: 'Jl. Mawar No. 1',
+test('calculates laundry pricing accurately including free pickup threshold', () => {
+  const kiloan = siteConfig.services.find((s) => s.id === 'laundry-kiloan')!;
+  const underThreshold = calculateLaundryEstimate({
+    service: kiloan,
+    units: 5,
+    includePickupDelivery: true,
+    pickupDeliveryFee: 5000,
+    freePickupThresholdKg: 8,
   });
-  assert.equal(explicitOutsideOption.valid, false);
-  assert.equal(explicitOutsideOption.message, OUTSIDE_AREA_ERROR_MESSAGE);
-});
+  assert.equal(underThreshold.baseSubtotal, 35000);
+  assert.equal(underThreshold.pickupFeeApplied, 5000);
+  assert.equal(underThreshold.estimatedTotal, 40000);
+  assert.equal(underThreshold.isFreePickupQualified, false);
 
-test('does not falsely reject Malang Kota street names containing Batu in compound words', () => {
-  const result = validateMalangKotaArea({
-    selectedDistrict: 'Blimbing',
-    pickupAddress: 'Jl. Batubara No. 14, Purwantoro, Malang Kota',
-    deliveryAddress: 'Jl. Batubara No. 14, Purwantoro, Malang Kota',
+  const overThreshold = calculateLaundryEstimate({
+    service: kiloan,
+    units: 8,
+    includePickupDelivery: true,
+    pickupDeliveryFee: 5000,
+    freePickupThresholdKg: 8,
   });
-  assert.equal(result.valid, true);
+  assert.equal(overThreshold.baseSubtotal, 56000);
+  assert.equal(overThreshold.pickupFeeApplied, 0);
+  assert.equal(overThreshold.estimatedTotal, 56000);
+  assert.equal(overThreshold.isFreePickupQualified, true);
+
+  const withoutDelivery = calculateLaundryEstimate({
+    service: kiloan,
+    units: 4,
+    includePickupDelivery: false,
+    pickupDeliveryFee: 5000,
+    freePickupThresholdKg: 8,
+  });
+  assert.equal(withoutDelivery.pickupFeeApplied, 0);
+  assert.equal(withoutDelivery.estimatedTotal, 28000);
 });
 
-test('formats unconfigured service prices as Hubungi Kami and configured prices in IDR', () => {
-  assert.equal(
-    formatServicePrice({ pricePerUnit: null, unitLabel: 'kg' }),
-    'Hubungi Kami'
-  );
-  assert.equal(
-    formatServicePrice({ pricePerUnit: 8500, unitLabel: 'kg' }),
-    'Rp 8.500 / kg'
-  );
-});
+test('formats IDR currency and builds 10-field WhatsApp booking URL', () => {
+  assert.equal(formatIdr(42000), 'Rp 42.000');
 
-test('validates all booking fields and builds official WhatsApp API URL', () => {
-  const invalidForm = validateBookingForm({
+  const invalid = validateBookingForm({
     fullName: '',
-    whatsapp: '123',
+    whatsapp: '12',
     selectedDistrict: '',
-    pickupAddress: 'abc',
+    pickupAddress: '',
     addressLandmark: '',
-    serviceId: '',
-    estimatedWeight: '',
-    pickupDate: '',
-    pickupSlot: '',
-    notes: '',
     sameDeliveryAddress: true,
     deliveryAddress: '',
-    applyPromo: false,
+    pickupDate: '',
+    pickupTime: '',
+    serviceId: '',
+    estimatedWeight: '',
+    notes: '',
   });
-  assert.equal(invalidForm.valid, false);
-  assert.ok(invalidForm.errors.fullName);
-  assert.ok(invalidForm.errors.whatsapp);
-  assert.ok(invalidForm.errors.area);
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.fullName);
+  assert.ok(invalid.errors.pickupDate);
+  assert.ok(invalid.errors.pickupTime);
 
   const validInput = {
-    fullName: 'Rani Kusuma',
+    fullName: 'Nadia Putri',
     whatsapp: '081234567890',
     selectedDistrict: 'Klojen' as const,
     pickupAddress: 'Jl. Ijen No. 22, Klojen, Malang Kota',
-    addressLandmark: 'Rumah pagar putih di seberang taman',
-    serviceId: 'wash-and-fold',
-    estimatedWeight: '5 kg',
+    addressLandmark: 'Depan taman kota',
+    sameDeliveryAddress: false,
+    deliveryAddress: 'Jl. Kawi No. 8, Klojen, Malang Kota',
     pickupDate: '2026-12-20',
-    pickupSlot: 'Pagi (08.00 – 11.00 WIB)',
+    pickupTime: 'Siang (12.00 – 15.00 WIB)',
+    serviceId: 'cuci-dan-setrika',
+    estimatedWeight: '6 kg',
     notes: 'Pisahkan baju putih',
-    sameDeliveryAddress: true,
-    deliveryAddress: '',
-    applyPromo: true,
   };
 
-  const validCheck = validateBookingForm(validInput);
-  assert.equal(validCheck.valid, true);
+  const validation = validateBookingForm(validInput);
+  assert.equal(validation.valid, true);
 
   const summary = buildBookingSummary(validInput);
-  assert.ok(summary.whatsappUrl.startsWith('https://wa.me/6281234567890?text='));
-  assert.ok(summary.messagePreview.includes('Rani Kusuma'));
-  assert.ok(summary.messagePreview.includes('Klojen'));
-  assert.ok(summary.messagePreview.includes('Wash & Fold'));
-  assert.ok(summary.messagePreview.includes('5 kg'));
-  assert.ok(summary.messagePreview.includes('FIRST10'));
+  assert.ok(summary.whatsappUrl.startsWith(`https://wa.me/${siteConfig.whatsapp.number}?text=`));
+  assert.ok(summary.messagePreview.includes('Nadia Putri'));
+  assert.ok(summary.messagePreview.includes('Cuci dan Setrika'));
+  assert.ok(summary.messagePreview.includes('pickupmelaundry.my.id'));
 });

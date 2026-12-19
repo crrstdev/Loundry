@@ -5,96 +5,78 @@ interface LegalPageProps {
 }
 
 export function LegalPage({ mode }: LegalPageProps) {
-  if (mode === 'privacy') {
-    return (
-      <div className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8">
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950">
-            Privacy Policy
-          </h1>
-          <p className="mt-3 text-sm text-slate-500">
-            {siteConfig.brandName} · Wilayah Layanan {siteConfig.serviceAreaLabel}
-          </p>
+  return (
+    <div className="bg-white py-16 lg:py-24">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#5C3D68]">
+          {siteConfig.brandName} · {siteConfig.domain}
+        </p>
+        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#32143F]">
+          {mode === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
+        </h1>
 
-          <div className="mt-8 space-y-6 text-sm sm:text-base leading-relaxed text-slate-700">
+        {mode === 'privacy' ? (
+          <div className="mt-8 space-y-6 text-sm sm:text-base leading-relaxed text-[#5C3D68]">
             <section>
-              <h2 className="font-display text-lg font-bold text-slate-950">
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
                 1. Data yang Kami Kumpulkan
               </h2>
               <p className="mt-2">
-                Saat Anda mengisi formulir penjemputan atau kontak, kami meminta nama lengkap, nomor
-                WhatsApp, alamat penjemputan serta pengantaran di area Malang Kota, dan catatan
-                pesanan agar kurir dapat memproses permintaan Anda.
+                Saat Anda mengisi formulir booking atau kontak, kami hanya meminta data yang
+                diperlukan untuk penjemputan dan pengantaran laundry di wilayah Malang Kota (nama,
+                nomor WhatsApp, alamat, jadwal pickup, dan catatan pesanan).
               </p>
             </section>
-
             <section>
-              <h2 className="font-display text-lg font-bold text-slate-950">
-                2. Penggunaan Informasi
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
+                2. Pengiriman via WhatsApp
               </h2>
               <p className="mt-2">
-                Data pemesanan dikirimkan langsung melalui tautan WhatsApp resmi atas persetujuan
-                Anda untuk keperluan penjemputan, konfirmasi proses pencucian, dan pengantaran
-                pakaian kembali ke alamat Anda.
+                Data formulir dirangkum secara otomatis untuk dikirimkan langsung melalui API
+                WhatsApp resmi ke tim PickupMe Laundry atas persetujuan Anda.
               </p>
             </section>
-
             <section>
-              <h2 className="font-display text-lg font-bold text-slate-950">
-                3. Perlindungan Data Pelanggan
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
+                3. Kerahasiaan Informasi
               </h2>
               <p className="mt-2">
-                Kami tidak menjual atau membagikan informasi kontak maupun alamat pelanggan kepada
-                pihak ketiga di luar keperluan operasional antar-jemput {siteConfig.brandName}.
+                Kami tidak menjual atau membagikan data pribadi pelanggan kepada pihak ketiga di luar
+                kebutuhan operasional antar-jemput {siteConfig.brandName}.
               </p>
             </section>
           </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-white py-14 lg:py-20">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-950">
-          Terms &amp; Conditions
-        </h1>
-        <p className="mt-3 text-sm text-slate-500">
-          {siteConfig.brandName} · Wilayah Layanan {siteConfig.serviceAreaLabel}
-        </p>
-
-        <div className="mt-8 space-y-6 text-sm sm:text-base leading-relaxed text-slate-700">
-          <section>
-            <h2 className="font-display text-lg font-bold text-slate-950">
-              1. Cakupan Wilayah Layanan
-            </h2>
-            <p className="mt-2">
-              {siteConfig.brandName} saat ini hanya melayani penjemputan dan pengantaran di wilayah
-              administratif Malang Kota (Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang).
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-lg font-bold text-slate-950">
-              2. Konfirmasi Tarif &amp; Estimasi
-            </h2>
-            <p className="mt-2">
-              Berat atau jumlah item final dikonfirmasi pada saat kurir menjemput pakaian atau
-              melalui WhatsApp admin. Layanan Express Laundry mengikuti ketersediaan slot harian.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-lg font-bold text-slate-950">
-              3. Penanganan Pakaian Khusus
-            </h2>
-            <p className="mt-2">
-              Pelanggan dimohon memeriksa saku pakaian sebelum diserahkan kepada kurir serta
-              mencantumkan informasi bahan sensitif atau potensi luntur pada kolom catatan booking.
-            </p>
-          </section>
-        </div>
+        ) : (
+          <div className="mt-8 space-y-6 text-sm sm:text-base leading-relaxed text-[#5C3D68]">
+            <section>
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
+                1. Wilayah Layanan
+              </h2>
+              <p className="mt-2">
+                {siteConfig.brandName} khusus melayani antar-jemput di wilayah Malang Kota
+                (Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang).
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
+                2. Estimasi Harga &amp; Penimbangan
+              </h2>
+              <p className="mt-2">
+                Nominal pada kalkulator adalah estimasi awal. Harga final dikonfirmasi kembali
+                melalui WhatsApp setelah penimbangan aktual oleh tim operasional kami.
+              </p>
+            </section>
+            <section>
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
+                3. Persiapan Sebelum Pickup
+              </h2>
+              <p className="mt-2">
+                Mohon periksa saku pakaian sebelum diserahkan kepada kurir dan tulis catatan khusus
+                untuk pakaian berwarna luntur atau bahan sensitif.
+              </p>
+            </section>
+          </div>
+        )}
       </div>
     </div>
   );

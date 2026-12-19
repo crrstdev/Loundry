@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  Globe,
   Instagram,
   MapPin,
   MessageCircle,
@@ -24,9 +25,7 @@ export function ContactPage() {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
 
-    if (name.trim().length < 2) {
-      nextErrors.name = 'Masukkan nama Anda.';
-    }
+    if (name.trim().length < 2) nextErrors.name = 'Masukkan nama Anda.';
     if (!isValidIndonesianPhone(whatsapp.trim())) {
       nextErrors.whatsapp = 'Masukkan nomor WhatsApp aktif yang valid.';
     }
@@ -43,108 +42,108 @@ export function ContactPage() {
       return;
     }
 
-    const url = buildContactWhatsAppUrl({
-      name,
-      whatsapp,
-      email,
-      message,
-    });
-    setSubmittedUrl(url);
+    setSubmittedUrl(buildContactWhatsAppUrl({ name, whatsapp, email, message }));
   };
 
   return (
     <div className="bg-white">
-      <section className="bg-[#FFF8F1] py-14 border-b border-slate-100">
+      <section className="bg-[#DCCCF5] py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#247B7A]">
-            Hubungi Kami
+          <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
+            Contact Us · {siteConfig.domain}
           </p>
-          <h1 className="mt-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-slate-950">
-            Let&apos;s Get Your Laundry Done!
+          <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
+            Let&rsquo;s talk laundry.
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-            Punya pertanyaan seputar layanan, estimasi pengerjaan, atau area penjemputan di Malang
-            Kota? Tim {siteConfig.brandName} siap membantu Anda.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
+            Ada pertanyaan tentang estimasi pengerjaan, harga, atau area penjemputan di Malang
+            Kota? Tim Customer Service PickupMe Laundry siap membantu.
           </p>
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Left Column: Contact Info + Operational Area Map */}
+          {/* Left Info Card + Map */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-[#78D5D4]/20 p-6 sm:p-8 border border-[#78D5D4]/40">
-              <h2 className="font-display text-xl font-bold text-slate-950">
-                Informasi Layanan
+            <div className="rounded-[32px] bg-[#F7F6F8] p-7">
+              <h2 className="font-display text-xl font-extrabold text-[#32143F]">
+                {siteConfig.brandName}
               </h2>
 
-              <dl className="mt-5 space-y-4 text-sm">
+              <dl className="mt-6 space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 shrink-0 text-[#247B7A] mt-0.5" aria-hidden="true" />
+                  <MapPin className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-slate-950">Area Layanan</dt>
-                    <dd className="text-slate-700">{siteConfig.serviceAreaLabel} (Khusus Malang Kota)</dd>
+                    <dt className="font-bold text-[#32143F]">Area Pelayanan</dt>
+                    <dd className="text-[#5C3D68]">Malang Kota saja ({MALANG_KOTA_DISTRICTS.join(', ')})</dd>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 shrink-0 text-[#247B7A] mt-0.5" aria-hidden="true" />
+                  <MessageCircle className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-slate-950">Jam Operasional</dt>
-                    <dd className="text-slate-700">
-                      {siteConfig.operatingHours.days}, {siteConfig.operatingHours.hours}
-                    </dd>
+                    <dt className="font-bold text-[#32143F]">WhatsApp Customer Service</dt>
+                    <dd className="text-[#5C3D68] tabular-nums">{siteConfig.whatsapp.display}</dd>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MessageCircle className="h-5 w-5 shrink-0 text-[#247B7A] mt-0.5" aria-hidden="true" />
+                  <Instagram className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
                   <div>
-                    <dt className="font-bold text-slate-950">WhatsApp Resmi</dt>
-                    <dd className="text-slate-700">{siteConfig.whatsapp.display}</dd>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Instagram className="h-5 w-5 shrink-0 text-[#247B7A] mt-0.5" aria-hidden="true" />
-                  <div>
-                    <dt className="font-bold text-slate-950">Instagram</dt>
+                    <dt className="font-bold text-[#32143F]">Instagram</dt>
                     <dd>
                       <a
                         href={siteConfig.social.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#247B7A] font-semibold hover:underline"
+                        className="font-semibold text-[#32143F] underline underline-offset-2"
                       >
                         {siteConfig.social.instagramHandle}
                       </a>
                     </dd>
                   </div>
                 </div>
+
+                <div className="flex items-start gap-3">
+                  <Globe className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
+                  <div>
+                    <dt className="font-bold text-[#32143F]">Website</dt>
+                    <dd className="text-[#5C3D68]">{siteConfig.domain}</dd>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Clock className="h-5 w-5 shrink-0 text-[#32143F] mt-0.5" aria-hidden="true" />
+                  <div>
+                    <dt className="font-bold text-[#32143F]">Operating Hours</dt>
+                    <dd className="text-[#5C3D68]">
+                      {siteConfig.operatingHours.days} · {siteConfig.operatingHours.hours}
+                    </dd>
+                  </div>
+                </div>
               </dl>
 
-              <div className="mt-6">
-                <a
-                  href={`https://wa.me/${siteConfig.whatsapp.number}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#247B7A] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1c6463] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Chat Langsung via WhatsApp</span>
-                </a>
-              </div>
+              <a
+                href={`https://wa.me/${siteConfig.whatsapp.number}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
+              >
+                <MessageCircle className="h-4 w-4 text-[#FFC3A5]" aria-hidden="true" />
+                <span>Chat WhatsApp Sekarang</span>
+              </a>
             </div>
 
-            {/* Operational Map Section (updates cleanly when officialAddress / googleMapsEmbedUrl is configured) */}
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="font-display text-lg font-bold text-slate-950">
-                Peta Lokasi Operasional
+            {/* Outlet Map: Google Maps when configured, otherwise OpenStreetMap Malang Kota */}
+            <div className="rounded-[32px] bg-[#F7F6F8] p-6">
+              <h2 className="font-display text-lg font-extrabold text-[#32143F]">
+                Lokasi &amp; Area Operasional
               </h2>
               {siteConfig.location.googleMapsEmbedUrl ? (
-                <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 aspect-[4/3]">
+                <div className="mt-4 aspect-[4/3] overflow-hidden rounded-2xl">
                   <iframe
-                    title="Peta Lokasi Operasional PickupMe Laundry Malang Kota"
+                    title="Google Maps Lokasi Outlet PickupMe Laundry Malang Kota"
                     src={siteConfig.location.googleMapsEmbedUrl}
                     className="h-full w-full border-0"
                     loading="lazy"
@@ -152,54 +151,58 @@ export function ContactPage() {
                   />
                 </div>
               ) : (
-                <div className="mt-4 rounded-2xl bg-[#FFF8F1] p-5 border border-slate-200">
-                  <p className="text-sm font-semibold text-slate-900">
-                    {siteConfig.location.officialAddress ||
-                      'Pin Google Maps lokasi operasional resmi akan ditampilkan setelah alamat outlet final tersedia.'}
+                <>
+                  <p className="mt-2 text-xs text-[#5C3D68]">
+                    {siteConfig.location.officialOutletAddress ||
+                      'Pin Google Maps lokasi outlet resmi akan tampil otomatis setelah alamat outlet dikonfigurasi di siteConfig.ts. Sementara ini menampilkan peta area Malang Kota (OpenStreetMap).'}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                    Saat ini operasional antar-jemput melayani seluruh 5 kecamatan di wilayah Malang Kota:{' '}
-                    {MALANG_KOTA_DISTRICTS.join(', ')}.
-                  </p>
+                  <div className="mt-4 aspect-[4/3] overflow-hidden rounded-2xl bg-[#EFE8FC]">
+                    <iframe
+                      title="Peta Malang Kota OpenStreetMap PickupMe Laundry"
+                      src={siteConfig.location.openStreetMapEmbedUrl}
+                      className="h-full w-full border-0"
+                      loading="lazy"
+                    />
+                  </div>
                   <a
-                    href={siteConfig.location.googleMapsSearchUrl}
+                    href={siteConfig.location.openStreetMapLinkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#247B7A] hover:underline"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#32143F] hover:underline"
                   >
-                    <span>Lihat Area Malang Kota di Google Maps</span>
+                    <span>Buka Peta Area Malang Kota</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-                </div>
+                </>
               )}
             </div>
           </div>
 
-          {/* Right Column: Contact Message Form */}
+          {/* Right Form Card */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-              <h2 className="font-display text-2xl font-bold text-slate-950">
-                Kirim Pesan atau Pertanyaan
+            <div className="rounded-[32px] bg-[#F7F6F8] p-7 sm:p-10">
+              <h2 className="font-display text-2xl font-extrabold text-[#32143F]">
+                Kirim Pesan via WhatsApp
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Isi formulir di bawah ini untuk menyiapkan pesan pertanyaan langsung ke WhatsApp kami.
+              <p className="mt-2 text-sm text-[#5C3D68]">
+                Isi data berikut untuk langsung menyiapkan pesan ke admin PickupMe Laundry.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div>
-                  <label htmlFor="contact-name" className="block text-sm font-semibold text-slate-900">
-                    Nama Pelanggan <span className="text-red-600">*</span>
+                  <label htmlFor="c-name" className="block text-xs font-bold text-[#32143F]">
+                    Nama Lengkap <span className="text-red-600">*</span>
                   </label>
                   <input
-                    id="contact-name"
+                    id="c-name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Contoh: Nadia Putri"
-                    className="mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:border-[#247B7A] focus:outline-none focus:ring-2 focus:ring-[#78D5D4]/40"
+                    className="mt-1.5 w-full min-h-[46px] rounded-2xl bg-white border border-[#32143F]/15 px-4 py-2.5 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                   />
                   {errors.name && (
-                    <p role="alert" className="mt-1 text-xs font-medium text-red-700">
+                    <p role="alert" className="mt-1 text-xs font-semibold text-red-700">
                       {errors.name}
                     </p>
                   )}
@@ -207,41 +210,38 @@ export function ContactPage() {
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label
-                      htmlFor="contact-whatsapp"
-                      className="block text-sm font-semibold text-slate-900"
-                    >
+                    <label htmlFor="c-wa" className="block text-xs font-bold text-[#32143F]">
                       Nomor WhatsApp <span className="text-red-600">*</span>
                     </label>
                     <input
-                      id="contact-whatsapp"
+                      id="c-wa"
                       type="tel"
                       value={whatsapp}
                       onChange={(e) => setWhatsapp(e.target.value)}
                       placeholder="081234567890"
-                      className="mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:border-[#247B7A] focus:outline-none focus:ring-2 focus:ring-[#78D5D4]/40"
+                      className="mt-1.5 w-full min-h-[46px] rounded-2xl bg-white border border-[#32143F]/15 px-4 py-2.5 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                     />
                     {errors.whatsapp && (
-                      <p role="alert" className="mt-1 text-xs font-medium text-red-700">
+                      <p role="alert" className="mt-1 text-xs font-semibold text-red-700">
                         {errors.whatsapp}
                       </p>
                     )}
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="block text-sm font-semibold text-slate-900">
+                    <label htmlFor="c-email" className="block text-xs font-bold text-[#32143F]">
                       Email (Opsional)
                     </label>
                     <input
-                      id="contact-email"
+                      id="c-email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="nama@email.com"
-                      className="mt-1.5 w-full min-h-[44px] rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-slate-900 focus:border-[#247B7A] focus:outline-none focus:ring-2 focus:ring-[#78D5D4]/40"
+                      className="mt-1.5 w-full min-h-[46px] rounded-2xl bg-white border border-[#32143F]/15 px-4 py-2.5 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                     />
                     {errors.email && (
-                      <p role="alert" className="mt-1 text-xs font-medium text-red-700">
+                      <p role="alert" className="mt-1 text-xs font-semibold text-red-700">
                         {errors.email}
                       </p>
                     )}
@@ -249,19 +249,19 @@ export function ContactPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="block text-sm font-semibold text-slate-900">
-                    Pesan atau Pertanyaan <span className="text-red-600">*</span>
+                  <label htmlFor="c-msg" className="block text-xs font-bold text-[#32143F]">
+                    Pesan / Pertanyaan <span className="text-red-600">*</span>
                   </label>
                   <textarea
-                    id="contact-message"
+                    id="c-msg"
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tulis kebutuhan laundry atau pertanyaan Anda..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 focus:border-[#247B7A] focus:outline-none focus:ring-2 focus:ring-[#78D5D4]/40"
+                    placeholder="Tulis pertanyaan Anda tentang layanan pickup delivery kami..."
+                    className="mt-1.5 w-full rounded-2xl bg-white border border-[#32143F]/15 px-4 py-3 text-sm text-[#32143F] focus:border-[#32143F] focus:outline-none focus:ring-2 focus:ring-[#DCCCF5]"
                   />
                   {errors.message && (
-                    <p role="alert" className="mt-1 text-xs font-medium text-red-700">
+                    <p role="alert" className="mt-1 text-xs font-semibold text-red-700">
                       {errors.message}
                     </p>
                   )}
@@ -269,7 +269,7 @@ export function ContactPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FF9B88] px-8 py-3 text-sm font-bold text-slate-950 shadow-sm transition-colors hover:bg-[#ff8a73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-8 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Send Message</span>
@@ -279,26 +279,23 @@ export function ContactPage() {
               {submittedUrl && (
                 <div
                   role="status"
-                  className="mt-6 rounded-2xl bg-[#78D5D4]/20 p-5 border border-[#78D5D4]/50"
+                  className="mt-6 rounded-2xl bg-[#DCCCF5] p-5 text-[#32143F] animate-fade-up"
                 >
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#247B7A] mt-0.5" aria-hidden="true" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
-                      <h3 className="font-display text-base font-bold text-slate-950">
-                        Pesan Anda Siap Dikirim ke WhatsApp
-                      </h3>
-                      <p className="mt-1 text-sm text-slate-700">
-                        Klik tombol di bawah untuk melanjutkan percakapan langsung dengan admin
-                        PickupMe Laundry.
+                      <p className="font-display font-bold">Pesan siap dikirim ke WhatsApp!</p>
+                      <p className="mt-1 text-xs text-[#32143F]/80">
+                        Klik tombol di bawah untuk melanjutkan percakapan dengan admin kami.
                       </p>
                       <a
                         href={submittedUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#247B7A] px-5 py-2 text-xs font-bold text-white hover:bg-[#1c6463]"
+                        className="mt-3 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-5 py-2 text-xs font-bold text-white hover:bg-[#431c54]"
                       >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        <span>Buka WhatsApp Sekarang</span>
+                        <MessageCircle className="h-4 w-4 text-[#FFC3A5]" aria-hidden="true" />
+                        <span>Buka WhatsApp</span>
                       </a>
                     </div>
                   </div>

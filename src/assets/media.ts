@@ -1,15 +1,13 @@
-import heroFoldedWebp from './images/hero_folded_laundry_1797590617631.webp';
-import heroFoldedJpg from './images/hero_folded_laundry_1797590617631.jpg';
-import hangingGarmentWebp from './images/hanging_garment_care_1797590618510.webp';
-import hangingGarmentJpg from './images/hanging_garment_care_1797590618510.jpg';
-import pickupBagWebp from './images/pickup_laundry_bag_1797590618933.webp';
-import pickupBagJpg from './images/pickup_laundry_bag_1797590618933.jpg';
+import clayWashingWebp from './images/clay_washing_machine_1797672674602.webp';
+import clayWashingJpg from './images/clay_washing_machine_1797672674602.jpg';
+import clayDetergentWebp from './images/clay_detergent_basket_1797672675299.webp';
+import clayDetergentJpg from './images/clay_detergent_basket_1797672675299.jpg';
+import clayDeliveryWebp from './images/clay_folded_delivery_1797672676681.webp';
+import clayDeliveryJpg from './images/clay_folded_delivery_1797672676681.jpg';
 import facilityMachinesWebp from './images/laundry_facility_machines_1797590618438.webp';
 import facilityMachinesJpg from './images/laundry_facility_machines_1797590618438.jpg';
 import courierTeamWebp from './images/courier_pickup_team_1797590618936.webp';
 import courierTeamJpg from './images/courier_pickup_team_1797590618936.jpg';
-import beddingLinenWebp from './images/fresh_bedding_linen_1797590618409.webp';
-import beddingLinenJpg from './images/fresh_bedding_linen_1797590618409.jpg';
 
 export interface MediaAsset {
   webp: string;
@@ -18,34 +16,29 @@ export interface MediaAsset {
 }
 
 export const mediaAssets = {
-  heroFolded: {
-    webp: heroFoldedWebp,
-    jpg: heroFoldedJpg,
-    alt: 'Pakaian dan handuk bersih yang terlipat rapi dari layanan PickupMe Laundry Malang Kota',
+  clayWashingMachine: {
+    webp: clayWashingWebp,
+    jpg: clayWashingJpg,
+    alt: 'Ilustrasi 3D mesin cuci soft clay biru pastel dengan jam pengingat 24 jam PickupMe Laundry',
   },
-  hangingGarment: {
-    webp: hangingGarmentWebp,
-    jpg: hangingGarmentJpg,
-    alt: 'Kemeja dan jas terawat dalam pelindung pakaian gantung layanan Dry Cleaning PickupMe Laundry',
+  clayDetergentBasket: {
+    webp: clayDetergentWebp,
+    jpg: clayDetergentJpg,
+    alt: 'Ilustrasi 3D botol deterjen biru dan keranjang pakaian bersih berwarna lembut PickupMe Laundry',
   },
-  pickupBag: {
-    webp: pickupBagWebp,
-    jpg: pickupBagJpg,
-    alt: 'Tas penjemputan laundry PickupMe Laundry siap diantar dan dijemput kurir di Malang Kota',
+  clayFoldedDelivery: {
+    webp: clayDeliveryWebp,
+    jpg: clayDeliveryJpg,
+    alt: 'Ilustrasi 3D tumpukan pakaian bersih terlipat rapi dan tas laundry lavender PickupMe Laundry',
   },
   facilityMachines: {
     webp: facilityMachinesWebp,
     jpg: facilityMachinesJpg,
-    alt: 'Area pencucian higienis dengan mesin cuci modern dan staf operasional PickupMe Laundry',
+    alt: 'Suasana ruang pencucian higienis modern dan rapi milik PickupMe Laundry di Malang Kota',
   },
   courierTeam: {
     webp: courierTeamWebp,
     jpg: courierTeamJpg,
-    alt: 'Kurir antar-jemput PickupMe Laundry melayani pelanggan di area perumahan Malang Kota',
-  },
-  beddingLinen: {
-    webp: beddingLinenWebp,
-    jpg: beddingLinenJpg,
-    alt: 'Sprei, selimut, dan bed cover bersih yang telah dicuci dan ditata rapi',
+    alt: 'Kurir antar-jemput PickupMe Laundry melayani pelanggan di kawasan perumahan Malang Kota',
   },
 } satisfies Record<string, MediaAsset>;

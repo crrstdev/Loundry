@@ -3,6 +3,9 @@ import {
   SelectedServiceDistrict,
   validateMalangKotaArea,
 } from './areaValidation';
+import { formatServicePrice } from './pricingCalculator';
+
+export { formatServicePrice };
 
 export interface BookingFormInput {
   fullName: string;
@@ -10,14 +13,13 @@ export interface BookingFormInput {
   selectedDistrict: SelectedServiceDistrict;
   pickupAddress: string;
   addressLandmark: string;
-  serviceId: string;
-  estimatedWeight: string;
-  pickupDate: string;
-  pickupSlot: string;
-  notes: string;
   sameDeliveryAddress: boolean;
   deliveryAddress: string;
-  applyPromo: boolean;
+  pickupDate: string;
+  pickupTime: string;
+  serviceId: string;
+  estimatedWeight: string;
+  notes: string;
 }
 
 export interface BookingValidationErrors {
@@ -26,11 +28,11 @@ export interface BookingValidationErrors {
   area?: string;
   pickupAddress?: string;
   addressLandmark?: string;
+  deliveryAddress?: string;
+  pickupDate?: string;
+  pickupTime?: string;
   serviceId?: string;
   estimatedWeight?: string;
-  pickupDate?: string;
-  pickupSlot?: string;
-  deliveryAddress?: string;
 }
 
 export interface ValidatedBookingSummary {
@@ -39,23 +41,14 @@ export interface ValidatedBookingSummary {
   district: string;
   pickupAddress: string;
   addressLandmark: string;
+  deliveryAddress: string;
+  pickupSchedule: string;
   serviceName: string;
   priceLabel: string;
   estimatedWeight: string;
-  pickupSchedule: string;
   notes: string;
-  deliveryAddress: string;
-  promoAppliedLabel: string | null;
   whatsappUrl: string;
   messagePreview: string;
-}
-
-export function formatServicePrice(service: Pick<LaundryServiceConfig, 'pricePerUnit' | 'unitLabel'>): string {
-  if (service.pricePerUnit === null || service.pricePerUnit <= 0) {
-    return 'Hubungi Kami';
-  }
-  const formatted = new Intl.NumberFormat('id-ID').format(service.pricePerUnit);
-  return `Rp ${formatted} / ${service.unitLabel}`;
 }
 
 export function isValidIndonesianPhone(phone: string): boolean {
@@ -73,11 +66,11 @@ export function validateBookingForm(
   const errors: BookingValidationErrors = {};
 
   if (input.fullName.trim().length < 2) {
-    errors.fullName = 'Masukkan nama lengkap Anda.';
+    errors.fullName = 'Masukkan nama pelanggan yang valid.';
   }
 
   if (!isValidIndonesianPhone(input.whatsapp.trim())) {
-    errors.whatsapp = 'Masukkan nomor WhatsApp aktif yang valid (contoh: 0812xxxx).';
+    errors.whatsapp = 'Masukkan nomor WhatsApp aktif (contoh: 081234567890).';
   }
 
   const effectiveDeliveryAddress = input.sameDeliveryAddress
@@ -102,25 +95,25 @@ export function validateBookingForm(
     errors.addressLandmark = 'Tambahkan detail alamat atau patokan lokasi.';
   }
 
-  const service = services.find((item) => item.id === input.serviceId);
-  if (!service) {
-    errors.serviceId = 'Pilih salah satu layanan laundry.';
-  }
-
-  if (!input.estimatedWeight.trim()) {
-    errors.estimatedWeight = 'Masukkan estimasi berat atau jumlah pakaian.';
+  if (!input.sameDeliveryAddress && input.deliveryAddress.trim().length < 6) {
+    errors.deliveryAddress = 'Masukkan lokasi pengantaran di wilayah Malang Kota.';
   }
 
   if (!input.pickupDate.trim()) {
     errors.pickupDate = 'Pilih tanggal penjemputan.';
   }
 
-  if (!input.pickupSlot.trim()) {
-    errors.pickupSlot = 'Pilih jadwal jam penjemputan.';
+  if (!input.pickupTime.trim()) {
+    errors.pickupTime = 'Pilih waktu penjemputan.';
   }
 
-  if (!input.sameDeliveryAddress && input.deliveryAddress.trim().length < 6) {
-    errors.deliveryAddress = 'Masukkan alamat pengantaran di Malang Kota.';
+  const service = services.find((item) => item.id === input.serviceId);
+  if (!service) {
+    errors.serviceId = 'Pilih salah satu jenis layanan laundry.';
+  }
+
+  if (!input.estimatedWeight.trim()) {
+    errors.estimatedWeight = 'Masukkan estimasi berat atau jumlah item laundry.';
   }
 
   return {
@@ -140,35 +133,28 @@ export function buildBookingSummary(
     ? `${input.pickupAddress.trim()} (Sama dengan alamat penjemputan)`
     : input.deliveryAddress.trim();
 
-  const promoAppliedLabel =
-    config.promo.enabled && input.applyPromo
-      ? `${config.promo.headline} (Kode: ${config.promo.code})`
-      : null;
-
-  const pickupSchedule = `${input.pickupDate.trim()} · ${input.pickupSlot.trim()}`;
+  const pickupSchedule = `${input.pickupDate.trim()} · ${input.pickupTime.trim()}`;
   const priceLabel = formatServicePrice(service);
   const notesText = input.notes.trim() || '-';
 
   const lines = [
-    `Halo *${config.brandName}*, saya ingin memesan layanan laundry antar-jemput:`,
+    `Halo *${config.brandName}*, saya ingin booking laundry antar-jemput:`,
     '',
-    `1. Nama Lengkap: ${input.fullName.trim()}`,
+    `1. Nama Pelanggan: ${input.fullName.trim()}`,
     `2. Nomor WhatsApp: ${input.whatsapp.trim()}`,
     `3. Kecamatan (Malang Kota): ${input.selectedDistrict}`,
     `4. Alamat Penjemputan: ${input.pickupAddress.trim()}`,
-    `5. Detail & Patokan Lokasi: ${input.addressLandmark.trim()}`,
-    `6. Pilihan Layanan: ${service.name} (${priceLabel})`,
-    `7. Estimasi Berat / Jumlah: ${input.estimatedWeight.trim()}`,
-    `8. Jadwal Penjemputan: ${pickupSchedule}`,
-    `9. Alamat Pengantaran: ${effectiveDeliveryAddress}`,
-    `10. Catatan Tambahan: ${notesText}`,
+    `5. Detail & Patokan: ${input.addressLandmark.trim()}`,
+    `6. Lokasi Pengantaran: ${effectiveDeliveryAddress}`,
+    `7. Tanggal Pickup: ${input.pickupDate.trim()}`,
+    `8. Waktu Pickup: ${input.pickupTime.trim()}`,
+    `9. Jenis Layanan: ${service.name} (${priceLabel})`,
+    `10. Estimasi Berat / Jumlah: ${input.estimatedWeight.trim()}`,
+    `11. Catatan Tambahan: ${notesText}`,
+    '',
+    `Website: ${config.domain}`,
+    'Mohon konfirmasi jadwal penjemputan kurir. Terima kasih!',
   ];
-
-  if (promoAppliedLabel) {
-    lines.push(`11. Klaim Promo: ${promoAppliedLabel}`);
-  }
-
-  lines.push('', 'Mohon konfirmasi jadwal penjemputan kurir. Terima kasih!');
 
   const messagePreview = lines.join('\n');
   const whatsappUrl = `https://wa.me/${config.whatsapp.number}?text=${encodeURIComponent(
@@ -181,13 +167,12 @@ export function buildBookingSummary(
     district: input.selectedDistrict,
     pickupAddress: input.pickupAddress.trim(),
     addressLandmark: input.addressLandmark.trim(),
+    deliveryAddress: effectiveDeliveryAddress,
+    pickupSchedule,
     serviceName: service.name,
     priceLabel,
     estimatedWeight: input.estimatedWeight.trim(),
-    pickupSchedule,
     notes: notesText,
-    deliveryAddress: effectiveDeliveryAddress,
-    promoAppliedLabel,
     whatsappUrl,
     messagePreview,
   };

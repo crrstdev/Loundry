@@ -1,38 +1,173 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Poppins", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
-  --color-turquoise: #78D5D4;
-  --color-turquoise-deep: #247B7A;
-  --color-coral: #FF9B88;
-  --color-coral-deep: #D95E48;
-  --color-cream: #FFF8F1;
-  --color-ink: #22262A;
-  --color-muted: #5A626A;
+  --font-display: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-lavender: #DCCCF5;
+  --color-lavender-soft: #EFE8FC;
+  --color-purple-deep: #32143F;
+  --color-purple-muted: #5C3D68;
+  --color-peach: #FFC3A5;
+  --color-peach-soft: #FFE8DB;
+  --color-surface-gray: #F7F6F8;
+  --color-accent-blue: #66BDEB;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: var(--color-ink);
+    color: var(--color-purple-deep);
     background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     text-wrap: balance;
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px) rotate(4deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popValue {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: floatBadge 4.6s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-value {
+  animation: popValue 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom Spin Club inspired range slider */
+input[type="range"].pickup-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].pickup-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #32143F;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(50, 20, 63, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].pickup-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].pickup-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #32143F;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(50, 20, 63, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth reveal helper controlled by IntersectionObserver */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth accordion transition via CSS grid rows */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-float-badge,
+  .animate-fade-up,
+  .animate-pop-value {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .accordion-panel {
+    transition: none !important;
   }
 }

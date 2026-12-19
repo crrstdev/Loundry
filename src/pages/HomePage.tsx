@@ -1,471 +1,401 @@
 import { useState } from 'react';
 import {
   ArrowRight,
-  CalendarCheck,
+  ArrowUpRight,
   Check,
-  ChevronLeft,
   ChevronRight,
   Clock,
-  Headphones,
-  MapPin,
-  PhoneCall,
-  Quote,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Tag,
-  Truck,
-  Wallet,
+  RotateCw,
 } from 'lucide-react';
 import { mediaAssets } from '../assets/media';
-import { OptimizedImage } from '../components/OptimizedImage';
-import { ServiceIcon } from '../components/ServiceIcon';
+import { BookingSection } from '../components/BookingSection';
+import { FaqSection } from '../components/FaqSection';
 import type { AppRoute } from '../components/Header';
+import { OptimizedImage } from '../components/OptimizedImage';
+import { PickupAreaSection } from '../components/PickupAreaSection';
+import { CalculatorSelection, PricingCalculator } from '../components/PricingCalculator';
+import { RevealOnScroll } from '../components/RevealOnScroll';
+import { ServiceIcon } from '../components/ServiceIcon';
 import { siteConfig } from '../config/siteConfig';
+import { formatIdr } from '../utils/pricingCalculator';
 
 interface HomePageProps {
-  onNavigate: (path: AppRoute, query?: string) => void;
+  onNavigate: (path: AppRoute, options?: { hash?: string; query?: string }) => void;
 }
 
 const HOW_IT_WORKS_STEPS = [
   {
-    stepNumber: 1,
-    title: '1. You Schedule',
-    description: 'Pelanggan memilih layanan dan menjadwalkan penjemputan sesuai waktu yang diinginkan.',
-    icon: CalendarCheck,
+    number: '01',
+    title: 'BOOK YOUR PICKUP',
+    description:
+      'Choose your preferred pickup schedule and let us collect your laundry right from your doorstep.',
   },
   {
-    stepNumber: 2,
-    title: '2. We Pick Up',
-    description: 'Kurir PickupMe menjemput pakaian langsung di alamat pelanggan area Malang Kota.',
-    icon: Truck,
+    number: '02',
+    title: 'WE CLEAN IT',
+    description:
+      'Your clothes are sorted, washed, dried, and finished with care by our laundry team.',
   },
   {
-    stepNumber: 3,
-    title: '3. We Clean',
-    description: 'Pakaian diproses higienis sesuai layanan yang dipilih dengan kontrol kualitas.',
-    icon: Sparkles,
-  },
-  {
-    stepNumber: 4,
-    title: '4. We Deliver',
-    description: 'Laundry bersih, rapi, dan siap pakai diantarkan kembali ke alamat pelanggan.',
-    icon: Check,
+    number: '03',
+    title: 'FRESH AT YOUR DOOR',
+    description:
+      'Your clean and fresh laundry is delivered back to you, ready to wear.',
   },
 ];
 
-const WHY_CHOOSE_US = [
-  {
-    title: 'Timely Turnaround',
-    description: 'Proses laundry sesuai estimasi agar pakaian kembali tepat waktu.',
-    icon: Clock,
-  },
-  {
-    title: 'Affordable Pricing',
-    description: 'Harga kompetitif dan transparan sesuai jenis layanan yang dipilih.',
-    icon: Wallet,
-  },
-  {
-    title: 'Quality Cleaning',
-    description: 'Penanganan pakaian dengan standar kebersihan yang terjaga.',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Pickup & Delivery',
-    description: 'Antar-jemput praktis langsung dari rumah, kos, atau kantor di Malang Kota.',
-    icon: Truck,
-  },
-  {
-    title: 'Customer Support',
-    description: 'Bantuan pelanggan yang responsif melalui WhatsApp resmi kami.',
-    icon: Headphones,
-  },
+const HERO_MINI_STEPS = [
+  { num: '01', label: 'A proper wash' },
+  { num: '02', label: 'A little care' },
+  { num: '03', label: 'A fresh start' },
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
-  const testimonials = siteConfig.demoTestimonials;
-  const activeTestimonial = testimonials[testimonialIndex];
+  const [openServiceId, setOpenServiceId] = useState<string>(siteConfig.services[0].id);
+  const [bookingPrefill, setBookingPrefill] = useState<CalculatorSelection>({
+    serviceId: siteConfig.services[0].id,
+    estimatedWeight: `${siteConfig.services[0].defaultUnits} ${siteConfig.services[0].unitLabel}`,
+  });
 
-  const handlePrevTestimonial = () => {
-    setTestimonialIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
-  const handleNextTestimonial = () => {
-    setTestimonialIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+  const handleBookFromCalculator = (selection: CalculatorSelection) => {
+    setBookingPrefill(selection);
+    scrollToSection('booking-form');
+  };
+
+  const handleBookFromService = (serviceId: string, defaultUnits: number, unitLabel: string) => {
+    setBookingPrefill({
+      serviceId,
+      estimatedWeight: `${defaultUnits} ${unitLabel}`,
+    });
+    scrollToSection('booking-form');
   };
 
   return (
     <div>
-      {/* 1. Editorial Two-Column Hero Section */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 lg:py-16">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
-            {/* Left Column: Value Proposition + CTAs */}
-            <div className="lg:col-span-6 flex flex-col justify-center py-2">
-              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-2 text-xs font-semibold tracking-wide text-[#247B7A]">
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{siteConfig.heroBadgeText}</span>
-                </span>
-                <span aria-hidden="true" className="hidden sm:inline">·</span>
-                <span className="text-slate-600">{siteConfig.tagline}</span>
-              </div>
+      {/* 1. HERO SECTION (Spin Club inspired wide Lavender Canvas) */}
+      <section className="relative bg-[#DCCCF5] overflow-hidden">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-8 pb-14 lg:pt-12 lg:pb-16">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+            {/* Left Column: Giant Bold Headline + CTAs */}
+            <div className="lg:col-span-6 animate-fade-up">
+              <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
+                Fresh clothes. A fresh kind of free time. · {siteConfig.serviceAreaLabel}
+              </p>
 
-              <h1 className="mt-4 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.12] tracking-tight text-slate-950">
-                Your Laundry, Our Priority.
+              <h1 className="mt-5 font-display text-[3rem] sm:text-[4.25rem] lg:text-[4.75rem] font-extrabold leading-[0.98] tracking-[-0.03em] text-[#32143F]">
+                Life&rsquo;s too
+                <br />
+                short for
+                <br />
+                <span className="text-white">laundry.</span>
               </h1>
 
-              <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-slate-600">
-                Tak perlu repot keluar rumah. PickupMe Laundry siap menjemput, mencuci, dan
-                mengantarkan pakaian bersih langsung ke lokasi Anda.
+              <p className="mt-6 max-w-md text-base sm:text-[17px] leading-relaxed text-[#32143F]/85 font-medium">
+                Your laundry, our responsibility. We pick it up, clean it with care, and bring it
+                back fresh to your doorstep.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/booking')}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FF9B88] px-7 py-3 text-sm font-bold text-slate-950 shadow-sm transition-transform duration-150 hover:bg-[#ff8a73] active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
+                  onClick={() => scrollToSection('booking-form')}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#32143F] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-[0_12px_28px_rgba(50,20,63,0.22)] transition-transform duration-150 hover:bg-[#431c54] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#DCCCF5]"
                 >
-                  <span>Schedule a Pickup</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <span>BOOK A PICKUP</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>
+
                 <button
                   type="button"
-                  onClick={() => onNavigate('/services')}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition-colors duration-150 hover:border-slate-900 hover:bg-slate-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#247B7A]"
+                  onClick={() => scrollToSection('our-services')}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-1.5 px-3 py-3 text-sm font-bold text-[#32143F] hover:text-[#4e2163] transition-colors whitespace-nowrap underline underline-offset-4 decoration-[#32143F]/30 hover:decoration-[#32143F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
                 >
-                  Explore Services
+                  <span>Explore Our Services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            {/* Right Column: Clean Laundry Photo + Turquoise Callout Block (matching reference) */}
-            <div className="lg:col-span-6 flex flex-col overflow-hidden rounded-3xl shadow-sm border border-slate-100">
-              <div className="aspect-[4/3] lg:flex-1 overflow-hidden bg-slate-100">
-                <OptimizedImage
-                  asset={mediaAssets.heroFolded}
-                  priority
-                  className="h-full w-full object-cover"
+            {/* Right Column: Circular White Frame + Floating 3D Clay Washing Machine */}
+            <div className="lg:col-span-6 flex flex-col items-center">
+              <div className="relative w-full max-w-[440px] aspect-square flex items-center justify-center">
+                {/* Soft outer concentric decorative ring */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full border border-white/55 bg-white/15"
                 />
+                {/* Pure white circular backdrop */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-4 sm:inset-5 rounded-full bg-white shadow-[0_28px_64px_rgba(50,20,63,0.12)]"
+                />
+
+                {/* Decorative floating accent bubbles */}
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-14 left-5 h-5 w-5 rounded-full bg-[#66BDEB]/70 blur-[0.5px]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute top-20 left-3 h-3.5 w-3.5 rounded-full bg-[#FFC3A5]"
+                />
+
+                {/* Floating 3D Soft Clay Washing Machine */}
+                <div className="relative z-10 w-[80%] h-[80%] flex items-center justify-center animate-float-gentle">
+                  <OptimizedImage
+                    asset={mediaAssets.clayWashingMachine}
+                    priority
+                    className="h-full w-full object-contain rounded-full mix-blend-multiply"
+                  />
+                </div>
+
+                {/* Floating Dark Purple Badge */}
+                <div className="absolute right-1 top-3 sm:right-2 sm:top-5 z-20 flex h-[92px] w-[92px] sm:h-[104px] sm:w-[104px] flex-col items-center justify-center rounded-full bg-[#32143F] p-2 text-center text-white shadow-[0_14px_30px_rgba(50,20,63,0.28)] animate-float-badge">
+                  <span className="font-display text-sm sm:text-base font-extrabold leading-tight">
+                    Fresh
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold leading-tight text-[#DCCCF5]">
+                    Laundry
+                  </span>
+                  <span className="mt-0.5 text-[9px] sm:text-[10px] font-bold text-[#FFC3A5]">
+                    24/7 Booking
+                  </span>
+                </div>
               </div>
-              <div className="bg-[#78D5D4] px-6 py-7 text-center text-slate-950">
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-900">
-                  WhatsApp Pickup · {siteConfig.serviceAreaLabel}
-                </p>
-                <a
-                  href={`https://wa.me/${siteConfig.whatsapp.number}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center justify-center gap-2 font-display text-2xl font-bold text-slate-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 rounded"
-                >
-                  <PhoneCall className="h-5 w-5" aria-hidden="true" />
-                  <span>{siteConfig.whatsapp.display}</span>
-                </a>
-                <p className="mt-1 text-xs font-medium text-slate-900">
-                  {siteConfig.operatingHours.days} · {siteConfig.operatingHours.hours}
-                </p>
+
+              {/* Spin Club style mini strip below hero illustration */}
+              <div className="mt-5 w-full max-w-[440px]">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="font-display text-sm sm:text-base font-extrabold text-[#32143F]">
+                    Let&rsquo;s lighten your load.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('pricing')}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#32143F] shadow-sm hover:bg-[#EFE8FC] transition-colors whitespace-nowrap"
+                  >
+                    <span>Estimate price</span>
+                    <RotateCw className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="mt-3 h-1 w-full rounded-full bg-white/60 overflow-hidden">
+                  <div className="h-full w-1/3 rounded-full bg-[#32143F]" />
+                </div>
+
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[#32143F]/80">
+                  {HERO_MINI_STEPS.map((step) => (
+                    <span key={step.num} className="inline-flex items-center gap-1">
+                      <span className="font-extrabold tabular-nums text-[#32143F]">{step.num}</span>
+                      <span className="hidden sm:inline">{step.label}</span>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Our Laundry Services Grid */}
-      <section className="bg-[#FFF8F1] py-16 lg:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#247B7A]">
-                Layanan Kami
-              </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
-                Our Laundry Services
-              </h2>
+      {/* 2. SERVICE HIGHLIGHT BAR */}
+      <section aria-label="Keunggulan layanan" className="bg-white border-b border-[#32143F]/10">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-center text-xs sm:text-sm font-bold text-[#32143F]">
+            <div className="inline-flex items-center justify-center gap-2">
+              <Check className="h-4 w-4 shrink-0 text-[#32143F]" strokeWidth={2.5} aria-hidden="true" />
+              <span>Pickup at Your Door</span>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/services')}
-              className="self-start sm:self-auto text-sm font-semibold text-[#247B7A] hover:text-slate-950 underline underline-offset-4 whitespace-nowrap"
-            >
-              Lihat detail tarif & estimasi →
-            </button>
+            <div className="inline-flex items-center justify-center gap-2">
+              <Check className="h-4 w-4 shrink-0 text-[#32143F]" strokeWidth={2.5} aria-hidden="true" />
+              <span>Carefully Washed &amp; Dried</span>
+            </div>
+            <div className="inline-flex items-center justify-center gap-2">
+              <Check className="h-4 w-4 shrink-0 text-[#32143F]" strokeWidth={2.5} aria-hidden="true" />
+              <span>Freshly Packed &amp; Delivered</span>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {siteConfig.services.map((service) => (
-              <article
-                key={service.id}
-                className="flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-7 shadow-sm border border-slate-100 transition-transform duration-150 hover:-translate-y-0.5"
-              >
-                <div>
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#78D5D4]/25 text-[#247B7A]">
-                    <ServiceIcon icon={service.icon} className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-bold text-slate-950">
-                    {service.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {service.shortDescription}
+      {/* 3. HOW IT WORKS (White background, large lavender numerals) */}
+      <section id="how-it-works" className="bg-white py-20 lg:py-28 scroll-mt-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <RevealOnScroll className="text-center">
+            <p className="text-xs font-bold tracking-wide text-[#5C3D68]">
+              The easiest thing on your to-do list
+            </p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.04] tracking-tight text-[#32143F]">
+              Big plans.
+              <br />
+              Small laundry pile.
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[#5C3D68]">
+              Your week is full enough. Let us take care of your laundry.
+            </p>
+          </RevealOnScroll>
+
+          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            {HOW_IT_WORKS_STEPS.map((step, index) => (
+              <RevealOnScroll key={step.number} delayMs={index * 100}>
+                <div className="border-t border-[#32143F]/15 pt-7">
+                  <p className="font-display text-5xl sm:text-6xl font-extrabold leading-none tracking-tight text-[#DCCCF5] tabular-nums">
+                    {step.number}
                   </p>
-                  <ul className="mt-4 space-y-1.5 text-xs text-slate-600">
-                    {service.highlights.map((point) => (
-                      <li key={point} className="flex items-center gap-2">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-[#247B7A]" aria-hidden="true" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="mt-5 font-display text-sm font-extrabold tracking-wider text-[#32143F]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#5C3D68]">
+                    {step.description}
+                  </p>
                 </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                  <span className="text-xs font-medium text-slate-500">
-                    {service.turnaroundEstimate}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/booking', `service=${service.id}`)}
-                    className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#FF9B88] px-5 py-2 text-xs font-bold text-slate-950 transition-colors hover:bg-[#ff8a73] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
-                  >
-                    Order Now
-                  </button>
-                </div>
-              </article>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. How It Works (Turquoise Section matching reference) */}
-      <section className="bg-[#78D5D4] py-16 lg:py-20 text-slate-950">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center">
-          <h2 className="mx-auto max-w-2xl font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
-            The Easiest Way to Do Your Laundry
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-slate-900">
-            Empat langkah sederhana untuk pakaian bersih tanpa harus keluar rumah di wilayah Malang Kota.
-          </p>
-
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS_STEPS.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <div key={item.stepNumber} className="flex flex-col items-center text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#D95E48] shadow-sm">
-                    <IconComponent className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-slate-950">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-900 max-w-[26ch]">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-10">
-            <button
-              type="button"
-              onClick={() => onNavigate('/booking')}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-8 py-3 text-xs font-bold uppercase tracking-wider text-slate-950 shadow-sm transition-transform duration-150 hover:bg-slate-50 active:scale-[0.98] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
-            >
-              Schedule a Pickup
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Asymmetric Promo Collage + Why Choose Us (matching reference split) */}
-      <section className="bg-white py-16 lg:py-20">
+      {/* 4. OUR SERVICES (Full-bleed Peach section with 3D Clay Illustration & Accordion) */}
+      <section id="our-services" className="bg-[#FFC3A5] py-20 lg:py-28 scroll-mt-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left Column: 2x2 Asymmetric Editorial Collage */}
-            <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-              {/* Top-left: Hanging garments photo */}
-              <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100">
-                <OptimizedImage
-                  asset={mediaAssets.hangingGarment}
-                  priority
-                  className="h-full w-full object-cover"
+            {/* Left Column: 3D Clay Detergent Bottle + Laundry Basket */}
+            <RevealOnScroll className="lg:col-span-5 flex justify-center">
+              <div className="relative w-full max-w-[390px] aspect-square flex items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-[#FFE8DB] shadow-[0_24px_56px_rgba(50,20,63,0.08)]"
                 />
-              </div>
-
-              {/* Top-right: Configurable Promo Card (Coral / Peach) */}
-              {siteConfig.promo.enabled ? (
-                <div className="flex flex-col items-center justify-center rounded-2xl bg-[#FF9B88] p-5 sm:p-6 text-center text-slate-950 shadow-sm">
-                  <Tag className="h-5 w-5 text-slate-950 mb-2" aria-hidden="true" />
-                  <p className="font-display text-4xl sm:text-5xl font-bold tracking-tight tabular-nums">
-                    {siteConfig.promo.shortNumber}
-                  </p>
-                  <p className="mt-1 text-sm font-bold text-slate-950">
-                    {siteConfig.promo.headline}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-900">
-                    {siteConfig.promo.description}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/booking', 'promo=10OFF')}
-                    className="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-full bg-white px-5 py-2 text-xs font-bold text-slate-950 shadow-sm transition-colors hover:bg-[#FFF8F1] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
-                  >
-                    {siteConfig.promo.ctaLabel}
-                  </button>
-                </div>
-              ) : (
-                <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100">
+                <div className="relative z-10 w-[86%] h-[86%] overflow-hidden rounded-full animate-float-gentle">
                   <OptimizedImage
-                    asset={mediaAssets.beddingLinen}
+                    asset={mediaAssets.clayDetergentBasket}
                     className="h-full w-full object-cover"
                   />
                 </div>
-              )}
-
-              {/* Bottom-left: Turquoise checkmark editorial block */}
-              <div className="flex flex-col items-center justify-center rounded-2xl bg-[#FFF8F1] p-5 sm:p-6 text-center border border-slate-100">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#78D5D4] text-slate-950">
-                  <Check className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <p className="mt-3 font-display text-sm font-bold text-slate-950">
-                  Don&apos;t Get Up. We Got It.
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  Antar-jemput praktis khusus wilayah Malang Kota.
-                </p>
               </div>
+            </RevealOnScroll>
 
-              {/* Bottom-right: Laundry pickup bag photo with curved bottom-right architectural corner */}
-              <div className="aspect-[3/4] overflow-hidden rounded-2xl rounded-br-[56px] bg-slate-100">
-                <OptimizedImage
-                  asset={mediaAssets.pickupBag}
-                  priority
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
-
-            {/* Right Column: Why Choose Us ("Satisfaction Guaranteed") */}
-            <div className="lg:col-span-6 lg:pl-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#247B7A]">
-                Why Choose Us
+            {/* Right Column: Headline + Interactive Accordion */}
+            <RevealOnScroll className="lg:col-span-7" delayMs={100}>
+              <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
+                A little more care in every cycle
               </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
-                Satisfaction Guaranteed
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold leading-[1.03] tracking-tight text-[#32143F]">
+                Your favourites.
+                <br />
+                In good hands.
               </h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
+                From everyday outfits to your favourite clothes, every piece gets the attention it
+                deserves.
+              </p>
 
-              <div className="mt-8 space-y-5">
-                {WHY_CHOOSE_US.map((benefit) => {
-                  const Icon = benefit.icon;
+              {/* Hairline Accordion */}
+              <div className="mt-8 divide-y divide-[#32143F]/15 border-t border-b border-[#32143F]/15">
+                {siteConfig.services.map((service) => {
+                  const isOpen = openServiceId === service.id;
                   return (
-                    <div key={benefit.title} className="flex items-start gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF8F1] text-[#D95E48] border border-[#FF9B88]/40">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h3 className="font-display text-base font-bold text-slate-950">
-                          {benefit.title}
-                        </h3>
-                        <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
-                          {benefit.description}
-                        </p>
+                    <div key={service.id}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`service-panel-${service.id}`}
+                        onClick={() => setOpenServiceId(isOpen ? '' : service.id)}
+                        className="flex w-full items-center justify-between gap-4 py-4 text-left text-[#32143F] hover:text-[#4e2163] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
+                      >
+                        <span className="inline-flex items-center gap-3">
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                              isOpen ? 'rotate-90 text-[#32143F]' : 'text-[#32143F]/65'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <ServiceIcon icon={service.icon} className="h-4 w-4 shrink-0 text-[#32143F]/80" />
+                          <span className="font-display text-base sm:text-lg font-bold">
+                            {service.name}
+                          </span>
+                        </span>
+                        <span className="text-xs sm:text-sm font-bold tabular-nums text-[#32143F]/85 whitespace-nowrap">
+                          {formatIdr(service.pricePerUnit)} / {service.unitLabel}
+                        </span>
+                      </button>
+
+                      <div
+                        id={`service-panel-${service.id}`}
+                        data-open={isOpen}
+                        className="accordion-panel"
+                      >
+                        <div className="accordion-inner">
+                          <div className="pb-5 pl-7 pr-2 space-y-3">
+                            <p className="text-sm leading-relaxed text-[#32143F]/85">
+                              {service.description}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-[#32143F]">
+                              <span className="inline-flex items-center gap-1.5">
+                                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                                Estimasi: {service.turnaroundEstimate}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span>{service.highlights.join(' · ')}</span>
+                            </div>
+                            <div className="pt-1">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleBookFromService(
+                                    service.id,
+                                    service.defaultUnits,
+                                    service.unitLabel
+                                  )
+                                }
+                                className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#32143F] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
+                              >
+                                <span>Book {service.name}</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="mt-9">
+              <div className="mt-6">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/booking')}
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#FF9B88] px-7 py-3 text-xs font-bold uppercase tracking-wider text-slate-950 shadow-sm transition-colors hover:bg-[#ff8a73] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
+                  onClick={() => onNavigate('/about-us')}
+                  className="text-xs font-bold text-[#32143F] underline underline-offset-4 hover:text-[#4e2163]"
                 >
-                  Schedule a Pickup
+                  Kenali cara kami merawat pakaianmu di halaman About Us →
                 </button>
               </div>
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
 
-      {/* 5. Coral Testimonial Section (clearly labeled as demo data) */}
-      <section className="bg-[#FF9B88] py-16 lg:py-20 text-slate-950">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#D95E48] shadow-sm">
-            <Quote className="h-5 w-5" aria-hidden="true" />
-          </div>
+      {/* 5. SMART PRICING CALCULATOR */}
+      <PricingCalculator onBookEstimate={handleBookFromCalculator} />
 
-          <p className="mt-4 text-xs font-bold uppercase tracking-widest text-slate-900">
-            Ulasan Pelanggan · Data Demo Sementara
-          </p>
+      {/* 6. PICKUP & DELIVERY AREA (OpenStreetMap Malang Kota) */}
+      <PickupAreaSection />
 
-          <blockquote className="mt-5 font-display text-lg sm:text-2xl font-medium leading-relaxed text-slate-950">
-            &ldquo;{activeTestimonial.comment}&rdquo;
-          </blockquote>
+      {/* 7. INTERACTIVE 10-FIELD BOOKING SYSTEM */}
+      <BookingSection
+        initialServiceId={bookingPrefill.serviceId}
+        initialWeight={bookingPrefill.estimatedWeight}
+      />
 
-          {/* Customer Profile & Star Rating */}
-          <div className="mt-7 flex flex-col items-center">
-            <div
-              aria-hidden="true"
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-slate-950 shadow-sm"
-            >
-              {activeTestimonial.initials}
-            </div>
-
-            <div className="mt-3 flex items-center gap-1" aria-label={`Rating ${activeTestimonial.rating} dari 5 bintang`}>
-              {Array.from({ length: activeTestimonial.rating }).map((_, idx) => (
-                <Star
-                  key={idx}
-                  className="h-4 w-4 fill-slate-950 text-slate-950"
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-
-            <p className="mt-2 font-display text-base font-bold text-slate-950">
-              {activeTestimonial.customerName}
-            </p>
-            <p className="text-xs text-slate-900">
-              {activeTestimonial.district} · {activeTestimonial.serviceUsed}
-            </p>
-          </div>
-
-          {/* Interactive Switcher */}
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={handlePrevTestimonial}
-              aria-label="Ulasan sebelumnya"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-slate-950 hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <div className="flex items-center gap-2">
-              {testimonials.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setTestimonialIndex(idx)}
-                  aria-label={`Tampilkan ulasan ${idx + 1}`}
-                  aria-pressed={idx === testimonialIndex}
-                  className={`h-2.5 rounded-full transition-all ${
-                    idx === testimonialIndex ? 'w-7 bg-slate-950' : 'w-2.5 bg-slate-950/35'
-                  }`}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={handleNextTestimonial}
-              aria-label="Ulasan berikutnya"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-slate-950 hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* 8. FAQ ACCORDION */}
+      <FaqSection />
     </div>
   );
 }

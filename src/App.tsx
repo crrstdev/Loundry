@@ -7,12 +7,10 @@ import { BookingPage } from './pages/BookingPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { LegalPage } from './pages/LegalPage';
-import { ServicesPage } from './pages/ServicesPage';
 import { applyRouteSeo } from './utils/seo';
 
 const VALID_ROUTES: readonly AppRoute[] = [
   '/',
-  '/services',
   '/about-us',
   '/contact',
   '/booking',
@@ -45,39 +43,57 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigate = useCallback((nextPath: AppRoute, query?: string) => {
-    const nextSearch = query ? `?${query.replace(/^\?/, '')}` : '';
-    const fullUrl = `${nextPath}${nextSearch}`;
-    if (`${window.location.pathname}${window.location.search}` !== fullUrl) {
-      window.history.pushState({}, '', fullUrl);
-    }
-    setRoute(nextPath);
-    setSearch(nextSearch);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigate = useCallback(
+    (nextPath: AppRoute, options?: { hash?: string; query?: string }) => {
+      const nextSearch = options?.query ? `?${options.query.replace(/^\?/, '')}` : '';
+      const nextHash = options?.hash ? `#${options.hash.replace(/^#/, '')}` : '';
+      const fullUrl = `${nextPath}${nextSearch}${nextHash}`;
+
+      if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== fullUrl) {
+        window.history.pushState({}, '', fullUrl);
+      }
+
+      setRoute(nextPath);
+      setSearch(nextSearch);
+
+      if (nextHash) {
+        const targetId = nextHash.slice(1);
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            const el = document.getElementById(targetId);
+            if (el) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 40);
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    },
+    []
+  );
 
   const searchParams = new URLSearchParams(search);
   const initialServiceId = searchParams.get('service') ?? undefined;
-  const initialPromo = searchParams.get('promo') === '10OFF';
+  const initialWeight = searchParams.get('weight') ?? undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900">
-      <Header currentPath={route} onNavigate={(path) => navigate(path)} />
+    <div className="min-h-screen flex flex-col bg-white text-[#32143F]">
+      <Header currentPath={route} onNavigate={navigate} />
 
       <main className="flex-1">
         {route === '/' && <HomePage onNavigate={navigate} />}
-        {route === '/services' && <ServicesPage onNavigate={navigate} />}
         {route === '/about-us' && <AboutUsPage onNavigate={navigate} />}
         {route === '/contact' && <ContactPage />}
         {route === '/booking' && (
-          <BookingPage initialServiceId={initialServiceId} initialPromo={initialPromo} />
+          <BookingPage initialServiceId={initialServiceId} initialWeight={initialWeight} />
         )}
         {route === '/privacy-policy' && <LegalPage mode="privacy" />}
         {route === '/terms-conditions' && <LegalPage mode="terms" />}
       </main>
 
-      <Footer onNavigate={(path) => navigate(path)} />
-      <FloatingWhatsAppButton />
+      <Footer onNavigate={navigate} />
+      <FloatingWhatsAppButton onNavigate={(path) => navigate(path)} />
     </div>
   );
 }
