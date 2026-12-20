@@ -1,29 +1,50 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BackToTop } from './components/BackToTop';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Footer } from './components/Footer';
 import { AppRoute, Header } from './components/Header';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { AboutUsPage } from './pages/AboutUsPage';
-import { AdminCourierPage } from './pages/AdminCourierPage';
 import { BookingPage } from './pages/BookingPage';
 import { ContactPage } from './pages/ContactPage';
-import { CourierChecklistPage } from './pages/courier/CourierChecklistPage';
-import { CourierDashboardPage } from './pages/courier/CourierDashboardPage';
-import { CourierLoginPage } from './pages/courier/CourierLoginPage';
-import { CourierOrdersPage } from './pages/courier/CourierOrdersPage';
-import { CourierPdfPage } from './pages/courier/CourierPdfPage';
-import { CourierProfilePage } from './pages/courier/CourierProfilePage';
-import { CourierRegisterPage } from './pages/courier/CourierRegisterPage';
-import { CourierVerifyPage } from './pages/courier/CourierVerifyPage';
 import { FaqPage } from './pages/FaqPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { LegalPage } from './pages/LegalPage';
 import { PricingPage } from './pages/PricingPage';
 import { ServicesPage } from './pages/ServicesPage';
-import { VerifyChecklistPage } from './pages/VerifyChecklistPage';
 import { applyRouteSeo } from './utils/seo';
+
+const AdminCourierPage = lazy(() =>
+  import('./pages/AdminCourierPage').then((m) => ({ default: m.AdminCourierPage }))
+);
+const VerifyChecklistPage = lazy(() =>
+  import('./pages/VerifyChecklistPage').then((m) => ({ default: m.VerifyChecklistPage }))
+);
+const CourierChecklistPage = lazy(() =>
+  import('./pages/courier/CourierChecklistPage').then((m) => ({ default: m.CourierChecklistPage }))
+);
+const CourierDashboardPage = lazy(() =>
+  import('./pages/courier/CourierDashboardPage').then((m) => ({ default: m.CourierDashboardPage }))
+);
+const CourierLoginPage = lazy(() =>
+  import('./pages/courier/CourierLoginPage').then((m) => ({ default: m.CourierLoginPage }))
+);
+const CourierOrdersPage = lazy(() =>
+  import('./pages/courier/CourierOrdersPage').then((m) => ({ default: m.CourierOrdersPage }))
+);
+const CourierPdfPage = lazy(() =>
+  import('./pages/courier/CourierPdfPage').then((m) => ({ default: m.CourierPdfPage }))
+);
+const CourierProfilePage = lazy(() =>
+  import('./pages/courier/CourierProfilePage').then((m) => ({ default: m.CourierProfilePage }))
+);
+const CourierRegisterPage = lazy(() =>
+  import('./pages/courier/CourierRegisterPage').then((m) => ({ default: m.CourierRegisterPage }))
+);
+const CourierVerifyPage = lazy(() =>
+  import('./pages/courier/CourierVerifyPage').then((m) => ({ default: m.CourierVerifyPage }))
+);
 
 const VALID_ROUTES: readonly AppRoute[] = [
   '/',
@@ -67,46 +88,47 @@ function isPortalPathname(pathname: string): boolean {
 function renderPortalRoute(pathname: string) {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
 
+  let view = <CourierLoginPage />;
   if (cleaned.startsWith('/verify-checklist/')) {
     const documentCode = decodeURIComponent(cleaned.slice('/verify-checklist/'.length));
-    return <VerifyChecklistPage documentCode={documentCode} />;
+    view = <VerifyChecklistPage documentCode={documentCode} />;
+  } else if (cleaned === '/admin' || cleaned === '/admin/couriers') {
+    view = <AdminCourierPage />;
+  } else if (cleaned === '/courier/register') {
+    view = <CourierRegisterPage />;
+  } else if (cleaned === '/courier/verify') {
+    view = <CourierVerifyPage />;
+  } else if (cleaned === '/courier/dashboard') {
+    view = <CourierDashboardPage />;
+  } else if (cleaned === '/courier/orders') {
+    view = <CourierOrdersPage />;
+  } else if (cleaned === '/courier/profile') {
+    view = <CourierProfilePage />;
+  } else if (cleaned === '/courier/checklist') {
+    view = <CourierChecklistPage />;
+  } else {
+    const pdfMatch = cleaned.match(/^\/courier\/checklist\/([^/]+)\/pdf$/);
+    if (pdfMatch) {
+      view = <CourierPdfPage orderId={decodeURIComponent(pdfMatch[1])} />;
+    } else {
+      const checklistMatch = cleaned.match(/^\/courier\/checklist\/([^/]+)$/);
+      if (checklistMatch) {
+        view = <CourierChecklistPage orderId={decodeURIComponent(checklistMatch[1])} />;
+      }
+    }
   }
 
-  if (cleaned === '/admin' || cleaned === '/admin/couriers') {
-    return <AdminCourierPage />;
-  }
-
-  if (cleaned === '/courier/register') {
-    return <CourierRegisterPage />;
-  }
-  if (cleaned === '/courier/verify') {
-    return <CourierVerifyPage />;
-  }
-  if (cleaned === '/courier/dashboard') {
-    return <CourierDashboardPage />;
-  }
-  if (cleaned === '/courier/orders') {
-    return <CourierOrdersPage />;
-  }
-  if (cleaned === '/courier/profile') {
-    return <CourierProfilePage />;
-  }
-  if (cleaned === '/courier/checklist') {
-    return <CourierChecklistPage />;
-  }
-
-  const pdfMatch = cleaned.match(/^\/courier\/checklist\/([^/]+)\/pdf$/);
-  if (pdfMatch) {
-    return <CourierPdfPage orderId={decodeURIComponent(pdfMatch[1])} />;
-  }
-
-  const checklistMatch = cleaned.match(/^\/courier\/checklist\/([^/]+)$/);
-  if (checklistMatch) {
-    return <CourierChecklistPage orderId={decodeURIComponent(checklistMatch[1])} />;
-  }
-
-  // /courier and /courier/login default to CourierLoginPage
-  return <CourierLoginPage />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F7F6F8] flex items-center justify-center text-sm font-semibold text-[#32143F]">
+          Memuat halaman...
+        </div>
+      }
+    >
+      {view}
+    </Suspense>
+  );
 }
 
 function AppShell() {

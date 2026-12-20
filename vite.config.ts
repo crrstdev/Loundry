@@ -30,6 +30,27 @@ export default defineConfig(() => {
           }
         },
       },
+      // If a package manager cache/symlink exposes an importer path under .bun/install/cache,
+      // re-anchor bare specifier resolution (e.g., @firebase/app peer deps) to project node_modules.
+      {
+        name: 'resolve-bun-cache-peers',
+        async resolveId(source, importer, options) {
+          if (
+            importer &&
+            importer.includes('.bun') &&
+            !source.startsWith('.') &&
+            !source.startsWith('/') &&
+            !source.startsWith('\0')
+          ) {
+            const resolved = await this.resolve(source, path.resolve(__dirname, 'index.html'), {
+              ...options,
+              skipSelf: true,
+            });
+            if (resolved) return resolved;
+          }
+          return null;
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
@@ -37,9 +58,40 @@ export default defineConfig(() => {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
     resolve: {
-      dedupe: ['react', 'react-dom'],
+      preserveSymlinks: true,
+      dedupe: [
+        'react',
+        'react-dom',
+        'firebase',
+        '@firebase/app',
+        '@firebase/auth',
+        '@firebase/firestore',
+        '@firebase/component',
+        '@firebase/util',
+        '@firebase/logger',
+      ],
       alias: {
         '@': path.resolve(__dirname, '.'),
+      },
+    },
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'firebase',
+                test: /node_modules[\\/](firebase|@firebase)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'vendor',
+                test: /node_modules[\\/](react|react-dom|lucide-react)[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
+        },
       },
     },
     server: {
