@@ -2,8 +2,6 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { NextFunction, Request, Response } from 'express';
-import { getApps, initializeApp } from 'firebase-admin/app';
-import { getAuth as getAdminAuth } from 'firebase-admin/auth';
 import firebaseConfig from '../firebase-applet-config.json' with { type: 'json' };
 
 export const ADMIN_BOOTSTRAP_EMAIL = (
@@ -321,16 +319,27 @@ export function resetRateLimiterBuckets(): void {
   buckets.clear();
 }
 
-// Lazy Firebase Admin initialization (used ONLY for verifyIdToken — zero IAM required)
-let firebaseAppInitialized = false;
-function ensureFirebaseAdmin(): void {
-  if (firebaseAppInitialized) return;
-  if (getApps().length === 0) {
-    initializeApp({
-      projectId: firebaseConfig.projectId,
-    });
+// Firebase ID token verification via Node crypto + Google Secure Token x509 certs (zero IAM, zero extra deps)
+const FIREBASE_CERTS_URL =
+  'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';
+
+let cachedCerts: { keys: Record<string, string>; expiresAt: number } | null = null;
+
+async function fetchFirebasePublicCerts(): Promise<Record<string, string>> {
+  const now = Date.now();
+  if (cachedCerts && cachedCerts.expiresAt > now) {
+    return cachedCerts.keys;
   }
-  firebaseAppInitialized = true;
+  const res = await fetch(FIREBASE_CERTS_URL);
+  if (!res.ok) {
+    throw new Error('Failed to fetch Firebase public certificates');
+  }
+  const keys = (await res.json()) as Record<string, string>;
+  const cacheControl = res.headers.get('cache-control') || '';
+  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/);
+  const ttlMs = maxAgeMatch ? Number(maxAgeMatch[1]) * 1000 : 60 * 60 * 1000;
+  cachedCerts = { keys, expiresAt: now + Math.min(ttlMs, 6 * 60 * 60 * 1000) };
+  return keys;
 }
 
 export interface VerifiedFirebaseUser {
@@ -342,16 +351,64 @@ export interface VerifiedFirebaseUser {
 
 export async function verifyFirebaseIdToken(idToken: string): Promise<VerifiedFirebaseUser | null> {
   try {
-    ensureFirebaseAdmin();
-    const decoded = await getAdminAuth().verifyIdToken(idToken);
-    if (!decoded || !decoded.email || decoded.email_verified !== true) {
+    const parts = idToken.split('.');
+    if (parts.length !== 3) return null;
+    const [headerB64, payloadB64, signatureB64] = parts;
+    const header = JSON.parse(base64UrlDecode(headerB64)) as { alg?: string; kid?: string };
+    if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid) {
       return null;
     }
+
+    const certs = await fetchFirebasePublicCerts();
+    const cert = certs[header.kid];
+    if (!cert) return null;
+
+    const sigNormalized = signatureB64.replace(/-/g, '+').replace(/_/g, '/');
+    const sigPad = sigNormalized.length % 4 === 0 ? '' : '='.repeat(4 - (sigNormalized.length % 4));
+    const signatureBuf = Buffer.from(sigNormalized + sigPad, 'base64');
+
+    const verifier = crypto.createVerify('RSA-SHA256');
+    verifier.update(`${headerB64}.${payloadB64}`);
+    verifier.end();
+    if (!verifier.verify(cert, signatureBuf)) {
+      return null;
+    }
+
+    const payload = JSON.parse(base64UrlDecode(payloadB64)) as {
+      aud?: string;
+      iss?: string;
+      sub?: string;
+      exp?: number;
+      iat?: number;
+      auth_time?: number;
+      email?: string;
+      email_verified?: boolean;
+      name?: string;
+    };
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    const projectId = firebaseConfig.projectId;
+    if (
+      payload.aud !== projectId ||
+      payload.iss !== `https://securetoken.google.com/${projectId}` ||
+      typeof payload.sub !== 'string' ||
+      payload.sub.length === 0 ||
+      payload.sub.length > 128 ||
+      typeof payload.exp !== 'number' ||
+      payload.exp <= nowSec ||
+      typeof payload.iat !== 'number' ||
+      payload.iat > nowSec + 300 ||
+      typeof payload.email !== 'string' ||
+      payload.email_verified !== true
+    ) {
+      return null;
+    }
+
     return {
-      uid: decoded.uid,
-      email: decoded.email.toLowerCase(),
+      uid: payload.sub,
+      email: payload.email.toLowerCase(),
       emailVerified: true,
-      name: typeof decoded.name === 'string' ? decoded.name : undefined,
+      name: typeof payload.name === 'string' ? payload.name : undefined,
     };
   } catch {
     return null;
