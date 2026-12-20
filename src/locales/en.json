@@ -12,6 +12,18 @@
       "title": "PickupMe Laundry – Laundry Pickup & Delivery in Malang City",
       "description": "PickupMe Laundry Malang: modern laundry pickup and delivery service exclusively for Malang City. Picked up, washed with care, and delivered fresh to your doorstep."
     },
+    "services": {
+      "title": "Our Services – PickupMe Laundry Malang City",
+      "description": "Browse our laundry services in Malang City: Laundry by Weight, Wash and Iron, Bed Cover, Bedsheets, Ironing Only, and upcoming services."
+    },
+    "pricing": {
+      "title": "Pricing – PickupMe Laundry Malang City",
+      "description": "Transparent pricing at PickupMe Laundry Malang City. View rates per kg, per item, and flat round-trip pickup & delivery fees."
+    },
+    "howItWorks": {
+      "title": "How It Works – PickupMe Laundry Malang City",
+      "description": "Three easy steps for doorstep laundry pickup and delivery across all five Malang City districts."
+    },
     "about": {
       "title": "About Us – PickupMe Laundry Malang City",
       "description": "More than laundry, more time for life. Discover the story, mission, and commitment behind PickupMe Laundry in Malang City."
@@ -21,16 +33,24 @@
       "description": "Reach PickupMe Laundry on WhatsApp, Instagram @pickupmelaundry.mlg, or explore our Malang City coverage map."
     },
     "booking": {
-      "title": "Book a Pickup – PickupMe Laundry Malang City",
-      "description": "Schedule a laundry pickup and delivery anywhere in Malang City with instant confirmation sent straight to official PickupMe Laundry WhatsApp."
+      "title": "Book & Price Estimate – PickupMe Laundry Malang City",
+      "description": "Estimate your laundry order and schedule doorstep pickup in Malang City with automated WhatsApp confirmation."
+    },
+    "faq": {
+      "title": "FAQ – PickupMe Laundry Malang City",
+      "description": "Quick answers on booking, Malang City coverage, pickup & delivery fees, turnaround times, and payment methods."
     },
     "privacy": {
       "title": "Privacy Policy – PickupMe Laundry",
       "description": "Privacy policy describing how PickupMe Laundry handles booking and inquiry details in Malang City."
     },
     "terms": {
-      "title": "Terms & Conditions – PickupMe Laundry",
-      "description": "Terms and conditions governing PickupMe Laundry pickup, washing, and delivery services in Malang City."
+      "title": "Service Terms & Conditions – PickupMe Laundry",
+      "description": "Service terms and conditions covering color-bleeding risks, item count checks, handover checklists, and claims at PickupMe Laundry Malang City."
+    },
+    "cancellation": {
+      "title": "Cancellation Policy – PickupMe Laundry",
+      "description": "Guidelines for rescheduling and canceling laundry pickup and delivery orders in Malang City."
     }
   },
   "common": {
@@ -42,7 +62,11 @@
     "perKg": "kg",
     "perItem": "item",
     "requiredMark": "*",
-    "optional": "Optional"
+    "optional": "Optional",
+    "available": "Available",
+    "comingSoon": "Coming Soon",
+    "startingFrom": "From",
+    "notAvailableYet": "Coming soon — not open for booking yet"
   },
   "nav": {
     "mainAria": "Main navigation",
@@ -50,26 +74,27 @@
     "openMenuAria": "Open navigation menu",
     "closeMenuAria": "Close navigation menu",
     "home": "Home",
-    "howItWorks": "How It Works",
-    "services": "Our Services",
+    "services": "Services",
     "pricing": "Pricing",
+    "howItWorks": "How It Works",
     "about": "About Us",
-    "contact": "Contact Us",
+    "contact": "Contact",
+    "faq": "FAQ",
     "bookNow": "Book Now"
   },
   "hero": {
     "eyebrow": "Fresh clothes. A fresh kind of free time. · Malang City, East Java",
     "headlineBefore": "Life's too short for",
     "headlineHighlight": "laundry.",
-    "subtitle": "We pick it up, wash it with care, and bring it back fresh to your doorstep. Enjoy more free time without worrying about laundry.",
-    "ctaPrimary": "Book a Pickup",
-    "ctaSecondary": "Explore Services",
+    "subtitle": "We pick it up, wash it with care, and bring it back clean and fresh. Enjoy more time for the things you love.",
+    "ctaPrimary": "Book Laundry",
+    "ctaSecondary": "View Services",
     "clayImageAlt": "3D soft clay pastel blue washing machine illustration with 24-hour reminder clock by PickupMe Laundry",
     "badgeLine1": "Fresh",
     "badgeLine2": "Laundry",
     "badgeLine3": "24/7 Booking",
     "miniTitle": "Let's lighten your load.",
-    "miniCta": "Estimate price",
+    "miniCta": "See pricing",
     "miniStep1": "A proper wash",
     "miniStep2": "A little care",
     "miniStep3": "A fresh start"
@@ -80,11 +105,29 @@
     "item2": "Carefully Washed & Dried",
     "item3": "Freshly Packed & Delivered"
   },
+  "home": {
+    "featuredEyebrow": "Featured Services",
+    "featuredTitle": "Your favourites. In good hands.",
+    "featuredSubtitle": "Pick the care that fits your week. Explore the full catalog and availability on our Services page.",
+    "featuredCta": "View All Services",
+    "pricingBannerEyebrow": "Transparent With Zero Hidden Fees",
+    "pricingBannerTitle": "Clear pricing from the start.",
+    "pricingBannerSubtitle": "Check our official rates per kilogram, per item, and flat round-trip pickup & delivery fees across Malang City.",
+    "pricingBannerCta": "View Pricing Table",
+    "pricingBannerWaCta": "Ask via WhatsApp",
+    "whyCards": [
+      { "title": "Separated Washing", "desc": "Every order is washed separately for hygiene and peace of mind." },
+      { "title": "Malang City Coverage", "desc": "Serving Klojen, Blimbing, Lowokwaru, Sukun, and Kedungkandang." },
+      { "title": "Fast Confirmation", "desc": "Cleanly formatted order details sent straight to official WhatsApp." }
+    ]
+  },
   "howItWorks": {
     "eyebrow": "The easiest thing on your to-do list",
     "titleLine1": "Big plans.",
     "titleLine2": "Small laundry pile.",
-    "subtitle": "Your week is full enough. Let us take care of your laundry.",
+    "subtitle": "Your week is full enough. Let us take care of your laundry in three simple steps.",
+    "ctaPrimary": "Book a Pickup",
+    "ctaSecondary": "View Pricing",
     "steps": [
       {
         "number": "01",
@@ -104,82 +147,85 @@
     ]
   },
   "servicesSection": {
-    "eyebrow": "A little more care in every cycle",
-    "titleLine1": "Your favourites.",
-    "titleLine2": "In good hands.",
-    "subtitle": "From everyday outfits to bedsheets and delicate pieces, every item gets the attention it deserves.",
+    "eyebrow": "Service Catalog · Malang City",
+    "title": "Our Laundry Services.",
+    "subtitle": "From everyday outfits to bedsheets and bed covers, find the care you need with transparent rates and live availability.",
     "clayImageAlt": "3D soft clay blue detergent bottle and clean laundry basket illustration by PickupMe Laundry",
-    "estimatePrefix": "Turnaround:",
-    "bookPrefix": "Book",
-    "aboutLink": "Discover how we care for your garments on About Us →"
+    "orderBtn": "Book Now",
+    "askWaBtn": "Ask via WhatsApp",
+    "comingSoonBtn": "Coming Soon",
+    "feeNoticeTitle": "Pickup & delivery note:",
+    "feeNoticeText": "Service rates exclude round-trip Pickup & Delivery ({pickup}) and Service Fee ({service}) per transaction across Malang City.",
+    "viewPricingBtn": "View Full Pricing Table"
   },
   "services": {
     "laundry-kiloan": {
       "name": "Laundry by Weight",
-      "description": "Ideal for everyday outfits for students, professionals, and families. Washed separately per customer, hygienically dried, and neatly folded ready for your closet.",
-      "highlights": ["Separated per customer", "Gentle fabric-safe detergent", "Neatly folded & fresh scent"],
+      "description": "Practical laundry care for everyday outfits with dedicated washing attention.",
+      "highlights": ["Separated per customer", "Gentle fabric-safe detergent", "Neatly folded & fresh"],
       "turnaround": "2 – 3 business days"
     },
     "laundry-express": {
       "name": "Express Laundry",
-      "description": "Need clean clothes in a hurry? Our priority queue handles your order faster based on daily slot availability.",
-      "highlights": ["Priority queue", "Wash, dry & neat press", "WhatsApp status updates"],
-      "turnaround": "6 – 12 hours (subject to slots)"
+      "description": "Faster turnaround laundry service designed for urgent needs.",
+      "highlights": ["Priority queue", "Shorter turnaround", "WhatsApp status updates"],
+      "turnaround": "Coming soon"
     },
     "cuci-dan-setrika": {
       "name": "Wash and Iron",
-      "description": "Complete wash, dry, steam-ironing, and ready-to-wear packaging so all you need to do is put your clothes on.",
-      "highlights": ["Temperature-controlled steam iron", "Crisp & wrinkle-free", "Folded or hung options"],
+      "description": "Clothes are washed, dried, and pressed so they are ready to wear again.",
+      "highlights": ["Temperature-controlled steam iron", "Crisp & wrinkle-free", "Ready to wear"],
       "turnaround": "2 – 3 business days"
-    },
-    "setrika-saja": {
-      "name": "Ironing Only",
-      "description": "Already washed at home but tired of ironing? Hand over your clean, dry garments for a crisp steam-iron finish.",
-      "highlights": ["For clean & dry clothes only", "Fabric-safe steam pressing", "Ready to store or wear"],
-      "turnaround": "1 – 2 business days"
     },
     "bed-cover": {
       "name": "Bed Cover",
-      "description": "Large-capacity deep cleaning tailored for thick bed covers and comforters so they return fluffy, dust-free, and fresh.",
+      "description": "Dedicated bed cover cleaning to keep your bedding clean and fresh.",
       "highlights": ["Large-capacity machines", "Residue-free rinse", "Sealed neat packaging"],
       "turnaround": "2 – 3 business days"
     },
     "sprei": {
       "name": "Bedsheets",
-      "description": "Gentle washing and smoothing for bedsheets and pillowcases to keep your bedroom clean, hygienic, and cozy every night.",
-      "highlights": ["Gentle hygienic wash", "Soft skin-friendly press", "Separated per set"],
+      "description": "Gentle bedsheet washing to keep your sleep essentials fresh and hygienic.",
+      "highlights": ["Gentle hygienic wash", "Smooth comfortable finish", "Separated per set"],
       "turnaround": "2 – 3 business days"
     },
     "laundry-satuan": {
       "name": "Individual Items",
-      "description": "Special piece-by-piece care for jackets, blazers, formal shirts, kebaya, or delicate fabrics needing extra attention.",
-      "highlights": ["Individual garment care", "Care-label inspection", "Neat hanging packaging"],
-      "turnaround": "2 – 4 business days"
+      "description": "Piece-by-piece cleaning for selected garments and specialty items.",
+      "highlights": ["Individual handling", "Delicate fabric care", "Neat hanging packaging"],
+      "turnaround": "Coming soon"
+    },
+    "setrika-saja": {
+      "name": "Ironing Only",
+      "description": "Professional ironing to keep your clean clothes crisp and ready to wear.",
+      "highlights": ["Clean & dry garments only", "Fabric-safe steam press", "Ready to store"],
+      "turnaround": "1 – 2 business days"
     }
   },
   "pricing": {
-    "eyebrow": "Less mystery. More clean laundry.",
-    "titleLine1": "A lighter load.",
-    "titleLine2": "A clear price.",
-    "subtitle": "No complicated subscriptions. Just transparent pay-as-you-go pricing before our courier picks up your order in Malang City.",
-    "disclaimer": "Final price will be confirmed after laundry weighing.",
-    "freePickupNote": "Free pickup & delivery for orders by weight of at least {threshold} kg in Malang City.",
-    "cardTitle": "Your Weekly Reset",
-    "cardBadge": "Pay as you go",
-    "serviceLabel": "Select service type",
-    "weightLabelKg": "How big is your laundry load?",
-    "weightLabelItem": "How many items?",
-    "decreaseAria": "Decrease {unit} count",
-    "increaseAria": "Increase {unit} count",
-    "minLabel": "Light / {min} {unit}",
-    "maxLabel": "Full / {max} {unit}",
-    "pickupToggle": "Pickup & Delivery (Malang City)",
-    "additionalFeeLabel": "Service surcharge",
-    "pickupFeeLabel": "Pickup & delivery fee",
-    "selfDropLabel": "Self drop-off",
-    "freeLabel": "Free",
-    "totalLabel": "Estimated total",
-    "cta": "Book Your Laundry"
+    "eyebrow": "Official Rate Card · Malang City",
+    "title": "Transparent Pricing, Easier Laundry.",
+    "subtitle": "Find the service that fits your laundry needs.",
+    "tableColService": "Service",
+    "tableColPrice": "Price",
+    "tableColUnit": "Unit",
+    "tableColStatus": "Status",
+    "feesCardTitle": "Pickup & Delivery Fee Setup",
+    "feesCardSubtitle": "Flat per-transaction fee across all of Malang City — never multiplied by weight.",
+    "feeColComponent": "Component",
+    "feeColCost": "Fee",
+    "pickupDeliveryLabel": "Round-Trip Pickup & Delivery",
+    "serviceFeeLabel": "Service Fee",
+    "totalAdditionalLabel": "Total Additional Fees",
+    "notesTitle": "Important Notes",
+    "notes": [
+      "Laundry prices do not yet include round-trip pickup & delivery and service fees.",
+      "Final weight follows actual weighing performed by our operations team.",
+      "Prices and turnaround estimates can be confirmed via WhatsApp.",
+      "Services marked Coming Soon cannot be selected for booking."
+    ],
+    "ctaBook": "Estimate & Book Now",
+    "ctaServices": "View Service Details"
   },
   "pickupArea": {
     "eyebrow": "Malang City only · 5 Districts",
@@ -209,92 +255,144 @@
     "evening": "Evening (16:00 – 19:00 WIB)"
   },
   "booking": {
-    "eyebrow": "Pickup & Delivery · Malang City Only",
-    "titleHome": "Ready to lighten your load?",
-    "titleStandalone": "Book Your Laundry Pickup.",
-    "subtitle": "Fill in your pickup details below. An automatically formatted message will be prepared and ready to send straight to official PickupMe Laundry WhatsApp.",
+    "eyebrow": "Estimator & Booking · Malang City Only",
+    "title": "Book & Estimate Payment.",
+    "subtitle": "Select your service and quantity to see your automatic cost breakdown, then send a preformatted booking message straight to official PickupMe Laundry WhatsApp.",
     "outsideAreaTitle": "Sorry, PickupMe Laundry currently only serves the Malang City area.",
     "outsideAreaDetail": "Our pickup service currently covers Klojen, Blimbing, Lowokwaru, Sukun, and Kedungkandang districts (Malang City).",
     "selectDistrictError": "Please select a district inside Malang City first.",
+    "sectionService": "1. Service & Quantity",
+    "service": "Service Type",
+    "weightLabelKg": "Laundry Weight (kg)",
+    "weightLabelItem": "Number of Items",
+    "decreaseAria": "Decrease {unit} count",
+    "increaseAria": "Increase {unit} count",
+    "pickupToggle": "Include Round-Trip Pickup & Delivery (Malang City)",
+    "pickupToggleHint": "Flat Rp10.000 round-trip + Rp2.500 Service Fee per transaction.",
+    "comingSoonNote": "Coming Soon services (Express Laundry & Individual Items) cannot be selected until available.",
+    "sectionCustomer": "2. Customer Information",
     "name": "Full Name",
     "namePlaceholder": "Example: Nadia Putri",
     "whatsapp": "WhatsApp Number",
     "whatsappPlaceholder": "081234567890",
+    "sectionSchedule": "3. Pickup Schedule",
+    "date": "Pickup Date",
+    "time": "Pickup Time",
+    "sectionPickup": "4. Pickup Address",
     "district": "District (Malang City Only)",
     "districtPlaceholder": "Select a District in Malang City",
     "districtItem": "{district} District (Malang City)",
     "districtOutside": "Outside Malang City (Batu City / Malang Regency / Other)",
-    "pickup": "Pickup Address",
-    "pickupPlaceholder": "Jl. Soekarno Hatta No. 45, Mojolangu, Malang City",
+    "subDistrict": "Urban Village (Kelurahan)",
+    "subDistrictPlaceholder": "Example: Mojolangu / Oro-Oro Dowo",
+    "pickup": "Full Pickup Address",
+    "pickupPlaceholder": "Jl. Soekarno Hatta No. 45, Malang City",
     "landmark": "Address Details & Landmark",
     "landmarkPlaceholder": "White gate, next to mini market / room No. 4",
+    "googleMaps": "Google Maps Link",
+    "googleMapsPlaceholder": "https://maps.app.goo.gl/...",
+    "sectionDelivery": "5. Delivery Address & Notes",
     "sameDelivery": "Delivery address is the same as pickup address",
     "delivery": "Delivery Address",
     "deliveryPlaceholder": "Jl. Ijen No. 18, Klojen, Malang City",
-    "date": "Pickup Date",
-    "time": "Pickup Time",
-    "service": "Service Type",
-    "weight": "Laundry Weight",
-    "weightPlaceholder": "Example: 5 kg or 2 items",
     "notes": "Additional Notes",
     "notesPlaceholder": "Example: Separate white clothes, mild scent, call before arrival",
-    "submit": "Submit Order",
+    "submit": "Order via WhatsApp",
+    "estimateCardTitle": "Estimated Payment Breakdown",
+    "estimateCardBadge": "Auto-calculated",
+    "estimateColItem": "Item",
+    "estimateColCost": "Cost",
+    "estimateLaundryRow": "{service} {qty} {unit} × {price}",
+    "estimatePickupRow": "Round-Trip Pickup & Delivery",
+    "estimateSelfDrop": "Self drop-off",
+    "estimateServiceFeeRow": "Service Fee",
+    "estimateTotalRow": "TOTAL",
+    "estimateDisclaimer": "Total payment is an estimate. Final amount will follow actual weighing and admin confirmation.",
     "validation": {
       "fullName": "Please enter a valid full name.",
       "whatsapp": "Please enter an active WhatsApp number (e.g., 081234567890).",
+      "subDistrict": "Please enter the urban village (kelurahan) in Malang City.",
       "pickupAddress": "Please enter a complete pickup address in Malang City.",
       "addressLandmark": "Please add address details or a nearby landmark.",
       "deliveryAddress": "Please enter a delivery address in Malang City.",
       "pickupDate": "Please select a pickup date.",
       "pickupTime": "Please select a pickup time slot.",
-      "serviceId": "Please select a laundry service type.",
-      "estimatedWeight": "Please enter estimated weight or number of items."
+      "serviceId": "Please select an available service (not Coming Soon).",
+      "quantity": "Please enter a weight or item count of at least 1.",
+      "consent": "You must check both Terms & Conditions consent boxes before sending your order."
+    },
+    "consent": {
+      "sectionTitle": "6. Customer Consent",
+      "termsCheckboxPrefix": "I have read, understood, and agree to the ",
+      "termsLinkText": "Terms & Conditions",
+      "termsCheckboxSuffix": " of PickupMe Laundry, including terms on color-bleeding garments, item count verification, and loss claim procedures.",
+      "detailsCheckbox": "I confirm that the garment count and item condition details to be handed over are accurate.",
+      "requiredNotice": "Consent is required: check both boxes above to enable the WhatsApp order button.",
+      "acceptedNotice": "Consent recorded (Version {version}). Ready to send on WhatsApp.",
+      "checklistToggleShow": "Fill Courier Handover Checklist (Optional)",
+      "checklistToggleHide": "Hide Courier Handover Checklist"
     },
     "summary": {
       "ariaLabel": "WhatsApp Order Summary",
       "title": "Order Ready to Send on WhatsApp",
       "nameWhatsapp": "Name & WhatsApp",
-      "serviceEstimate": "Service & Estimate",
+      "serviceEstimate": "Service & Quantity",
       "districtSchedule": "District & Schedule",
-      "rate": "Reference Rate",
       "pickupAddress": "Pickup Address",
       "deliveryAddress": "Delivery Address",
       "notes": "Additional Notes",
-      "estimatedCost": "Estimated Cost",
-      "estimatedCostNote": "Final price confirmed after actual weighing.",
+      "totalEstimate": "Estimated Total",
       "sameAsPickupSuffix": "(Same as pickup address)",
-      "helperText": "Click the button below to open official PickupMe Laundry WhatsApp with your prefilled message.",
-      "openWhatsApp": "Open WhatsApp Now",
-      "notCalculated": "Confirmed after weighing"
+      "helperText": "Click below to open official PickupMe Laundry WhatsApp (081299961712) with your prefilled message.",
+      "openWhatsApp": "Open WhatsApp Now"
     }
   },
   "whatsappMessages": {
-    "greeting": "Hello *{brandName}*, I would like to book a laundry pickup & delivery order:",
-    "sectionCustomer": "*Customer Information*",
-    "labelName": "Full Name",
-    "labelWhatsapp": "WhatsApp Number",
-    "sectionPickup": "*Pickup Details*",
-    "labelDistrict": "District (Malang City)",
-    "labelPickupAddress": "Pickup Address",
-    "labelLandmark": "Details & Landmark",
-    "labelPickupDate": "Pickup Date",
-    "labelPickupTime": "Pickup Time",
-    "sectionLaundry": "*Laundry Details*",
-    "labelService": "Service Type",
-    "labelWeight": "Laundry Weight / Items",
-    "labelNotes": "Additional Notes",
-    "sectionDelivery": "*Delivery Details*",
-    "labelDeliveryAddress": "Delivery Address",
+    "headerTitle": "🧺 BOOKING PICKUPME LAUNDRY",
+    "introLine1": "Hello PickupMe Laundry!",
+    "introLine2": "I would like to place a laundry order.",
+    "sectionCustomer": "1. CUSTOMER INFORMATION",
+    "labelName": "Name",
+    "labelWhatsapp": "WhatsApp",
+    "sectionService": "2. SERVICE DETAILS",
+    "labelService": "Service type",
+    "labelWeight": "Laundry weight",
+    "labelItemCount": "Item count",
+    "sectionSchedule": "3. PICKUP SCHEDULE",
+    "labelDate": "Date",
+    "labelTime": "Time",
+    "sectionPickup": "4. PICKUP ADDRESS",
+    "labelAddress": "Address",
+    "labelDistrict": "District",
+    "labelSubDistrict": "Urban Village",
+    "labelLandmark": "Landmark",
+    "labelMaps": "Google Maps",
+    "sectionDelivery": "5. DELIVERY ADDRESS",
+    "labelNotes": "Notes",
     "sameAsPickup": "Same as pickup address",
-    "sectionCost": "*Estimated Cost*",
-    "labelRate": "Service Rate",
-    "labelEstimate": "Estimated Total",
-    "labelEstimateFallback": "Confirmed after actual weighing",
-    "estimateDisclaimer": "Final price will be confirmed after laundry weighing.",
-    "sectionConfirm": "*Confirmation Request*",
-    "confirmText": "Please confirm my courier pickup schedule and estimated cost. Thank you!",
-    "websiteLabel": "Website",
+    "sectionCost": "6. ESTIMATED COST BREAKDOWN",
+    "labelLaundryCost": "Laundry Cost",
+    "labelPickupFee": "Round-Trip Pickup & Delivery",
+    "selfDropLabel": "Self drop-off",
+    "labelServiceFee": "Service Fee",
+    "labelTotalEstimate": "ESTIMATED TOTAL",
+    "sectionConsent": "7. CUSTOMER CONSENT",
+    "labelConsentStatus": "Consent status",
+    "consentStatusAccepted": "Agreed",
+    "labelConsentItems": "Item count & condition confirmed",
+    "consentItemsYes": "Confirmed accurate",
+    "labelTermsVersion": "Terms Version",
+    "labelConsentTime": "Consent timestamp",
+    "confirmHeading": "Please confirm:",
+    "confirmItem1": "Pickup schedule availability.",
+    "confirmItem2": "Final weight and pricing.",
+    "confirmItem3": "Estimated turnaround time.",
+    "confirmItem4": "Payment details.",
+    "thanks": "Thank you.",
+    "footerBrand": "PICKUPME LAUNDRY",
+    "footerTagline": "Less Laundry, More Living.",
     "floatingPrefill": "Hello PickupMe Laundry, I would like to ask about laundry pickup & delivery in Malang City.",
+    "serviceInquiry": "Hello PickupMe Laundry, I would like to ask about the {service} service in Malang City.",
     "contactGreeting": "Hello *{brandName}*, I have a question:",
     "contactName": "Name",
     "contactWhatsapp": "WhatsApp",
@@ -304,16 +402,20 @@
   "faq": {
     "eyebrow": "Need a quick answer?",
     "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know about pickup & delivery, pricing, and schedules at PickupMe Laundry Malang City.",
+    "ctaTitle": "Still have a question?",
+    "ctaSubtitle": "Our team is ready to help via official PickupMe Laundry WhatsApp.",
+    "ctaButton": "Ask via WhatsApp",
     "items": [
       {
         "id": "faq-booking",
         "question": "How do I book a laundry pickup?",
-        "answer": "Simply fill out the booking form on this page with your name, WhatsApp number, Malang City address, pickup schedule, and service type. Once submitted, an auto-formatted message opens in PickupMe Laundry WhatsApp for courier confirmation."
+        "answer": "Open the Book Now page, select an available service, enter your load size to preview the estimated cost, and complete your Malang City address. Once submitted, an auto-formatted message is ready to send on WhatsApp."
       },
       {
         "id": "faq-pickup",
-        "question": "Do you provide pickup and delivery?",
-        "answer": "Yes! We pick up and deliver straight to the front door of your home, boarding house, apartment, or office during your selected morning, afternoon, or evening slot."
+        "question": "How much is pickup and delivery?",
+        "answer": "Round-trip Pickup & Delivery is Rp10.000 plus a Rp2.500 Service Fee per transaction (Rp12.500 total additional fees). It is a flat per-transaction fee across Malang City and is never multiplied by weight."
       },
       {
         "id": "faq-area",
@@ -321,14 +423,14 @@
         "answer": "PickupMe Laundry currently serves administrative Malang City only (Klojen, Blimbing, Lowokwaru, Sukun, and Kedungkandang). We do not accept automated bookings outside Malang City such as Batu City or Malang Regency."
       },
       {
-        "id": "faq-duration",
-        "question": "How long does the laundry process take?",
-        "answer": "Ironing Only takes 1–2 business days, Laundry by Weight / Wash and Iron / Bed Cover / Bedsheets take 2–3 business days, Individual Items take 2–4 business days, while Express Laundry completes in 6–12 hours subject to daily slot availability."
+        "id": "faq-coming-soon",
+        "question": "Why are Express Laundry and Individual Items unavailable?",
+        "answer": "Express Laundry and Individual Items are currently marked Coming Soon while we finalize operational readiness. You can still book Laundry by Weight, Wash and Iron, Ironing Only, Bed Cover, or Bedsheets."
       },
       {
         "id": "faq-price",
-        "question": "How can I check the price?",
-        "answer": "Use the pricing estimator above to calculate your approximate cost by weight or item count. The final total will be confirmed by our team after actual weighing."
+        "question": "Is the calculator price final?",
+        "answer": "Amounts shown in the calculator are initial estimates based on your entered weight or item count. The final total will match actual weighing and be confirmed by our admin via WhatsApp."
       },
       {
         "id": "faq-separate",
@@ -368,7 +470,7 @@
       },
       {
         "title": "Transparent Pricing",
-        "desc": "Check your estimate before booking, with no confusing subscription fees."
+        "desc": "Check your estimate before booking, with zero hidden fees."
       },
       {
         "title": "Responsive Support",
@@ -379,7 +481,7 @@
     "commitmentTitle": "Your clothes cared for like our own.",
     "commitmentBody": "We are committed to consistent cleaning quality, reliable pickup schedules across all five Malang City districts (Klojen, Blimbing, Lowokwaru, Sukun, and Kedungkandang), and clear pricing on every order.",
     "courierImageAlt": "PickupMe Laundry courier team delivering fresh clothes in Malang City",
-    "cta": "Book a Pickup"
+    "cta": "Book Now"
   },
   "contact": {
     "eyebrow": "Contact Us · pickupmelaundry.my.id",
@@ -418,8 +520,132 @@
     "openWhatsApp": "Open WhatsApp"
   },
   "legal": {
+    "navAria": "Legal document navigation",
+    "navTerms": "Terms & Conditions",
+    "navPrivacy": "Privacy Policy",
+    "navCancellation": "Cancellation Policy",
+    "navContact": "Contact Us",
+    "versionLabel": "Document Version",
     "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms & Conditions",
+    "privacySubtitle": "We safeguard your booking information and only use it to coordinate PickupMe Laundry pickup and delivery in Malang City.",
+    "cancellationTitle": "Cancellation & Rescheduling Policy",
+    "cancellationSubtitle": "Guidelines for rescheduling or canceling pickup orders so our operations in Malang City run smoothly.",
+    "termsTitle": "SERVICE TERMS & CONDITIONS",
+    "termsSubtitle": "To deliver safe, comfortable, and transparent laundry service, every customer must understand the following terms before using PickupMe Laundry.",
+    "termsFooterTagline": "Less Laundry, More Time for Living.",
+    "termsArticles": [
+      {
+        "number": "1",
+        "title": "COLOR-BLEEDING RISK GARMENTS",
+        "intro": "Customers must inspect the condition of their garments before handing laundry over to a PickupMe Laundry courier.",
+        "subheading": "Terms:",
+        "items": [
+          "Garments at risk of color bleeding — such as easily transferring dyes, delicate materials, or unstable colors — must be separated from other clothes.",
+          "If a customer knows any garment may bleed color, they must inform PickupMe Laundry before pickup.",
+          "Color-bleeding risk garments must be placed in a separate bag or pouch and labeled so they are not mixed with other laundry.",
+          "Customers must provide special washing instructions for any garment requiring dedicated care.",
+          "PickupMe Laundry is not responsible for color-bleeding damage known to the customer but undisclosed before washing, provided the issue did not result from negligence or mishandling by PickupMe Laundry.",
+          "If any garment requires special handling, PickupMe Laundry reserves the right to confirm before accepting or processing the item."
+        ],
+        "bulletMode": false,
+        "calloutTitle": "",
+        "calloutBody": "",
+        "footerNote": ""
+      },
+      {
+        "number": "2",
+        "title": "GARMENT INSPECTION & COUNTING",
+        "intro": "To avoid misunderstandings regarding the number of items handed over, customers must follow this verification procedure:",
+        "subheading": "",
+        "items": [
+          "Customers must inspect and count all garments or laundry items before handing them to the courier.",
+          "The PickupMe Laundry courier will inspect and record the quantity of garments or items received.",
+          "Every accepted garment or item must be recorded in the handover checklist.",
+          "Customers must verify that the quantity handed over matches the quantity recorded by the courier.",
+          "If there is any discrepancy, customers must raise an objection or request a correction before the courier leaves the pickup location.",
+          "Once inspection is complete, both customer and courier confirm the accepted item count.",
+          "Where possible, photograph the quantity and condition of the items as handover evidence."
+        ],
+        "bulletMode": false,
+        "calloutTitle": "",
+        "calloutBody": "",
+        "footerNote": ""
+      },
+      {
+        "number": "3",
+        "title": "LOST GARMENTS OR ITEMS",
+        "intro": "PickupMe Laundry uses an item logging system to minimize the risk of loss or counting errors.",
+        "subheading": "Terms:",
+        "items": [
+          "PickupMe Laundry only records and assumes responsibility for items actually received and logged in the handover checklist.",
+          "Garments or items not handed over to the courier and not recorded in the checklist are not included among items received by PickupMe Laundry.",
+          "Customers must ensure every garment handed over is included in the courier's checklist.",
+          "If a discrepancy is discovered during handover, customers must inform the courier immediately for a recount.",
+          "Loss claims will be reviewed based on the checklist, handover proof, documentation, and internal inspection results.",
+          "PickupMe Laundry is not liable for items proven never to have been handed over or not recorded as received.",
+          "For items that were received and recorded, if loss occurs due to negligence or mishandling by PickupMe Laundry, claims will be handled according to inspection findings and applicable laws."
+        ],
+        "bulletMode": false,
+        "calloutTitle": "",
+        "calloutBody": "",
+        "footerNote": ""
+      },
+      {
+        "number": "4",
+        "title": "COURIER HANDOVER PROCEDURE",
+        "intro": "",
+        "subheading": "Pickup procedure:",
+        "items": [
+          "Customer prepares laundry before courier arrival.",
+          "Separate garments prone to color bleeding or requiring special care.",
+          "Customer and courier count the garments together.",
+          "Courier records the item count on the checklist.",
+          "Customer reviews the recorded item count.",
+          "Customer and courier confirm the handover.",
+          "Items are transported to the PickupMe Laundry facility for processing."
+        ],
+        "bulletMode": false,
+        "calloutTitle": "Important:",
+        "calloutBody": "Never hand over garments without verifying the item count first.",
+        "footerNote": ""
+      },
+      {
+        "number": "5",
+        "title": "CLAIMS & COMPLAINTS",
+        "intro": "If you encounter an issue with your garments or laundry items:",
+        "subheading": "",
+        "items": [
+          "Contact PickupMe Laundry Customer Service via WhatsApp promptly.",
+          "Include your transaction number or booking proof.",
+          "Attach photos or videos if available.",
+          "Explain the issue in detail.",
+          "PickupMe Laundry will review the pickup records, checklist, and available documentation."
+        ],
+        "bulletMode": false,
+        "calloutTitle": "",
+        "calloutBody": "",
+        "footerNote": "Every complaint will be reviewed objectively and resolved in accordance with each party's responsibilities and applicable law."
+      },
+      {
+        "number": "6",
+        "title": "CUSTOMER ACKNOWLEDGMENT",
+        "intro": "By using PickupMe Laundry services, the customer states that they:",
+        "subheading": "",
+        "items": [
+          "Have read and understood all terms and conditions.",
+          "Have separated garments at risk of color bleeding.",
+          "Have disclosed special information regarding garment conditions.",
+          "Agree to verify the garment count together with the courier.",
+          "Have ensured all handed-over items are recorded in the checklist.",
+          "Understand that items not handed over or not logged as received fall outside PickupMe Laundry's custody responsibility.",
+          "Understand the complaint submission and claim review procedure."
+        ],
+        "bulletMode": true,
+        "calloutTitle": "",
+        "calloutBody": "",
+        "footerNote": "This acknowledgment does not waive PickupMe Laundry's liability for negligence, mishandling, or other obligations that cannot be excluded under applicable law."
+      }
+    ],
     "privacySections": [
       {
         "title": "1. Information We Collect",
@@ -434,30 +660,74 @@
         "body": "We do not sell or share customer personal information with third parties outside PickupMe Laundry pickup and delivery operations."
       }
     ],
-    "termsSections": [
+    "cancellationSections": [
       {
-        "title": "1. Service Area",
-        "body": "PickupMe Laundry exclusively serves pickup and delivery within Malang City (Klojen, Blimbing, Lowokwaru, Sukun, and Kedungkandang)."
+        "title": "1. Cancellation Before Courier Dispatch",
+        "body": "Customers may cancel or reschedule a pickup at no extra cost by contacting official PickupMe Laundry WhatsApp at least 1 hour before the scheduled pickup slot."
       },
       {
-        "title": "2. Pricing Estimates & Weighing",
-        "body": "Amounts shown in the calculator are initial estimates. Final pricing is confirmed via WhatsApp after actual weighing by our team."
+        "title": "2. Rescheduling Pickups",
+        "body": "Pickup date or slot changes may be requested via WhatsApp within the Malang City service area, subject to courier availability."
       },
       {
-        "title": "3. Preparing Before Pickup",
-        "body": "Please check garment pockets before handing items to our courier and include notes for bleeding colors or delicate fabrics."
+        "title": "3. Cancellation After Washing Starts",
+        "body": "Once garments are received, logged in the checklist, and washing has begun, the order cannot be canceled unilaterally and charges for completed work apply as agreed."
+      },
+      {
+        "title": "4. Contact Our Team",
+        "body": "For urgent cancellation or rescheduling requests, message official PickupMe Laundry WhatsApp (0812-9996-1712) with your name and scheduled pickup slot."
       }
-    ]
+    ],
+    "checklist": {
+      "eyebrow": "Courier Documentation Form",
+      "title": "Courier Handover Checklist",
+      "subtitle": "Used by customers and couriers at pickup to log item counts and conditions transparently. Saved automatically on this device.",
+      "colNo": "No.",
+      "colItem": "Garment / Item Type",
+      "colQty": "Qty",
+      "colCondition": "Condition",
+      "conditionPlaceholder": "Normal / stain / color bleed...",
+      "items": {
+        "tops": "Tops",
+        "pants": "Pants / Bottoms",
+        "underwear": "Underwear",
+        "jacket": "Jacket",
+        "bedCover": "Bed Cover",
+        "bedsheet": "Bedsheets",
+        "other": "Other"
+      },
+      "totalLabel": "Total items",
+      "bleedingRiskLabel": "Color-bleeding risk note",
+      "bleedingYes": "Yes",
+      "bleedingNo": "No",
+      "specialLabel": "Special items",
+      "specialPlaceholder": "e.g., leather jacket, white silk shirt, etc.",
+      "customerApprovedLabel": "Customer confirmation",
+      "approvedYes": "Approved",
+      "approvedPending": "Pending confirmation",
+      "courierNameLabel": "Courier name",
+      "courierNamePlaceholder": "Assigned courier name",
+      "dateLabel": "Handover date",
+      "timeLabel": "Handover time",
+      "saveBtn": "Save Checklist",
+      "savedToast": "Checklist saved on this device.",
+      "copyBtn": "Copy Format",
+      "copiedToast": "Checklist format copied.",
+      "sendWaBtn": "Send via WhatsApp",
+      "resetBtn": "Reset",
+      "storageNote": "Checklist is stored locally in your browser as temporary handover documentation."
+    }
   },
   "footer": {
     "description": "Modern laundry pickup and delivery service exclusively for Malang City, East Java. Practical, fresh, and punctual.",
     "cta": "Book Now",
-    "quickLinksTitle": "Quick Links",
+    "quickLinksTitle": "Pages",
     "servicesTitle": "Our Services",
     "connectTitle": "Connect",
     "copyright": "© {year} PickupMe Laundry. All rights reserved.",
     "privacy": "Privacy Policy",
-    "terms": "Terms & Conditions"
+    "terms": "Terms & Conditions",
+    "cancellation": "Cancellation Policy"
   },
   "floating": {
     "whatsappLabel": "Chat WhatsApp",

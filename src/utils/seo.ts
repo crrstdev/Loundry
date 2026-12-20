@@ -4,16 +4,26 @@ import type { SupportedLanguage, TranslationDict } from '../contexts/LanguageCon
 
 function getRouteSeo(route: AppRoute, dict: TranslationDict) {
   switch (route) {
-    case '/about-us':
+    case '/services':
+      return dict.seo.services;
+    case '/pricing':
+      return dict.seo.pricing;
+    case '/how-it-works':
+      return dict.seo.howItWorks;
+    case '/about':
       return dict.seo.about;
     case '/contact':
       return dict.seo.contact;
     case '/booking':
       return dict.seo.booking;
+    case '/faq':
+      return dict.seo.faq;
     case '/privacy-policy':
       return dict.seo.privacy;
-    case '/terms-conditions':
+    case '/terms-and-conditions':
       return dict.seo.terms;
+    case '/cancellation-policy':
+      return dict.seo.cancellation;
     case '/':
     default:
       return dict.seo.home;
@@ -92,7 +102,7 @@ export function applyRouteSeo(
         addressCountry: 'ID',
       },
       openingHours: 'Mo-Su 07:00-20:00',
-      priceRange: 'Rp 6.000 - Rp 25.000',
+      priceRange: 'Rp 8.000 - Rp 37.000',
     });
   }
 }

@@ -16,11 +16,6 @@ export function Footer({ onNavigate }: FooterProps) {
     onNavigate(path);
   };
 
-  const handleHash = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
-    e.preventDefault();
-    onNavigate('/', { hash });
-  };
-
   const handleServiceBook = (e: React.MouseEvent<HTMLAnchorElement>, serviceId: string) => {
     e.preventDefault();
     onNavigate('/booking', { query: `service=${serviceId}` });
@@ -68,23 +63,33 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="/#how-it-works" onClick={(e) => handleHash(e, 'how-it-works')} className="hover:text-white transition-colors">
-                  {t.nav.howItWorks}
+                <a href="/services" onClick={(e) => handleRoute(e, '/services')} className="hover:text-white transition-colors">
+                  {t.nav.services}
                 </a>
               </li>
               <li>
-                <a href="/#pricing" onClick={(e) => handleHash(e, 'pricing')} className="hover:text-white transition-colors">
+                <a href="/pricing" onClick={(e) => handleRoute(e, '/pricing')} className="hover:text-white transition-colors">
                   {t.nav.pricing}
                 </a>
               </li>
               <li>
-                <a href="/about-us" onClick={(e) => handleRoute(e, '/about-us')} className="hover:text-white transition-colors">
+                <a href="/how-it-works" onClick={(e) => handleRoute(e, '/how-it-works')} className="hover:text-white transition-colors">
+                  {t.nav.howItWorks}
+                </a>
+              </li>
+              <li>
+                <a href="/about" onClick={(e) => handleRoute(e, '/about')} className="hover:text-white transition-colors">
                   {t.nav.about}
                 </a>
               </li>
               <li>
                 <a href="/contact" onClick={(e) => handleRoute(e, '/contact')} className="hover:text-white transition-colors">
                   {t.nav.contact}
+                </a>
+              </li>
+              <li>
+                <a href="/faq" onClick={(e) => handleRoute(e, '/faq')} className="hover:text-white transition-colors">
+                  {t.nav.faq}
                 </a>
               </li>
             </ul>
@@ -98,13 +103,26 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               {siteConfig.services.map((service) => (
                 <li key={service.id}>
-                  <a
-                    href={`/booking?service=${service.id}`}
-                    onClick={(e) => handleServiceBook(e, service.id)}
-                    className="hover:text-white transition-colors"
-                  >
-                    {t.services[service.id].name}
-                  </a>
+                  {service.available ? (
+                    <a
+                      href={`/booking?service=${service.id}`}
+                      onClick={(e) => handleServiceBook(e, service.id)}
+                      className="hover:text-white transition-colors"
+                    >
+                      {t.services[service.id].name}
+                    </a>
+                  ) : (
+                    <a
+                      href="/services"
+                      onClick={(e) => handleRoute(e, '/services')}
+                      className="inline-flex items-center gap-1.5 text-white/60 hover:text-white/90 transition-colors"
+                    >
+                      <span>{t.services[service.id].name}</span>
+                      <span className="text-[11px] font-semibold text-[#FFC3A5]/85">
+                        ({t.common.comingSoon})
+                      </span>
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -147,7 +165,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>{formatText(t.footer.copyright, { year: new Date().getFullYear() })}</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
             <a
               href="/privacy-policy"
               onClick={(e) => handleRoute(e, '/privacy-policy')}
@@ -156,8 +174,15 @@ export function Footer({ onNavigate }: FooterProps) {
               {t.footer.privacy}
             </a>
             <a
-              href="/terms-conditions"
-              onClick={(e) => handleRoute(e, '/terms-conditions')}
+              href="/cancellation-policy"
+              onClick={(e) => handleRoute(e, '/cancellation-policy')}
+              className="hover:text-white transition-colors"
+            >
+              {t.footer.cancellation}
+            </a>
+            <a
+              href="/terms-and-conditions"
+              onClick={(e) => handleRoute(e, '/terms-and-conditions')}
               className="hover:text-white transition-colors"
             >
               {t.footer.terms}

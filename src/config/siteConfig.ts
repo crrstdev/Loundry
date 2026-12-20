@@ -1,35 +1,17 @@
-export type ServiceIconKey =
-  | 'kiloan'
-  | 'express'
-  | 'cuci-setrika'
-  | 'setrika-saja'
-  | 'bed-cover'
-  | 'sprei'
-  | 'satuan';
+import {
+  additionalFees,
+  LaundryPricingEntry,
+  orderedLaundryServices,
+  ServiceIconKey,
+  ServiceId,
+} from './pricingConfig';
+
+export type { ServiceIconKey, ServiceId };
 
 export type PickupSlotId = 'morning' | 'afternoon' | 'evening';
 
-export type ServiceId =
-  | 'laundry-kiloan'
-  | 'laundry-express'
-  | 'cuci-dan-setrika'
-  | 'setrika-saja'
-  | 'bed-cover'
-  | 'sprei'
-  | 'laundry-satuan';
-
-export interface LaundryServiceConfig {
-  id: ServiceId;
-  name: string;
-  icon: ServiceIconKey;
-  /** Configurable price in IDR per unit (kg or item) */
-  pricePerUnit: number;
-  unitLabel: 'kg' | 'item';
-  minUnits: number;
-  maxUnits: number;
-  defaultUnits: number;
-  expressSurcharge?: number;
-}
+/** Backwards-compatible alias referencing centralized pricingConfig entries */
+export type LaundryServiceConfig = LaundryPricingEntry;
 
 export interface SiteConfig {
   brandName: string;
@@ -56,19 +38,21 @@ export interface SiteConfig {
   };
   pricing: {
     pickupDeliveryFee: number;
-    freePickupThresholdKg: number;
-    disclaimer: string;
+    serviceFee: number;
   };
-  services: LaundryServiceConfig[];
+  services: LaundryPricingEntry[];
 }
 
 /** Fixed official WhatsApp number (never changes across languages) */
 export const FIXED_WHATSAPP_NUMBER = '6281299961712';
 
+/** Version tag recorded with customer booking consent */
+export const TERMS_VERSION = 'v1.0';
+
 function formatDisplayPhone(digits: string): string {
   if (digits.startsWith('62') && digits.length >= 11) {
     const rest = digits.slice(2);
-    return `+62 ${rest.slice(0, 3)}-${rest.slice(3, 7)}-${rest.slice(7)}`;
+    return `0${rest.slice(0, 3)}-${rest.slice(3, 7)}-${rest.slice(7)}`;
   }
   return `+${digits}`;
 }
@@ -99,81 +83,8 @@ export const siteConfig: SiteConfig = {
     cityLabel: 'Malang Kota, Jawa Timur',
   },
   pricing: {
-    pickupDeliveryFee: 5000,
-    freePickupThresholdKg: 8,
-    disclaimer: 'Harga akhir akan dikonfirmasi kembali setelah penimbangan aktual.',
+    pickupDeliveryFee: additionalFees.pickupDelivery,
+    serviceFee: additionalFees.serviceFee,
   },
-  services: [
-    {
-      id: 'laundry-kiloan',
-      name: 'Laundry Kiloan',
-      icon: 'kiloan',
-      pricePerUnit: 7000,
-      unitLabel: 'kg',
-      minUnits: 2,
-      maxUnits: 20,
-      defaultUnits: 5,
-    },
-    {
-      id: 'laundry-express',
-      name: 'Laundry Express',
-      icon: 'express',
-      pricePerUnit: 14000,
-      unitLabel: 'kg',
-      minUnits: 2,
-      maxUnits: 15,
-      defaultUnits: 4,
-      expressSurcharge: 0,
-    },
-    {
-      id: 'cuci-dan-setrika',
-      name: 'Cuci dan Setrika',
-      icon: 'cuci-setrika',
-      pricePerUnit: 9000,
-      unitLabel: 'kg',
-      minUnits: 2,
-      maxUnits: 20,
-      defaultUnits: 6,
-    },
-    {
-      id: 'setrika-saja',
-      name: 'Setrika Saja',
-      icon: 'setrika-saja',
-      pricePerUnit: 6000,
-      unitLabel: 'kg',
-      minUnits: 2,
-      maxUnits: 20,
-      defaultUnits: 5,
-    },
-    {
-      id: 'bed-cover',
-      name: 'Bed Cover',
-      icon: 'bed-cover',
-      pricePerUnit: 25000,
-      unitLabel: 'item',
-      minUnits: 1,
-      maxUnits: 10,
-      defaultUnits: 1,
-    },
-    {
-      id: 'sprei',
-      name: 'Sprei',
-      icon: 'sprei',
-      pricePerUnit: 15000,
-      unitLabel: 'item',
-      minUnits: 1,
-      maxUnits: 10,
-      defaultUnits: 2,
-    },
-    {
-      id: 'laundry-satuan',
-      name: 'Laundry Satuan',
-      icon: 'satuan',
-      pricePerUnit: 12000,
-      unitLabel: 'item',
-      minUnits: 1,
-      maxUnits: 20,
-      defaultUnits: 3,
-    },
-  ],
+  services: orderedLaundryServices,
 };

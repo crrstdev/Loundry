@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, HeartHandshake, ShieldCheck, Sparkles, Target } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, HeartHandshake, ShieldCheck, Target, Truck } from 'lucide-react';
 import { mediaAssets } from '../assets/media';
 import type { AppRoute } from '../components/Header';
 import { OptimizedImage } from '../components/OptimizedImage';
@@ -9,7 +9,7 @@ interface AboutUsPageProps {
   onNavigate: (path: AppRoute) => void;
 }
 
-const WHY_ICONS = [Sparkles, ShieldCheck, CheckCircle2, HeartHandshake];
+const WHY_ICONS = [Truck, ShieldCheck, CheckCircle2, HeartHandshake];
 
 export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
   const { t } = useTranslation();
@@ -94,7 +94,7 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {t.about.whyItems.map((item, idx) => {
-              const Icon = WHY_ICONS[idx] ?? Sparkles;
+              const Icon = WHY_ICONS[idx] ?? Truck;
               return (
                 <RevealOnScroll key={item.title} delayMs={idx * 70}>
                   <article className="h-full rounded-3xl bg-white p-6 shadow-sm">

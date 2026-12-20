@@ -20,7 +20,7 @@ export function FloatingWhatsAppButton({ onNavigate }: FloatingWhatsAppButtonPro
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.floating.whatsappAria}
-        className="hidden md:inline-flex fixed bottom-5 right-5 z-30 h-12 items-center gap-2 rounded-full bg-[#32143F] px-5 text-xs font-bold tracking-wide text-white shadow-[0_10px_28px_rgba(50,20,63,0.28)] transition-transform duration-150 hover:scale-105 hover:bg-[#441d55] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCCCF5] focus-visible:ring-offset-2"
+        className="hidden md:inline-flex fixed bottom-5 right-5 z-30 h-12 items-center gap-2 rounded-full bg-[#32143F] ring-1 ring-white/20 px-5 text-xs font-bold tracking-wide text-white shadow-[0_10px_28px_rgba(50,20,63,0.28)] transition-transform duration-150 hover:scale-105 hover:bg-[#441d55] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DCCCF5] focus-visible:ring-offset-2"
       >
         <MessageCircle className="h-4 w-4 text-[#FFC3A5] shrink-0" aria-hidden="true" />
         <span className="whitespace-nowrap">{t.floating.whatsappLabel}</span>

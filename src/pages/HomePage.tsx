@@ -1,21 +1,19 @@
-import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronRight,
-  Clock,
+  MapPin,
+  MessageCircle,
   RotateCw,
+  ShieldCheck,
+  Zap,
 } from 'lucide-react';
 import { mediaAssets } from '../assets/media';
-import { BookingSection } from '../components/BookingSection';
-import { FaqSection } from '../components/FaqSection';
 import type { AppRoute } from '../components/Header';
 import { OptimizedImage } from '../components/OptimizedImage';
-import { PickupAreaSection } from '../components/PickupAreaSection';
-import { CalculatorSelection, PricingCalculator } from '../components/PricingCalculator';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 import { ServiceIcon } from '../components/ServiceIcon';
+import { laundryPricing } from '../config/pricingConfig';
 import { siteConfig } from '../config/siteConfig';
 import { useTranslation } from '../contexts/LanguageContext';
 import { formatIdr } from '../utils/pricingCalculator';
@@ -24,39 +22,26 @@ interface HomePageProps {
   onNavigate: (path: AppRoute, options?: { hash?: string; query?: string }) => void;
 }
 
+const FEATURED_SERVICES = [
+  laundryPricing.kiloan,
+  laundryPricing.washIron,
+  laundryPricing.bedCover,
+];
+
+const WHY_ICONS = [ShieldCheck, MapPin, Zap];
+
 export function HomePage({ onNavigate }: HomePageProps) {
   const { t } = useTranslation();
-  const [openServiceId, setOpenServiceId] = useState<string>(siteConfig.services[0].id);
-  const [bookingPrefill, setBookingPrefill] = useState<CalculatorSelection>({
-    serviceId: siteConfig.services[0].id,
-    estimatedWeight: `${siteConfig.services[0].defaultUnits} ${siteConfig.services[0].unitLabel}`,
-  });
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  const handleBookFromCalculator = (selection: CalculatorSelection) => {
-    setBookingPrefill(selection);
-    scrollToSection('booking-form');
-  };
-
-  const handleBookFromService = (serviceId: string, defaultUnits: number, unitLabel: string) => {
-    setBookingPrefill({
-      serviceId,
-      estimatedWeight: `${defaultUnits} ${unitLabel}`,
-    });
-    scrollToSection('booking-form');
-  };
 
   const heroMiniSteps = [
     { num: '01', label: t.hero.miniStep1 },
     { num: '02', label: t.hero.miniStep2 },
     { num: '03', label: t.hero.miniStep3 },
   ];
+
+  const waHref = `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(
+    t.whatsappMessages.floatingPrefill
+  )}`;
 
   return (
     <div>
@@ -82,7 +67,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => scrollToSection('booking-form')}
+                  onClick={() => onNavigate('/booking')}
                   className="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#32143F] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-[0_12px_28px_rgba(50,20,63,0.22)] transition-transform duration-150 hover:bg-[#431c54] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#DCCCF5]"
                 >
                   <span>{t.hero.ctaPrimary}</span>
@@ -91,7 +76,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
                 <button
                   type="button"
-                  onClick={() => scrollToSection('our-services')}
+                  onClick={() => onNavigate('/services')}
                   className="inline-flex min-h-[52px] items-center justify-center gap-1.5 px-3 py-3 text-sm font-bold text-[#32143F] hover:text-[#4e2163] transition-colors whitespace-nowrap underline underline-offset-4 decoration-[#32143F]/30 hover:decoration-[#32143F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
                 >
                   <span>{t.hero.ctaSecondary}</span>
@@ -149,7 +134,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </p>
                   <button
                     type="button"
-                    onClick={() => scrollToSection('pricing')}
+                    onClick={() => onNavigate('/pricing')}
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#32143F] shadow-sm hover:bg-[#EFE8FC] transition-colors whitespace-nowrap"
                   >
                     <span>{t.hero.miniCta}</span>
@@ -195,34 +180,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. HOW IT WORKS */}
-      <section id="how-it-works" className="bg-white py-20 lg:py-28 scroll-mt-20">
+      {/* 3. RINGKASAN TIGA LANGKAH LAYANAN */}
+      <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <RevealOnScroll className="text-center">
             <p className="text-xs font-bold tracking-wide text-[#5C3D68]">
               {t.howItWorks.eyebrow}
             </p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.04] tracking-tight text-[#32143F]">
-              {t.howItWorks.titleLine1}
-              <br />
-              {t.howItWorks.titleLine2}
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight text-[#32143F]">
+              {t.howItWorks.titleLine1} {t.howItWorks.titleLine2}
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[#5C3D68]">
               {t.howItWorks.subtitle}
             </p>
           </RevealOnScroll>
 
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
             {t.howItWorks.steps.map((step, index) => (
-              <RevealOnScroll key={step.number} delayMs={index * 100}>
-                <div className="border-t border-[#32143F]/15 pt-7">
-                  <p className="font-display text-5xl sm:text-6xl font-extrabold leading-none tracking-tight text-[#DCCCF5] tabular-nums">
+              <RevealOnScroll key={step.number} delayMs={index * 90}>
+                <div className="border-t border-[#32143F]/15 pt-6">
+                  <p className="font-display text-5xl font-extrabold leading-none tracking-tight text-[#DCCCF5] tabular-nums">
                     {step.number}
                   </p>
-                  <h3 className="mt-5 font-display text-sm font-extrabold tracking-wider text-[#32143F]">
+                  <h3 className="mt-4 font-display text-sm font-extrabold tracking-wider text-[#32143F]">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#5C3D68]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5C3D68]">
                     {step.description}
                   </p>
                 </div>
@@ -232,12 +215,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. OUR SERVICES (7 localized services) */}
-      <section id="our-services" className="bg-[#FFC3A5] py-20 lg:py-28 scroll-mt-20">
+      {/* 4. RINGKASAN LAYANAN UNGGULAN (Peach accent band — concise overview, links to /services) */}
+      <section className="bg-[#FFC3A5] py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <RevealOnScroll className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-[390px] aspect-square flex items-center justify-center">
+              <div className="relative w-full max-w-[330px] aspect-square flex items-center justify-center">
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 rounded-full bg-[#FFE8DB] shadow-[0_24px_56px_rgba(50,20,63,0.08)]"
@@ -253,99 +236,50 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
             <RevealOnScroll className="lg:col-span-7" delayMs={100}>
               <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
-                {t.servicesSection.eyebrow}
+                {t.home.featuredEyebrow}
               </p>
-              <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold leading-[1.03] tracking-tight text-[#32143F]">
-                {t.servicesSection.titleLine1}
-                <br />
-                {t.servicesSection.titleLine2}
+              <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.05] tracking-tight text-[#32143F]">
+                {t.home.featuredTitle}
               </h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
-                {t.servicesSection.subtitle}
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
+                {t.home.featuredSubtitle}
               </p>
 
-              <div className="mt-8 divide-y divide-[#32143F]/15 border-t border-b border-[#32143F]/15">
-                {siteConfig.services.map((service) => {
-                  const isOpen = openServiceId === service.id;
+              <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {FEATURED_SERVICES.map((service) => {
                   const localized = t.services[service.id];
-                  const unitText = service.unitLabel === 'kg' ? t.common.perKg : t.common.perItem;
+                  const unitText = service.unit === 'kg' ? t.common.perKg : t.common.perItem;
                   return (
-                    <div key={service.id}>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`service-panel-${service.id}`}
-                        onClick={() => setOpenServiceId(isOpen ? '' : service.id)}
-                        className="flex w-full items-center justify-between gap-4 py-4 text-left text-[#32143F] hover:text-[#4e2163] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
-                      >
-                        <span className="inline-flex items-center gap-3">
-                          <ChevronRight
-                            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                              isOpen ? 'rotate-90 text-[#32143F]' : 'text-[#32143F]/65'
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <ServiceIcon icon={service.icon} className="h-4 w-4 shrink-0 text-[#32143F]/80" />
-                          <span className="font-display text-base sm:text-lg font-bold">
-                            {localized.name}
-                          </span>
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => onNavigate('/booking', { query: `service=${service.id}` })}
+                      className="flex flex-col items-start rounded-3xl bg-white p-5 text-left shadow-sm transition-transform duration-150 hover:-translate-y-1"
+                    >
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#DCCCF5] text-[#32143F]">
+                        <ServiceIcon icon={service.icon} className="h-5 w-5" />
+                      </span>
+                      <span className="mt-4 font-display text-base font-extrabold text-[#32143F]">
+                        {localized.name}
+                      </span>
+                      {service.price !== null && (
+                        <span className="mt-1 text-xs font-bold text-[#5C3D68] tabular-nums">
+                          {formatIdr(service.price)}/{unitText}
                         </span>
-                        <span className="text-xs sm:text-sm font-bold tabular-nums text-[#32143F]/85 whitespace-nowrap">
-                          {formatIdr(service.pricePerUnit)} / {unitText}
-                        </span>
-                      </button>
-
-                      <div
-                        id={`service-panel-${service.id}`}
-                        data-open={isOpen}
-                        className="accordion-panel"
-                      >
-                        <div className="accordion-inner">
-                          <div className="pb-5 pl-7 pr-2 space-y-3">
-                            <p className="text-sm leading-relaxed text-[#32143F]/85">
-                              {localized.description}
-                            </p>
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-[#32143F]">
-                              <span className="inline-flex items-center gap-1.5">
-                                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                                {t.servicesSection.estimatePrefix} {localized.turnaround}
-                              </span>
-                              <span aria-hidden="true">·</span>
-                              <span>{localized.highlights.join(' · ')}</span>
-                            </div>
-                            <div className="pt-1">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleBookFromService(
-                                    service.id,
-                                    service.defaultUnits,
-                                    unitText
-                                  )
-                                }
-                                className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#32143F] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
-                              >
-                                <span>
-                                  {t.servicesSection.bookPrefix} {localized.name}
-                                </span>
-                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                      )}
+                    </button>
                   );
                 })}
               </div>
 
-              <div className="mt-6">
+              <div className="mt-7">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/about-us')}
-                  className="text-xs font-bold text-[#32143F] underline underline-offset-4 hover:text-[#4e2163]"
+                  onClick={() => onNavigate('/services')}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
                 >
-                  {t.servicesSection.aboutLink}
+                  <span>{t.home.featuredCta}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </RevealOnScroll>
@@ -353,20 +287,68 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. SMART PRICING CALCULATOR */}
-      <PricingCalculator onBookEstimate={handleBookFromCalculator} />
+      {/* 5. HIGHLIGHT KEUNGGULAN PICKUPME */}
+      <section className="bg-[#F7F6F8] py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {t.home.whyCards.map((card, idx) => {
+              const Icon = WHY_ICONS[idx] ?? ShieldCheck;
+              return (
+                <RevealOnScroll key={card.title} delayMs={idx * 80}>
+                  <article className="h-full rounded-[28px] bg-white p-6 shadow-sm border border-[#32143F]/5">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#DCCCF5] text-[#32143F]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 font-display text-lg font-extrabold text-[#32143F]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#5C3D68]">{card.desc}</p>
+                  </article>
+                </RevealOnScroll>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      {/* 6. PICKUP & DELIVERY AREA */}
-      <PickupAreaSection />
+      {/* 6. CTA MENUJU HALAMAN HARGA & WHATSAPP */}
+      <section className="bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <RevealOnScroll>
+            <div className="rounded-[36px] bg-[#DCCCF5] px-6 py-12 sm:px-12 sm:py-14 text-center shadow-[0_24px_60px_rgba(50,20,63,0.08)]">
+              <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
+                {t.home.pricingBannerEyebrow}
+              </p>
+              <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
+                {t.home.pricingBannerTitle}
+              </h2>
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
+                {t.home.pricingBannerSubtitle}
+              </p>
 
-      {/* 7. INTERACTIVE BOOKING SYSTEM */}
-      <BookingSection
-        initialServiceId={bookingPrefill.serviceId}
-        initialWeight={bookingPrefill.estimatedWeight}
-      />
-
-      {/* 8. FAQ ACCORDION */}
-      <FaqSection />
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/pricing')}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-8 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
+                >
+                  <span>{t.home.pricingBannerCta}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#32143F] hover:bg-[#EFE8FC] transition-colors"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>{t.home.pricingBannerWaCta}</span>
+                </a>
+              </div>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
     </div>
   );
 }

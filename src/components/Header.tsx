@@ -7,11 +7,16 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 
 export type AppRoute =
   | '/'
-  | '/about-us'
+  | '/services'
+  | '/pricing'
+  | '/how-it-works'
+  | '/about'
   | '/contact'
   | '/booking'
+  | '/faq'
   | '/privacy-policy'
-  | '/terms-conditions';
+  | '/terms-and-conditions'
+  | '/cancellation-policy';
 
 interface HeaderProps {
   currentPath: AppRoute;
@@ -30,26 +35,40 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleHomeSection = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    onNavigate('/', { hash });
-  };
-
   const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
     e.preventDefault();
     setMobileOpen(false);
     onNavigate(path);
   };
 
-  const surfaceClass =
-    currentPath === '/'
-      ? scrolled
-        ? 'bg-[#DCCCF5]/95 backdrop-blur-md shadow-[0_6px_24px_rgba(50,20,63,0.06)]'
-        : 'bg-[#DCCCF5]'
-      : scrolled
-      ? 'bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm'
-      : 'bg-white border-b border-slate-100';
+  const navItems: Array<{ path: AppRoute; label: string }> = [
+    { path: '/', label: t.nav.home },
+    { path: '/services', label: t.nav.services },
+    { path: '/pricing', label: t.nav.pricing },
+    { path: '/how-it-works', label: t.nav.howItWorks },
+    { path: '/about', label: t.nav.about },
+    { path: '/contact', label: t.nav.contact },
+  ];
+
+  const mobileNavItems: Array<{ path: AppRoute; label: string }> = [
+    ...navItems,
+    { path: '/faq', label: t.nav.faq },
+  ];
+
+  const isLavenderTop =
+    currentPath === '/' ||
+    currentPath === '/services' ||
+    currentPath === '/pricing' ||
+    currentPath === '/how-it-works' ||
+    currentPath === '/faq';
+
+  const surfaceClass = isLavenderTop
+    ? scrolled
+      ? 'bg-[#DCCCF5]/95 backdrop-blur-md shadow-[0_6px_24px_rgba(50,20,63,0.06)]'
+      : 'bg-[#DCCCF5]'
+    : scrolled
+    ? 'bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm'
+    : 'bg-white border-b border-slate-100';
 
   return (
     <header className={`sticky top-0 z-40 transition-colors duration-200 ${surfaceClass}`}>
@@ -67,65 +86,26 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label={t.nav.mainAria}
-          className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-semibold text-[#32143F]/85"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-semibold text-[#32143F]/80"
         >
-          <a
-            href="/"
-            onClick={(e) => handleRouteClick(e, '/')}
-            aria-current={currentPath === '/' ? 'page' : undefined}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded ${
-              currentPath === '/'
-                ? 'text-[#32143F] underline underline-offset-4 decoration-2'
-                : 'hover:text-[#32143F]'
-            }`}
-          >
-            {t.nav.home}
-          </a>
-          <a
-            href="/#how-it-works"
-            onClick={(e) => handleHomeSection(e, 'how-it-works')}
-            className="whitespace-nowrap shrink-0 py-1 hover:text-[#32143F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
-          >
-            {t.nav.howItWorks}
-          </a>
-          <a
-            href="/#our-services"
-            onClick={(e) => handleHomeSection(e, 'our-services')}
-            className="whitespace-nowrap shrink-0 py-1 hover:text-[#32143F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
-          >
-            {t.nav.services}
-          </a>
-          <a
-            href="/#pricing"
-            onClick={(e) => handleHomeSection(e, 'pricing')}
-            className="whitespace-nowrap shrink-0 py-1 hover:text-[#32143F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
-          >
-            {t.nav.pricing}
-          </a>
-          <a
-            href="/about-us"
-            onClick={(e) => handleRouteClick(e, '/about-us')}
-            aria-current={currentPath === '/about-us' ? 'page' : undefined}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded ${
-              currentPath === '/about-us'
-                ? 'text-[#32143F] underline underline-offset-4 decoration-2'
-                : 'hover:text-[#32143F]'
-            }`}
-          >
-            {t.nav.about}
-          </a>
-          <a
-            href="/contact"
-            onClick={(e) => handleRouteClick(e, '/contact')}
-            aria-current={currentPath === '/contact' ? 'page' : undefined}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded ${
-              currentPath === '/contact'
-                ? 'text-[#32143F] underline underline-offset-4 decoration-2'
-                : 'hover:text-[#32143F]'
-            }`}
-          >
-            {t.nav.contact}
-          </a>
+          {navItems.map((item) => {
+            const isActive = currentPath === item.path;
+            return (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => handleRouteClick(e, item.path)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`whitespace-nowrap shrink-0 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded ${
+                  isActive
+                    ? 'text-[#32143F] font-bold underline underline-offset-4 decoration-2'
+                    : 'hover:text-[#32143F]'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Language switcher + Primary CTA + Mobile Hamburger */}
@@ -137,7 +117,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <a
             href="/booking"
             onClick={(e) => handleRouteClick(e, '/booking')}
-            className="hidden lg:inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#32143F] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-transform duration-150 hover:bg-[#431c54] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] focus-visible:ring-offset-2"
+            aria-current={currentPath === '/booking' ? 'page' : undefined}
+            className={`hidden lg:inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#32143F] px-5 py-2 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm transition-transform duration-150 hover:bg-[#431c54] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] focus-visible:ring-offset-2 ${
+              currentPath === '/booking' ? 'ring-2 ring-[#32143F]/40 ring-offset-2' : ''
+            }`}
           >
             <span>{t.nav.bookNow}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -164,48 +147,24 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           className="border-t border-[#32143F]/10 bg-white px-5 pb-6 pt-3 lg:hidden shadow-lg"
         >
           <div className="flex flex-col gap-1">
-            <a
-              href="/"
-              onClick={(e) => handleRouteClick(e, '/')}
-              className="flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold text-[#32143F] hover:bg-[#EFE8FC]"
-            >
-              {t.nav.home}
-            </a>
-            <a
-              href="/#how-it-works"
-              onClick={(e) => handleHomeSection(e, 'how-it-works')}
-              className="flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold text-[#32143F] hover:bg-[#EFE8FC]"
-            >
-              {t.nav.howItWorks}
-            </a>
-            <a
-              href="/#our-services"
-              onClick={(e) => handleHomeSection(e, 'our-services')}
-              className="flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold text-[#32143F] hover:bg-[#EFE8FC]"
-            >
-              {t.nav.services}
-            </a>
-            <a
-              href="/#pricing"
-              onClick={(e) => handleHomeSection(e, 'pricing')}
-              className="flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold text-[#32143F] hover:bg-[#EFE8FC]"
-            >
-              {t.nav.pricing}
-            </a>
-            <a
-              href="/about-us"
-              onClick={(e) => handleRouteClick(e, '/about-us')}
-              className="flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold text-[#32143F] hover:bg-[#EFE8FC]"
-            >
-              {t.nav.about}
-            </a>
-            <a
-              href="/contact"
-              onClick={(e) => handleRouteClick(e, '/contact')}
-              className="flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold text-[#32143F] hover:bg-[#EFE8FC]"
-            >
-              {t.nav.contact}
-            </a>
+            {mobileNavItems.map((item) => {
+              const isActive = currentPath === item.path;
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => handleRouteClick(e, item.path)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-[46px] items-center rounded-2xl px-4 text-base font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#EFE8FC] text-[#32143F] font-bold'
+                      : 'text-[#32143F] hover:bg-[#EFE8FC]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
 
             {/* Mobile Language Switcher inside hamburger menu */}
             <LanguageSwitcher variant="mobile" />
@@ -213,6 +172,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             <a
               href="/booking"
               onClick={(e) => handleRouteClick(e, '/booking')}
+              aria-current={currentPath === '/booking' ? 'page' : undefined}
               className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54]"
             >
               <span>{t.nav.bookNow}</span>

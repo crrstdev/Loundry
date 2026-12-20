@@ -1,12 +1,21 @@
-import { LaundryServiceConfig, PickupSlotId, siteConfig } from '../config/siteConfig';
+import {
+  additionalFees,
+  LaundryPricingEntry,
+  orderedLaundryServices,
+} from '../config/pricingConfig';
+import { PickupSlotId, siteConfig, TERMS_VERSION } from '../config/siteConfig';
+import type { SupportedLanguage, TranslationDict } from '../contexts/LanguageContext';
 import enLocale from '../locales/en.json';
 import idLocale from '../locales/id.json';
-import type { SupportedLanguage, TranslationDict } from '../contexts/LanguageContext';
 import {
   SelectedServiceDistrict,
   validateMalangKotaArea,
 } from './areaValidation';
-import { calculateLaundryEstimate, formatIdr, formatServicePrice } from './pricingCalculator';
+import {
+  calculateLaundryEstimate,
+  formatIdr,
+  formatServicePrice,
+} from './pricingCalculator';
 
 export { formatServicePrice };
 
@@ -19,43 +28,64 @@ export interface BookingFormInput {
   fullName: string;
   whatsapp: string;
   selectedDistrict: SelectedServiceDistrict;
+  subDistrict: string;
   pickupAddress: string;
   addressLandmark: string;
+  googleMapsLink: string;
   sameDeliveryAddress: boolean;
   deliveryAddress: string;
   pickupDate: string;
   pickupTime: string;
   serviceId: string;
-  estimatedWeight: string;
+  quantity: number;
+  includePickupDelivery: boolean;
   notes: string;
+  acceptedTerms: boolean;
+  confirmedItemDetails: boolean;
+  consentTimestamp?: string;
+  termsVersion?: string;
 }
 
 export interface BookingValidationErrors {
   fullName?: string;
   whatsapp?: string;
   area?: string;
+  subDistrict?: string;
   pickupAddress?: string;
   addressLandmark?: string;
   deliveryAddress?: string;
   pickupDate?: string;
   pickupTime?: string;
   serviceId?: string;
-  estimatedWeight?: string;
+  quantity?: string;
+  consent?: string;
 }
 
 export interface ValidatedBookingSummary {
   fullName: string;
   whatsapp: string;
   district: string;
+  subDistrict: string;
   pickupAddress: string;
   addressLandmark: string;
+  googleMapsLink: string;
   deliveryAddress: string;
+  pickupDate: string;
+  pickupTimeLabel: string;
   pickupSchedule: string;
   serviceName: string;
   priceLabel: string;
-  estimatedWeight: string;
-  estimatedCostText: string;
+  unitLabel: 'kg' | 'item';
+  quantity: number;
+  weightDisplay: string;
+  itemCountDisplay: string;
+  laundrySubtotal: number;
+  pickupDeliveryFee: number;
+  serviceFee: number;
+  estimatedTotal: number;
   notes: string;
+  termsVersion: string;
+  consentTimestamp: string;
   whatsappUrl: string;
   messagePreview: string;
 }
@@ -66,7 +96,7 @@ export function isValidIndonesianPhone(phone: string): boolean {
 }
 
 function getLocalizedServiceName(
-  service: LaundryServiceConfig,
+  service: LaundryPricingEntry,
   dict: TranslationDict
 ): string {
   const localized = dict.services[service.id as keyof typeof dict.services];
@@ -80,17 +110,9 @@ function getLocalizedSlotLabel(slotValue: string, dict: TranslationDict): string
   return slotValue;
 }
 
-function parseNumericWeight(raw: string): number | null {
-  const normalized = raw.replace(',', '.');
-  const match = normalized.match(/\d+(\.\d+)?/);
-  if (!match) return null;
-  const parsed = Number(match[0]);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
-}
-
 export function validateBookingForm(
   input: BookingFormInput,
-  services: LaundryServiceConfig[] = siteConfig.services,
+  services: LaundryPricingEntry[] = orderedLaundryServices,
   language: SupportedLanguage = 'id'
 ): {
   valid: boolean;
@@ -128,6 +150,10 @@ export function validateBookingForm(
     errors.pickupAddress = dict.booking.validation.pickupAddress;
   }
 
+  if (input.subDistrict.trim().length < 2) {
+    errors.subDistrict = dict.booking.validation.subDistrict;
+  }
+
   if (input.addressLandmark.trim().length < 3) {
     errors.addressLandmark = dict.booking.validation.addressLandmark;
   }
@@ -145,12 +171,16 @@ export function validateBookingForm(
   }
 
   const service = services.find((item) => item.id === input.serviceId);
-  if (!service) {
+  if (!service || !service.available || service.price === null) {
     errors.serviceId = dict.booking.validation.serviceId;
   }
 
-  if (!input.estimatedWeight.trim()) {
-    errors.estimatedWeight = dict.booking.validation.estimatedWeight;
+  if (!Number.isFinite(input.quantity) || input.quantity <= 0) {
+    errors.quantity = dict.booking.validation.quantity;
+  }
+
+  if (!input.acceptedTerms || !input.confirmedItemDetails) {
+    errors.consent = dict.booking.validation.consent;
   }
 
   return {
@@ -167,10 +197,22 @@ export function buildBookingSummary(
   const dict = LOCALE_MAP[language];
   const wm = dict.whatsappMessages;
 
+  const selected = config.services.find((item) => item.id === input.serviceId);
   const service =
-    config.services.find((item) => item.id === input.serviceId) ?? config.services[0];
+    selected && selected.available
+      ? selected
+      : config.services.find((item) => item.available)!;
+
   const serviceName = getLocalizedServiceName(service, dict);
   const pickupTimeLabel = getLocalizedSlotLabel(input.pickupTime.trim(), dict);
+
+  const estimate = calculateLaundryEstimate({
+    service,
+    quantity: input.quantity,
+    includePickupDelivery: input.includePickupDelivery,
+    pickupDeliveryFee: additionalFees.pickupDelivery,
+    serviceFee: additionalFees.serviceFee,
+  });
 
   const effectiveDeliveryAddress = input.sameDeliveryAddress
     ? `${input.pickupAddress.trim()} (${wm.sameAsPickup})`
@@ -179,51 +221,73 @@ export function buildBookingSummary(
   const pickupSchedule = `${input.pickupDate.trim()} · ${pickupTimeLabel}`;
   const priceLabel = formatServicePrice(service);
   const notesText = input.notes.trim() || '-';
+  const mapsText = input.googleMapsLink.trim() || '-';
+  const weightDisplay = estimate.unitLabel === 'kg' ? `${estimate.quantity} kg` : '-';
+  const itemCountDisplay = estimate.unitLabel === 'item' ? `${estimate.quantity} item` : '-';
 
-  const parsedUnits = parseNumericWeight(input.estimatedWeight);
-  const estimatedCostText = parsedUnits
-    ? `${formatIdr(
-        calculateLaundryEstimate({
-          service,
-          units: parsedUnits,
-          includePickupDelivery: true,
-          pickupDeliveryFee: config.pricing.pickupDeliveryFee,
-          freePickupThresholdKg: config.pricing.freePickupThresholdKg,
-        }).estimatedTotal
-      )} (${wm.estimateDisclaimer})`
-    : wm.labelEstimateFallback;
+  const pickupFeeLine = input.includePickupDelivery
+    ? `${wm.labelPickupFee}: ${formatIdr(estimate.pickupDeliveryFee)}`
+    : `${wm.labelPickupFee}: ${wm.selfDropLabel} (${formatIdr(0)})`;
 
-  const greeting = wm.greeting.replace('{brandName}', config.brandName);
+  const termsVersion = input.termsVersion || TERMS_VERSION;
+  const consentTimestamp = input.consentTimestamp || new Date().toISOString();
 
   const lines = [
-    greeting,
+    '━━━━━━━━━━━━━━━━━━━━',
+    wm.headerTitle,
+    '━━━━━━━━━━━━━━━━━━━━',
+    '',
+    wm.introLine1,
+    wm.introLine2,
     '',
     wm.sectionCustomer,
-    `- ${wm.labelName}: ${input.fullName.trim()}`,
-    `- ${wm.labelWhatsapp}: ${input.whatsapp.trim()}`,
+    `${wm.labelName}: ${input.fullName.trim()}`,
+    `${wm.labelWhatsapp}: ${input.whatsapp.trim()}`,
+    '',
+    wm.sectionService,
+    `${wm.labelService}: ${serviceName}`,
+    `${wm.labelWeight}: ${weightDisplay}`,
+    `${wm.labelItemCount}: ${itemCountDisplay}`,
+    '',
+    wm.sectionSchedule,
+    `${wm.labelDate}: ${input.pickupDate.trim()}`,
+    `${wm.labelTime}: ${pickupTimeLabel}`,
     '',
     wm.sectionPickup,
-    `- ${wm.labelDistrict}: ${input.selectedDistrict}`,
-    `- ${wm.labelPickupAddress}: ${input.pickupAddress.trim()}`,
-    `- ${wm.labelLandmark}: ${input.addressLandmark.trim()}`,
-    `- ${wm.labelPickupDate}: ${input.pickupDate.trim()}`,
-    `- ${wm.labelPickupTime}: ${pickupTimeLabel}`,
-    '',
-    wm.sectionLaundry,
-    `- ${wm.labelService}: ${serviceName}`,
-    `- ${wm.labelWeight}: ${input.estimatedWeight.trim()}`,
-    `- ${wm.labelNotes}: ${notesText}`,
+    `${wm.labelAddress}: ${input.pickupAddress.trim()}`,
+    `${wm.labelDistrict}: ${input.selectedDistrict}`,
+    `${wm.labelSubDistrict}: ${input.subDistrict.trim()}`,
+    `${wm.labelLandmark}: ${input.addressLandmark.trim()}`,
+    `${wm.labelMaps}: ${mapsText}`,
     '',
     wm.sectionDelivery,
-    `- ${wm.labelDeliveryAddress}: ${effectiveDeliveryAddress}`,
+    `${wm.labelAddress}: ${effectiveDeliveryAddress}`,
+    `${wm.labelNotes}: ${notesText}`,
     '',
     wm.sectionCost,
-    `- ${wm.labelRate}: ${priceLabel}`,
-    `- ${wm.labelEstimate}: ${estimatedCostText}`,
+    `${wm.labelLaundryCost}: ${formatIdr(estimate.laundrySubtotal)}`,
+    pickupFeeLine,
+    `${wm.labelServiceFee}: ${formatIdr(estimate.serviceFee)}`,
+    `${wm.labelTotalEstimate}: ${formatIdr(estimate.estimatedTotal)}`,
     '',
-    wm.sectionConfirm,
-    wm.confirmText,
-    `${wm.websiteLabel}: https://${config.domain}`,
+    wm.sectionConsent,
+    `${wm.labelConsentStatus}: ${wm.consentStatusAccepted}`,
+    `${wm.labelConsentItems}: ${wm.consentItemsYes}`,
+    `${wm.labelTermsVersion}: ${termsVersion}`,
+    `${wm.labelConsentTime}: ${consentTimestamp}`,
+    '',
+    '━━━━━━━━━━━━━━━━━━━━',
+    wm.confirmHeading,
+    `1. ${wm.confirmItem1}`,
+    `2. ${wm.confirmItem2}`,
+    `3. ${wm.confirmItem3}`,
+    `4. ${wm.confirmItem4}`,
+    '',
+    wm.thanks,
+    '',
+    wm.footerBrand,
+    wm.footerTagline,
+    '━━━━━━━━━━━━━━━━━━━━',
   ];
 
   const messagePreview = lines.join('\n');
@@ -235,18 +299,40 @@ export function buildBookingSummary(
     fullName: input.fullName.trim(),
     whatsapp: input.whatsapp.trim(),
     district: input.selectedDistrict,
+    subDistrict: input.subDistrict.trim(),
     pickupAddress: input.pickupAddress.trim(),
     addressLandmark: input.addressLandmark.trim(),
+    googleMapsLink: mapsText,
     deliveryAddress: effectiveDeliveryAddress,
+    pickupDate: input.pickupDate.trim(),
+    pickupTimeLabel,
     pickupSchedule,
     serviceName,
     priceLabel,
-    estimatedWeight: input.estimatedWeight.trim(),
-    estimatedCostText,
+    unitLabel: estimate.unitLabel,
+    quantity: estimate.quantity,
+    weightDisplay,
+    itemCountDisplay,
+    laundrySubtotal: estimate.laundrySubtotal,
+    pickupDeliveryFee: estimate.pickupDeliveryFee,
+    serviceFee: estimate.serviceFee,
+    estimatedTotal: estimate.estimatedTotal,
     notes: notesText,
+    termsVersion,
+    consentTimestamp,
     whatsappUrl,
     messagePreview,
   };
+}
+
+export function buildServiceInquiryWhatsAppUrl(
+  serviceName: string,
+  whatsappNumber: string = siteConfig.whatsapp.number,
+  language: SupportedLanguage = 'id'
+): string {
+  const template = LOCALE_MAP[language].whatsappMessages.serviceInquiry;
+  const text = template.replace('{service}', serviceName);
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export function buildContactWhatsAppUrl(
