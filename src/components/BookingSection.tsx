@@ -243,6 +243,29 @@ export function BookingSection({
     setHasSubmittedInvalid(false);
     setHasSubmittedValid(true);
 
+    // Sync real booking into Courier Portal order queue (non-blocking)
+    void fetch('/api/orders/from-booking', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'PickupMe',
+      },
+      body: JSON.stringify({
+        customerName: form.fullName.trim(),
+        customerWhatsapp: form.whatsapp.trim(),
+        customerAddress: form.pickupAddress.trim(),
+        district: form.selectedDistrict,
+        subdistrict: form.subDistrict || '',
+        serviceName: localizedService.name,
+        pickupDate: form.pickupDate,
+        pickupSlot: form.pickupTime,
+        estimatedTotal: estimate.estimatedTotal ?? 0,
+        notes: form.notes || '',
+      }),
+    }).catch(() => {
+      // Keep customer WhatsApp booking summary functional even if API is unreachable
+    });
+
     requestAnimationFrame(() => {
       summaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });

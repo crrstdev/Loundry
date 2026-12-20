@@ -1,0 +1,416 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'muhammadrizalramadhani017@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOptString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['uid', 'email', 'fullName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'fullName', 'role', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.role in ['SUPERADMIN', 'ADMIN']
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCourier(data) {
+      return data.keys().hasAll(['id', 'authUid', 'fullName', 'whatsapp', 'email', 'address', 'vehicleType', 'licensePlate', 'serviceArea', 'role', 'verificationStatus', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'authUid', 'fullName', 'whatsapp', 'email', 'address', 'vehicleType', 'licensePlate', 'serviceArea', 'profilePhotoUrl', 'idDocumentRef', 'role', 'verificationStatus', 'verificationNotes', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.authUid)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.whatsapp is string && data.whatsapp.size() >= 8 && data.whatsapp.size() <= 24
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.address is string && data.address.size() >= 5 && data.address.size() <= 300
+        && data.vehicleType is string && data.vehicleType.size() >= 2 && data.vehicleType.size() <= 60
+        && data.licensePlate is string && data.licensePlate.size() >= 2 && data.licensePlate.size() <= 24
+        && data.serviceArea is string && data.serviceArea.size() >= 2 && data.serviceArea.size() <= 120
+        && isOptString(data, 'profilePhotoUrl', 500)
+        && isOptString(data, 'idDocumentRef', 240)
+        && isOptString(data, 'verificationNotes', 500)
+        && data.role == 'COURIER'
+        && data.verificationStatus in ['PENDING_VERIFICATION', 'VERIFIED', 'REJECTED', 'SUSPENDED', 'INACTIVE', 'NEEDS_DOCUMENTS']
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistrationCode(data) {
+      return data.keys().hasAll(['id', 'codeHash', 'codeHint', 'createdBy', 'expiresAt', 'used', 'revoked', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'codeHash', 'codeHint', 'createdBy', 'expiresAt', 'used', 'usedBy', 'revoked', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.codeHash is string && data.codeHash.size() >= 32 && data.codeHash.size() <= 128
+        && data.codeHint is string && data.codeHint.size() >= 4 && data.codeHint.size() <= 32
+        && isValidId(data.createdBy)
+        && data.expiresAt is timestamp
+        && data.used is bool
+        && isOptString(data, 'usedBy', 128)
+        && data.revoked is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['orderId', 'customerName', 'serviceName', 'district', 'orderType', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderId', 'customerName', 'serviceName', 'district', 'pickupDate', 'pickupSlot', 'assignedCourierId', 'orderType', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.orderId)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 120
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+        && isOptString(data, 'pickupDate', 40)
+        && isOptString(data, 'pickupSlot', 60)
+        && isOptString(data, 'assignedCourierId', 128)
+        && data.orderType in ['PICKUP', 'DELIVERY']
+        && data.status in ['PENDING_ASSIGNMENT', 'ASSIGNED', 'PICKUP_IN_PROGRESS', 'PICKUP_CONFIRMED', 'PROCESSING', 'OUT_FOR_DELIVERY', 'COMPLETED', 'CANCELLED']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAssignment(data) {
+      return data.keys().hasAll(['id', 'orderId', 'courierId', 'assignedBy', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'orderId', 'courierId', 'assignedBy', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && isValidId(data.orderId)
+        && isValidId(data.courierId)
+        && isValidId(data.assignedBy)
+        && data.status in ['ASSIGNED', 'ACTIVE', 'COMPLETED', 'REASSIGNED', 'CANCELLED']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChecklist(data) {
+      return data.keys().hasAll(['checklistId', 'orderId', 'courierId', 'documentCode', 'totalPieces', 'hasBleedingRisk', 'separatedByRisk', 'hasPriorDamage', 'hasSpecialRequest', 'status', 'revisionCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['checklistId', 'orderId', 'courierId', 'documentCode', 'totalPieces', 'hasBleedingRisk', 'separatedByRisk', 'hasPriorDamage', 'hasSpecialRequest', 'inspectionNotes', 'status', 'revisionCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.checklistId)
+        && isValidId(data.orderId)
+        && isValidId(data.courierId)
+        && isValidId(data.documentCode)
+        && data.totalPieces is int && data.totalPieces >= 0 && data.totalPieces <= 10000
+        && data.hasBleedingRisk is bool
+        && data.separatedByRisk is bool
+        && data.hasPriorDamage is bool
+        && data.hasSpecialRequest is bool
+        && isOptString(data, 'inspectionNotes', 1000)
+        && data.status in ['DRAFT', 'SUBMITTED', 'PICKUP_CONFIRMED']
+        && data.revisionCount is int && data.revisionCount >= 0 && data.revisionCount <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChecklistItem(data) {
+      return data.keys().hasAll(['itemId', 'checklistId', 'courierId', 'category', 'quantity', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['itemId', 'checklistId', 'courierId', 'category', 'quantity', 'condition', 'notes', 'photoRef', 'createdAt', 'updatedAt'])
+        && isValidId(data.itemId)
+        && isValidId(data.checklistId)
+        && isValidId(data.courierId)
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.quantity is int && data.quantity >= 0 && data.quantity <= 5000
+        && isOptString(data, 'condition', 160)
+        && isOptString(data, 'notes', 300)
+        && isOptString(data, 'photoRef', 240)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChecklistDocument(data) {
+      return data.keys().hasAll(['documentCode', 'checklistId', 'orderId', 'courierId', 'fileName', 'fileHash', 'generatedAt', 'createdAt'])
+        && data.keys().hasOnly(['documentCode', 'checklistId', 'orderId', 'courierId', 'fileName', 'fileHash', 'generatedAt', 'createdAt'])
+        && isValidId(data.documentCode)
+        && isValidId(data.checklistId)
+        && isValidId(data.orderId)
+        && isValidId(data.courierId)
+        && data.fileName is string && data.fileName.size() >= 4 && data.fileName.size() <= 128
+        && data.fileHash is string && data.fileHash.size() >= 32 && data.fileHash.size() <= 128
+        && data.generatedAt is timestamp
+        && data.createdAt is timestamp;
+    }
+
+    function isValidChecklistApproval(data) {
+      return data.keys().hasAll(['approvalId', 'checklistId', 'orderId', 'courierId', 'approverName', 'signatureHash', 'approvedAt', 'createdAt'])
+        && data.keys().hasOnly(['approvalId', 'checklistId', 'orderId', 'courierId', 'approverName', 'signatureHash', 'approvedAt', 'createdAt'])
+        && isValidId(data.approvalId)
+        && isValidId(data.checklistId)
+        && isValidId(data.orderId)
+        && isValidId(data.courierId)
+        && data.approverName is string && data.approverName.size() >= 2 && data.approverName.size() <= 120
+        && data.signatureHash is string && data.signatureHash.size() >= 32 && data.signatureHash.size() <= 128
+        && data.approvedAt is timestamp
+        && data.createdAt is timestamp;
+    }
+
+    function isValidChecklistVerification(data) {
+      return data.keys().hasAll(['documentCode', 'checklistNumber', 'status', 'handoverDate', 'confirmationStatus', 'authenticityHash', 'updatedAt'])
+        && data.keys().hasOnly(['documentCode', 'checklistNumber', 'status', 'handoverDate', 'confirmationStatus', 'authenticityHash', 'updatedAt'])
+        && isValidId(data.documentCode)
+        && data.checklistNumber is string && data.checklistNumber.size() >= 4 && data.checklistNumber.size() <= 80
+        && data.status in ['VALID', 'REVOKED']
+        && data.handoverDate is string && data.handoverDate.size() >= 4 && data.handoverDate.size() <= 40
+        && data.confirmationStatus in ['DRAFT', 'SUBMITTED', 'PICKUP_CONFIRMED']
+        && data.authenticityHash is string && data.authenticityHash.size() >= 12 && data.authenticityHash.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['logId', 'actorId', 'actorRole', 'action', 'targetType', 'targetId', 'createdAt'])
+        && data.keys().hasOnly(['logId', 'actorId', 'actorRole', 'action', 'targetType', 'targetId', 'note', 'createdAt'])
+        && isValidId(data.logId)
+        && isValidId(data.actorId)
+        && data.actorRole in ['SUPERADMIN', 'ADMIN', 'COURIER', 'SYSTEM']
+        && data.action is string && data.action.size() >= 2 && data.action.size() <= 80
+        && data.targetType is string && data.targetType.size() >= 2 && data.targetType.size() <= 64
+        && isValidId(data.targetId)
+        && isOptString(data, 'note', 400)
+        && data.createdAt is timestamp;
+    }
+
+    // 1. Admins collection
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && isValidId(adminUid) && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(adminUid) && isValidAdmin(incoming())
+        && incoming().uid == adminUid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(adminUid) && isValidAdmin(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'role', 'active', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 2. Couriers collection (PII isolated: owner or admin only)
+    match /couriers/{courierId} {
+      allow get: if isSignedIn() && isValidId(courierId) && (existing().authUid == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() && isValidId(courierId) && isValidCourier(incoming())
+        && incoming().id == courierId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            incoming().authUid == request.auth.uid
+            && incoming().verificationStatus == 'PENDING_VERIFICATION'
+            && incoming().active == false
+          )
+        );
+      allow update: if isVerifiedUser() && isValidId(courierId) && isValidCourier(incoming())
+        && incoming().id == existing().id
+        && incoming().authUid == existing().authUid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'whatsapp', 'email', 'address', 'vehicleType', 'licensePlate', 'serviceArea', 'profilePhotoUrl', 'idDocumentRef', 'verificationStatus', 'verificationNotes', 'active', 'updatedAt']))
+          || (existing().authUid == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['vehicleType', 'licensePlate', 'profilePhotoUrl', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // 3. Courier registration codes (strictly admin only, hashed)
+    match /courier_registration_codes/{codeId} {
+      allow get: if isAdmin() && isValidId(codeId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(codeId) && isValidRegistrationCode(incoming())
+        && incoming().id == codeId
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(codeId) && isValidRegistrationCode(incoming())
+        && incoming().id == existing().id
+        && incoming().codeHash == existing().codeHash
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['used', 'usedBy', 'revoked', 'expiresAt', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 4. Orders
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && isValidId(orderId) && (isAdmin() || existing().assignedCourierId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.assignedCourierId == request.auth.uid);
+      allow create: if isAdmin() && isValidId(orderId) && isValidOrder(incoming())
+        && incoming().orderId == orderId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() && isValidId(orderId) && isValidOrder(incoming())
+        && incoming().orderId == existing().orderId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['customerName', 'serviceName', 'district', 'pickupDate', 'pickupSlot', 'assignedCourierId', 'orderType', 'status', 'updatedAt']))
+          || (existing().assignedCourierId == request.auth.uid && !(existing().status in ['COMPLETED', 'CANCELLED']) && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // 5. Courier assignments
+    match /courier_assignments/{assignmentId} {
+      allow get: if isSignedIn() && isValidId(assignmentId) && (isAdmin() || existing().courierId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.courierId == request.auth.uid);
+      allow create: if isAdmin() && isValidId(assignmentId) && isValidAssignment(incoming())
+        && incoming().id == assignmentId
+        && incoming().assignedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/orders/$(incoming().orderId));
+      allow update: if isAdmin() && isValidId(assignmentId) && isValidAssignment(incoming())
+        && incoming().id == existing().id
+        && incoming().orderId == existing().orderId
+        && incoming().assignedBy == existing().assignedBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['courierId', 'status', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 6. Pickup checklists (terminal state lock once PICKUP_CONFIRMED)
+    match /pickup_checklists/{checklistId} {
+      allow get: if isSignedIn() && isValidId(checklistId) && (isAdmin() || existing().courierId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.courierId == request.auth.uid);
+      allow create: if isVerifiedUser() && isValidId(checklistId) && isValidChecklist(incoming())
+        && incoming().checklistId == checklistId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/orders/$(incoming().orderId))
+        && (isAdmin() || incoming().courierId == request.auth.uid);
+      allow update: if isVerifiedUser() && isValidId(checklistId) && isValidChecklist(incoming())
+        && incoming().checklistId == existing().checklistId
+        && incoming().orderId == existing().orderId
+        && incoming().courierId == existing().courierId
+        && incoming().documentCode == existing().documentCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['totalPieces', 'hasBleedingRisk', 'separatedByRisk', 'hasPriorDamage', 'hasSpecialRequest', 'inspectionNotes', 'status', 'revisionCount', 'updatedAt']))
+          || (existing().courierId == request.auth.uid && existing().status != 'PICKUP_CONFIRMED' && incoming().diff(existing()).affectedKeys().hasOnly(['totalPieces', 'hasBleedingRisk', 'separatedByRisk', 'hasPriorDamage', 'hasSpecialRequest', 'inspectionNotes', 'status', 'revisionCount', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    // 7. Pickup checklist items (master gate checks parent checklist)
+    match /pickup_checklist_items/{itemId} {
+      allow get: if isSignedIn() && isValidId(itemId) && (isAdmin() || existing().courierId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.courierId == request.auth.uid);
+      allow create: if isVerifiedUser() && isValidId(itemId) && isValidChecklistItem(incoming())
+        && incoming().itemId == itemId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/pickup_checklists/$(incoming().checklistId))
+        && (isAdmin() || (
+          incoming().courierId == request.auth.uid
+          && get(/databases/$(database)/documents/pickup_checklists/$(incoming().checklistId)).data.courierId == request.auth.uid
+          && get(/databases/$(database)/documents/pickup_checklists/$(incoming().checklistId)).data.status != 'PICKUP_CONFIRMED'
+        ));
+      allow update: if isVerifiedUser() && isValidId(itemId) && isValidChecklistItem(incoming())
+        && incoming().itemId == existing().itemId
+        && incoming().checklistId == existing().checklistId
+        && incoming().courierId == existing().courierId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'quantity', 'condition', 'notes', 'photoRef', 'updatedAt']))
+          || (existing().courierId == request.auth.uid
+            && get(/databases/$(database)/documents/pickup_checklists/$(existing().checklistId)).data.status != 'PICKUP_CONFIRMED'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'quantity', 'condition', 'notes', 'photoRef', 'updatedAt']))
+        );
+      allow delete: if isVerifiedUser() && isValidId(itemId) && (
+        isAdmin()
+        || (existing().courierId == request.auth.uid
+          && get(/databases/$(database)/documents/pickup_checklists/$(existing().checklistId)).data.status != 'PICKUP_CONFIRMED')
+      );
+    }
+
+    // 8. Checklist PDF document metadata
+    match /checklist_documents/{documentId} {
+      allow get: if isSignedIn() && isValidId(documentId) && (isAdmin() || existing().courierId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.courierId == request.auth.uid);
+      allow create: if isAdmin() && isValidId(documentId) && isValidChecklistDocument(incoming())
+        && incoming().documentCode == documentId
+        && incoming().createdAt == request.time
+        && incoming().generatedAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 9. Checklist approvals (immutable once recorded)
+    match /checklist_approvals/{approvalId} {
+      allow get: if isSignedIn() && isValidId(approvalId) && (isAdmin() || existing().courierId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.courierId == request.auth.uid);
+      allow create: if isVerifiedUser() && isValidId(approvalId) && isValidChecklistApproval(incoming())
+        && incoming().approvalId == approvalId
+        && incoming().createdAt == request.time
+        && incoming().approvedAt == request.time
+        && exists(/databases/$(database)/documents/pickup_checklists/$(incoming().checklistId))
+        && (isAdmin() || incoming().courierId == request.auth.uid);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // 10. Public non-PII QR verification lookup (get ONLY, NO list)
+    match /checklist_verifications/{documentCode} {
+      allow get: if isValidId(documentCode);
+      allow list: if false;
+      allow create: if isAdmin() && isValidId(documentCode) && isValidChecklistVerification(incoming())
+        && incoming().documentCode == documentCode
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(documentCode) && isValidChecklistVerification(incoming())
+        && incoming().documentCode == existing().documentCode
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'handoverDate', 'confirmationStatus', 'authenticityHash', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // 11. Append-only audit logs (admin read/create only, immutable)
+    match /courier_audit_logs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) && isValidAuditLog(incoming())
+        && incoming().logId == logId
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

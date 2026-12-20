@@ -187,6 +187,30 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               {t.footer.terms}
             </a>
+            <a
+              href="/courier/login"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', '/courier/login');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-white/55 hover:text-white transition-colors"
+            >
+              Portal Kurir
+            </a>
+            <a
+              href="/admin"
+              onClick={(e) => {
+                e.preventDefault();
+                window.history.pushState({}, '', '/admin');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-white/55 hover:text-white transition-colors"
+            >
+              Admin
+            </a>
           </div>
         </div>
       </div>
