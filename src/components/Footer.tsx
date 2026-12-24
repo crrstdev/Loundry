@@ -3,6 +3,7 @@ import { siteConfig } from '../config/siteConfig';
 import { useTranslation } from '../contexts/LanguageContext';
 import { BrandMark } from './BrandMark';
 import type { AppRoute } from './Header';
+import { trackSafeEvent } from '../utils/analytics';
 
 interface FooterProps {
   onNavigate: (path: AppRoute, options?: { hash?: string; query?: string }) => void;
@@ -88,6 +89,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="/blog" onClick={(e) => handleRoute(e, '/blog')} className="hover:text-white transition-colors">
+                  Blog
+                </a>
+              </li>
+              <li>
                 <a href="/faq" onClick={(e) => handleRoute(e, '/faq')} className="hover:text-white transition-colors">
                   {t.nav.faq}
                 </a>
@@ -138,6 +144,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={`https://wa.me/${siteConfig.whatsapp.number}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackSafeEvent('whatsapp_click', { location: 'footer' })}
                 className="flex items-center gap-3 hover:text-white transition-colors"
               >
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-[#FFC3A5]">
@@ -189,6 +196,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </a>
             <a
               href="/courier/login"
+              rel="nofollow"
               onClick={(e) => {
                 e.preventDefault();
                 window.history.pushState({}, '', '/courier/login');
@@ -201,6 +209,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </a>
             <a
               href="/admin"
+              rel="nofollow"
               onClick={(e) => {
                 e.preventDefault();
                 window.history.pushState({}, '', '/admin');

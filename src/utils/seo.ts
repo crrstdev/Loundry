@@ -1,108 +1,74 @@
-import type { AppRoute } from '../components/Header';
-import { siteConfig } from '../config/siteConfig';
 import type { SupportedLanguage, TranslationDict } from '../contexts/LanguageContext';
+import { trackPageView } from './analytics';
+import { resolveSeoForRequest } from './seoSchemas';
 
-function getRouteSeo(route: AppRoute, dict: TranslationDict) {
-  switch (route) {
-    case '/services':
-      return dict.seo.services;
-    case '/pricing':
-      return dict.seo.pricing;
-    case '/how-it-works':
-      return dict.seo.howItWorks;
-    case '/about':
-      return dict.seo.about;
-    case '/contact':
-      return dict.seo.contact;
-    case '/booking':
-      return dict.seo.booking;
-    case '/faq':
-      return dict.seo.faq;
-    case '/privacy-policy':
-      return dict.seo.privacy;
-    case '/terms-and-conditions':
-      return dict.seo.terms;
-    case '/cancellation-policy':
-      return dict.seo.cancellation;
-    case '/':
-    default:
-      return dict.seo.home;
+function setMetaTag(attrName: 'name' | 'property', key: string, content: string): void {
+  let el = document.querySelector(`meta[${attrName}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, key);
+    document.head.appendChild(el);
   }
+  el.setAttribute('content', content);
+}
+
+function setLinkTag(rel: string, href: string, hreflang?: string): void {
+  const selector = hreflang
+    ? `link[rel="${rel}"][hreflang="${hreflang}"]`
+    : `link[rel="${rel}"]`;
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.setAttribute('rel', rel);
+    if (hreflang) el.setAttribute('hreflang', hreflang);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('href', href);
 }
 
 export function applyRouteSeo(
-  route: AppRoute,
+  pathname: string,
   language: SupportedLanguage,
-  dict: TranslationDict
+  _dict?: TranslationDict,
+  search = ''
 ): void {
-  const meta = getRouteSeo(route, dict);
-  document.documentElement.lang = language;
+  const meta = resolveSeoForRequest(pathname, search, language);
+
+  document.documentElement.lang = meta.lang;
   document.title = meta.title;
 
-  const setMeta = (selector: string, content: string) => {
-    const el = document.querySelector(selector);
-    if (el) el.setAttribute('content', content);
-  };
+  setMetaTag('name', 'description', meta.description);
+  setMetaTag('name', 'robots', meta.robots);
+  setMetaTag('property', 'og:type', meta.ogType);
+  setMetaTag('property', 'og:title', meta.title);
+  setMetaTag('property', 'og:description', meta.description);
+  setMetaTag('property', 'og:locale', meta.lang === 'en' ? 'en_US' : 'id_ID');
+  setMetaTag('property', 'og:locale:alternate', meta.lang === 'en' ? 'id_ID' : 'en_US');
+  setMetaTag('property', 'og:url', meta.canonicalUrl);
+  setMetaTag('property', 'og:image', meta.ogImage);
+  setMetaTag('property', 'og:image:alt', meta.ogImageAlt);
+  setMetaTag('name', 'twitter:card', 'summary_large_image');
+  setMetaTag('name', 'twitter:title', meta.title);
+  setMetaTag('name', 'twitter:description', meta.description);
+  setMetaTag('name', 'twitter:image', meta.ogImage);
 
-  setMeta('meta[name="description"]', meta.description);
-  setMeta('meta[property="og:title"]', meta.title);
-  setMeta('meta[property="og:description"]', meta.description);
-  setMeta('meta[property="og:locale"]', language === 'en' ? 'en_US' : 'id_ID');
-  setMeta('meta[name="twitter:title"]', meta.title);
-  setMeta('meta[name="twitter:description"]', meta.description);
+  setLinkTag('canonical', meta.canonicalUrl);
 
-  const canonicalUrl = `https://${siteConfig.domain}${route}`;
-  setMeta('meta[property="og:url"]', canonicalUrl);
-
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) {
-    canonical.setAttribute('href', canonicalUrl);
+  // Sync hreflang alternates cleanly
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
+  for (const alt of meta.hreflangs) {
+    setLinkTag('alternate', alt.href, alt.hreflang);
   }
 
-  // Ensure dynamic hreflang alternates exist for id, en, and x-default
-  const setAlternateLink = (hreflang: string, href: string) => {
-    let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
-    if (!link) {
-      link = document.createElement('link');
-      link.setAttribute('rel', 'alternate');
-      link.setAttribute('hreflang', hreflang);
-      document.head.appendChild(link);
-    }
-    link.setAttribute('href', href);
-  };
-
-  setAlternateLink('id', canonicalUrl);
-  setAlternateLink('en', `${canonicalUrl}${canonicalUrl.includes('?') ? '&' : '?'}lang=en`);
-  setAlternateLink('x-default', canonicalUrl);
-
-  const ldScript = document.querySelector('script[type="application/ld+json"]');
-  if (ldScript) {
-    ldScript.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      name: siteConfig.brandName,
-      url: canonicalUrl,
-      inLanguage: language,
-      telephone: `+${siteConfig.whatsapp.number}`,
-      sameAs: [siteConfig.social.instagramUrl],
-      description: meta.description,
-      areaServed: {
-        '@type': 'City',
-        name: 'Malang Kota',
-        containedInPlace: {
-          '@type': 'State',
-          name: 'Jawa Timur',
-        },
-      },
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: siteConfig.location.officialOutletAddress || 'Malang Kota',
-        addressLocality: 'Malang',
-        addressRegion: 'Jawa Timur',
-        addressCountry: 'ID',
-      },
-      openingHours: 'Mo-Su 07:00-20:00',
-      priceRange: 'Rp 8.000 - Rp 37.000',
-    });
+  // Replace all managed JSON-LD scripts cleanly
+  document.querySelectorAll('script[type="application/ld+json"]').forEach((node) => node.remove());
+  for (const block of meta.jsonLd) {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.dataset.seoManaged = 'true';
+    script.textContent = JSON.stringify(block);
+    document.head.appendChild(script);
   }
+
+  trackPageView(pathname, meta.title);
 }

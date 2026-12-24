@@ -9,12 +9,19 @@ import {
   MessageCircle,
   Send,
 } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import type { AppRoute } from '../components/Header';
 import { siteConfig } from '../config/siteConfig';
 import { useTranslation } from '../contexts/LanguageContext';
+import { trackSafeEvent } from '../utils/analytics';
 import { MALANG_KOTA_DISTRICTS } from '../utils/areaValidation';
 import { buildContactWhatsAppUrl, isValidIndonesianPhone } from '../utils/whatsappBooking';
 
-export function ContactPage() {
+interface ContactPageProps {
+  onNavigate?: (path: AppRoute) => void;
+}
+
+export function ContactPage({ onNavigate }: ContactPageProps) {
   const { language, t, formatText } = useTranslation();
   const [name, setName] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -59,11 +66,21 @@ export function ContactPage() {
 
   return (
     <div className="bg-white">
-      <section className="bg-[#DCCCF5] py-16 lg:py-20">
+      <section className="bg-[#DCCCF5] py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Breadcrumbs
+            items={[
+              { label: language === 'en' ? 'Home' : 'Beranda', href: '/' },
+              { label: language === 'en' ? 'Contact' : 'Kontak' },
+            ]}
+            onNavigate={onNavigate}
+            tone="onLavender"
+          />
           <p className="text-xs font-bold tracking-wide text-[#32143F]/80">{t.contact.eyebrow}</p>
           <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
-            {t.contact.title}
+            {language === 'en'
+              ? 'Contact PickupMe Laundry Malang City'
+              : 'Kontak PickupMe Laundry Malang Kota'}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#32143F]/85 font-medium">
             {t.contact.subtitle}
@@ -141,6 +158,7 @@ export function ContactPage() {
                 href={`https://wa.me/${siteConfig.whatsapp.number}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackSafeEvent('whatsapp_click', { location: 'contact_info' })}
                 className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
               >
                 <MessageCircle className="h-4 w-4 text-[#FFC3A5]" aria-hidden="true" />

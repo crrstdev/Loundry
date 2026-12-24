@@ -14,6 +14,7 @@ export type AppRoute =
   | '/contact'
   | '/booking'
   | '/faq'
+  | '/blog'
   | '/privacy-policy'
   | '/terms-and-conditions'
   | '/cancellation-policy';
@@ -46,6 +47,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     { path: '/services', label: t.nav.services },
     { path: '/pricing', label: t.nav.pricing },
     { path: '/how-it-works', label: t.nav.howItWorks },
+    { path: '/blog', label: 'Blog' },
     { path: '/about', label: t.nav.about },
     { path: '/contact', label: t.nav.contact },
   ];
@@ -60,6 +62,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     currentPath === '/services' ||
     currentPath === '/pricing' ||
     currentPath === '/how-it-works' ||
+    currentPath === '/blog' ||
     currentPath === '/faq';
 
   const surfaceClass = isLavenderTop
@@ -86,7 +89,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label={t.nav.mainAria}
-          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-semibold text-[#32143F]/80"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] font-semibold text-[#32143F]/80"
         >
           {navItems.map((item) => {
             const isActive = currentPath === item.path;

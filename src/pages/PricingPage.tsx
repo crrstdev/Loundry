@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { ArrowRight, ArrowUpRight, CheckCircle2, Info, Truck } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import type { AppRoute } from '../components/Header';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 import {
@@ -7,6 +9,7 @@ import {
   totalAdditionalFees,
 } from '../config/pricingConfig';
 import { useTranslation } from '../contexts/LanguageContext';
+import { trackSafeEvent } from '../utils/analytics';
 import { formatIdr } from '../utils/pricingCalculator';
 
 interface PricingPageProps {
@@ -14,20 +17,41 @@ interface PricingPageProps {
 }
 
 export function PricingPage({ onNavigate }: PricingPageProps) {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
+
+  useEffect(() => {
+    trackSafeEvent('pricing_view', { location: 'pricing_page' });
+  }, []);
+
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
 
   return (
     <div className="bg-white">
       {/* Lavender Header */}
-      <section className="bg-[#DCCCF5] py-16 lg:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center">
-          <p className="text-xs font-bold tracking-wide text-[#32143F]/80">{t.pricing.eyebrow}</p>
-          <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
-            {t.pricing.title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#32143F]/85 font-medium">
-            {t.pricing.subtitle}
-          </p>
+      <section className="bg-[#DCCCF5] py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Breadcrumbs
+            items={[
+              { label: language === 'en' ? 'Home' : 'Beranda', href: '/' },
+              { label: language === 'en' ? 'Pricing' : 'Harga' },
+            ]}
+            onNavigate={onNavigate}
+            tone="onLavender"
+          />
+          <div className="text-center">
+            <p className="text-xs font-bold tracking-wide text-[#32143F]/80">{t.pricing.eyebrow}</p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[#32143F]">
+              {language === 'en'
+                ? 'Transparent Laundry Pricing in Malang City'
+                : 'Daftar Harga Laundry Malang Kota'}
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#32143F]/85 font-medium">
+              {t.pricing.subtitle}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -95,7 +119,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
               </div>
             </RevealOnScroll>
 
-            {/* Right Flat Additional Fees Card (Spin Club lavender style) */}
+            {/* Right Flat Additional Fees Card */}
             <RevealOnScroll className="lg:col-span-5" delayMs={100}>
               <div className="rounded-[32px] bg-[#DCCCF5] p-6 sm:p-8 text-[#32143F] shadow-[0_24px_60px_rgba(50,20,63,0.09)]">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#32143F]">
@@ -138,22 +162,25 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/booking')}
+                  <a
+                    href="/booking"
+                    onClick={(e) => {
+                      trackSafeEvent('booking_click', { location: 'pricing_card' });
+                      handleLink(e, '/booking');
+                    }}
                     className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
                   >
                     <span>{t.pricing.ctaBook}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/services')}
+                  </a>
+                  <a
+                    href="/services"
+                    onClick={(e) => handleLink(e, '/services')}
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white/80 px-6 py-2.5 text-xs font-bold text-[#32143F] hover:bg-white transition-colors"
                   >
                     <span>{t.pricing.ctaServices}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  </a>
                 </div>
               </div>
             </RevealOnScroll>

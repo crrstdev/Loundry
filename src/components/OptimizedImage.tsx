@@ -6,12 +6,16 @@ interface OptimizedImageProps {
   asset: MediaAsset;
   className?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 export function OptimizedImage({
   asset,
   className = 'w-full h-full object-cover',
   priority = false,
+  width,
+  height,
 }: OptimizedImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -28,14 +32,20 @@ export function OptimizedImage({
     );
   }
 
+  const resolvedWidth = width ?? asset.width;
+  const resolvedHeight = height ?? asset.height;
+
   return (
     <picture className="block w-full h-full">
       <source srcSet={asset.webp} type="image/webp" />
       <img
         src={asset.jpg}
         alt={asset.alt}
+        width={resolvedWidth}
+        height={resolvedHeight}
         loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding={priority ? 'sync' : 'async'}
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
         className={className}

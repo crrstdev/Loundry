@@ -47,6 +47,21 @@ import {
   type OrderStatus,
   type PickupChecklistRecord,
 } from './server/store.ts';
+import {
+  CANONICAL_ORIGIN,
+  REDIRECT_ROUTES,
+  hasNoindexBookingParams,
+  isPrivateNoindexPath,
+  normalizeCleanPath,
+} from './src/config/seoConfig.ts';
+import {
+  generateBlogSitemapXml,
+  generatePagesSitemapXml,
+  generateRobotsTxt,
+  generateSitemapIndexXml,
+  injectSeoIntoHtml,
+  resolveSeoForRequest,
+} from './src/utils/seoSchemas.ts';
 
 interface AuthContext {
   kind: 'courier' | 'admin';
@@ -229,12 +244,60 @@ export function createApp(): express.Express {
   const app = express();
   app.set('trust proxy', 1);
 
-  // Baseline security headers
-  app.use((_req, res, next) => {
+  // Baseline security headers & canonical SEO redirects / robots headers
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
+    // Canonical host redirect (only when accessed on www.pickupmelaundry.my.id)
+    const hostHeader = String(req.headers['x-forwarded-host'] || req.headers.host || '').toLowerCase().split(':')[0];
+    if (hostHeader === 'www.pickupmelaundry.my.id') {
+      res.redirect(301, `${CANONICAL_ORIGIN}${req.originalUrl}`);
+      return;
+    }
+
+    // 301 redirects for legacy/alias public URLs
+    const cleanPath = normalizeCleanPath(req.path);
+    const redirectTarget = REDIRECT_ROUTES[cleanPath];
+    if (redirectTarget && req.method === 'GET') {
+      const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+      res.redirect(301, `${redirectTarget}${qs}`);
+      return;
+    }
+
+    // Prevent indexing of private portals, API responses, and booking URLs with transaction params
+    const queryStr = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+    if (isPrivateNoindexPath(cleanPath) || hasNoindexBookingParams(cleanPath, queryStr)) {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+
     next();
+  });
+
+  // Dynamic robots.txt and XML sitemaps
+  app.get('/robots.txt', (_req, res) => {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(generateRobotsTxt());
+  });
+
+  app.get('/sitemap.xml', (_req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(generateSitemapIndexXml());
+  });
+
+  app.get('/sitemap-pages.xml', (_req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(generatePagesSitemapXml());
+  });
+
+  app.get('/sitemap-blog.xml', (_req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(generateBlogSitemapXml());
   });
 
   app.use(cookieParser());
@@ -1536,23 +1599,100 @@ export function createApp(): express.Express {
 
 async function startServer() {
   const app = createApp();
+  const gscVerification = process.env.GOOGLE_SITE_VERIFICATION || '';
+
+  const getOriginalPathname = (req: Request): string =>
+    req.originalUrl.split('?')[0].split('#')[0] || '/';
+
+  const getOriginalQuery = (req: Request): string =>
+    req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+
+  const isHtmlPageRequest = (req: Request): boolean => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return false;
+    const reqPath = getOriginalPathname(req);
+    if (
+      reqPath.startsWith('/api/') ||
+      reqPath.startsWith('/@') ||
+      reqPath.startsWith('/src/') ||
+      reqPath.startsWith('/assets/') ||
+      reqPath.startsWith('/node_modules/')
+    ) {
+      return false;
+    }
+    // Skip requests for static files with an extension (e.g. .js, .css, .webp, .svg, .ico)
+    const lastSegment = reqPath.split('/').pop() || '';
+    if (lastSegment.includes('.')) return false;
+    const accept = String(req.headers.accept || '');
+    return !accept || accept.includes('text/html') || accept.includes('*/*');
+  };
 
   if (!isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+
+    app.use(async (req, res, next) => {
+      if (!isHtmlPageRequest(req)) {
+        next();
+        return;
+      }
+      try {
+        const indexPath = path.resolve(process.cwd(), 'index.html');
+        const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const meta = resolveSeoForRequest(getOriginalPathname(req), getOriginalQuery(req));
+        if (meta.robots === 'noindex, nofollow') {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+        const finalHtml = injectSeoIntoHtml(transformed, meta, gscVerification);
+        res.status(meta.statusCode).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(finalHtml);
+      } catch (err) {
+        next(err);
+      }
+    });
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      const indexFile = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexFile)) {
-        res.sendFile(indexFile);
-      } else {
-        res.status(404).send('Build belum tersedia.');
+    const hashedAssetsDir = path.join(distDir, 'assets');
+    if (fs.existsSync(hashedAssetsDir)) {
+      app.use(
+        '/assets',
+        express.static(hashedAssetsDir, {
+          maxAge: '1y',
+          immutable: true,
+        })
+      );
+    }
+    app.use(
+      express.static(distDir, {
+        index: false,
+        maxAge: '7d',
+      })
+    );
+    app.use((req, res, next) => {
+      if (!isHtmlPageRequest(req)) {
+        next();
+        return;
       }
+      const indexFile = path.join(distDir, 'index.html');
+      if (!fs.existsSync(indexFile)) {
+        res.status(404).send('Build belum tersedia.');
+        return;
+      }
+      const rawHtml = fs.readFileSync(indexFile, 'utf-8');
+      const meta = resolveSeoForRequest(getOriginalPathname(req), getOriginalQuery(req));
+      if (meta.robots === 'noindex, nofollow') {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
+      const finalHtml = injectSeoIntoHtml(rawHtml, meta, gscVerification);
+      res
+        .status(meta.statusCode)
+        .set({
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-cache',
+        })
+        .send(finalHtml);
     });
   }
 

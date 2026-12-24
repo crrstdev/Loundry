@@ -1,12 +1,14 @@
 import { ArrowRight, ArrowUpRight, Clock, MessageCircle } from 'lucide-react';
 import { mediaAssets } from '../assets/media';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import type { AppRoute } from '../components/Header';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 import { ServiceIcon } from '../components/ServiceIcon';
-import { additionalFees, orderedLaundryServices } from '../config/pricingConfig';
+import { additionalFees, orderedLaundryServices, type ServiceId } from '../config/pricingConfig';
 import { siteConfig } from '../config/siteConfig';
 import { useTranslation } from '../contexts/LanguageContext';
+import { trackSafeEvent } from '../utils/analytics';
 import { formatIdr } from '../utils/pricingCalculator';
 import { buildServiceInquiryWhatsAppUrl } from '../utils/whatsappBooking';
 
@@ -14,33 +16,90 @@ interface ServicesPageProps {
   onNavigate: (path: AppRoute, options?: { hash?: string; query?: string }) => void;
 }
 
+const SERVICE_AUDIENCE: Record<ServiceId, { id: string; en: string }> = {
+  'laundry-kiloan': {
+    id: 'Cocok untuk mahasiswa kos, pakaian harian rumah, kaos, dan kebutuhan mingguan.',
+    en: 'Great for students, everyday home outfits, tees, and weekly family loads.',
+  },
+  'laundry-express': {
+    id: 'Sedang disiapkan untuk kebutuhan pencucian mendesak di Malang Kota.',
+    en: 'In preparation for urgent turnaround requests in Malang City.',
+  },
+  'cuci-dan-setrika': {
+    id: 'Cocok untuk pekerja kantoran, seragam kuliah, kemeja, dan pakaian siap pakai.',
+    en: 'Ideal for office workers, campus outfits, dress shirts, and ready-to-wear clothes.',
+  },
+  'bed-cover': {
+    id: 'Cocok untuk rumah tangga, kos, atau penginapan kecil yang butuh cuci bed cover higienis.',
+    en: 'Ideal for households and boarding houses needing thorough bed cover care.',
+  },
+  sprei: {
+    id: 'Cocok untuk menjaga kebersihan sprei, sarung bantal, dan selimut tipis setiap 1–2 minggu.',
+    en: 'Great for keeping bedsheets and pillowcases fresh every 1–2 weeks.',
+  },
+  'laundry-satuan': {
+    id: 'Sedang disiapkan untuk perawatan khusus per potong seperti jas atau gaun.',
+    en: 'In preparation for piece-by-piece care on suits, blazers, and delicate wear.',
+  },
+  'setrika-saja': {
+    id: 'Cocok bila pakaian sudah dicuci sendiri tetapi butuh dirapikan dengan setrika uap.',
+    en: 'Perfect when clean dry clothes just need crisp steam pressing.',
+  },
+};
+
 export function ServicesPage({ onNavigate }: ServicesPageProps) {
   const { language, t, formatText } = useTranslation();
+
+  const handleLink = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: AppRoute,
+    options?: { hash?: string; query?: string }
+  ) => {
+    e.preventDefault();
+    onNavigate(path, options);
+  };
 
   return (
     <div className="bg-white">
       {/* Lavender Editorial Header */}
-      <section className="bg-[#DCCCF5] py-16 lg:py-20">
+      <section className="bg-[#DCCCF5] py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 animate-fade-up">
+            <Breadcrumbs
+              items={[
+                { label: language === 'en' ? 'Home' : 'Beranda', href: '/' },
+                { label: language === 'en' ? 'Services' : 'Layanan' },
+              ]}
+              onNavigate={onNavigate}
+              tone="onLavender"
+            />
             <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
               {t.servicesSection.eyebrow}
             </p>
             <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold leading-[1.04] tracking-tight text-[#32143F]">
-              {t.servicesSection.title}
+              {language === 'en'
+                ? 'Laundry Services in Malang City'
+                : 'Layanan Laundry Antar Jemput di Malang Kota'}
             </h1>
             <p className="mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#32143F]/85 font-medium">
               {t.servicesSection.subtitle}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('/pricing')}
+              <a
+                href="/pricing"
+                onClick={(e) => handleLink(e, '/pricing')}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
               >
                 <span>{t.servicesSection.viewPricingBtn}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
+              <a
+                href="/booking"
+                onClick={(e) => handleLink(e, '/booking')}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#32143F] hover:bg-[#EFE8FC]"
+              >
+                <span>{language === 'en' ? 'Book Pickup' : 'Pesan Penjemputan'}</span>
+              </a>
             </div>
           </div>
 
@@ -107,8 +166,15 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       {localized.name}
                     </h2>
 
-                    <p className="mt-2 text-sm leading-relaxed text-[#5C3D68] flex-1">
+                    <p className="mt-2 text-sm leading-relaxed text-[#5C3D68]">
                       {localized.description}
+                    </p>
+
+                    <p className="mt-3 text-xs leading-relaxed text-[#32143F]/80 bg-[#F7F6F8] rounded-xl p-3 flex-1">
+                      <strong className="font-bold">
+                        {language === 'en' ? 'Best for: ' : 'Cocok untuk: '}
+                      </strong>
+                      {SERVICE_AUDIENCE[service.id][language]}
                     </p>
 
                     <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[#5C3D68]">
@@ -135,16 +201,20 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
                       <div className="mt-4 flex flex-col gap-2">
                         {service.available ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onNavigate('/booking', { query: `service=${service.id}` })
-                            }
+                          <a
+                            href={`/booking?service=${service.id}`}
+                            onClick={(e) => {
+                              trackSafeEvent('booking_click', {
+                                location: 'services_card',
+                                service: service.id,
+                              });
+                              handleLink(e, '/booking', { query: `service=${service.id}` });
+                            }}
                             className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-[#32143F] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-colors"
                           >
                             <span>{t.servicesSection.orderBtn}</span>
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
+                          </a>
                         ) : (
                           <button
                             type="button"
@@ -159,6 +229,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                           href={waUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackSafeEvent('whatsapp_click', {
+                              location: 'services_card',
+                              service: service.id,
+                            })
+                          }
                           className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[#EFE8FC] px-5 py-2 text-xs font-bold text-[#32143F] hover:bg-[#DCCCF5] transition-colors"
                         >
                           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
@@ -183,14 +259,14 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 })}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/pricing')}
+            <a
+              href="/pricing"
+              onClick={(e) => handleLink(e, '/pricing')}
               className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] whitespace-nowrap"
             >
               <span>{t.servicesSection.viewPricingBtn}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
       </section>

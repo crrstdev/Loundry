@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import type { AppRoute } from '../components/Header';
 import { PickupAreaSection } from '../components/PickupAreaSection';
 import { RevealOnScroll } from '../components/RevealOnScroll';
@@ -9,41 +10,56 @@ interface HowItWorksPageProps {
 }
 
 export function HowItWorksPage({ onNavigate }: HowItWorksPageProps) {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
+
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
 
   return (
     <div className="bg-white">
       {/* Lavender Editorial Header */}
-      <section className="bg-[#DCCCF5] py-16 lg:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center">
-          <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
-            {t.howItWorks.eyebrow}
-          </p>
-          <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.04] tracking-tight text-[#32143F]">
-            {t.howItWorks.titleLine1}
-            <br />
-            {t.howItWorks.titleLine2}
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#32143F]/85 font-medium">
-            {t.howItWorks.subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('/booking')}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
-            >
-              <span>{t.howItWorks.ctaPrimary}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/pricing')}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-bold text-[#32143F] hover:bg-[#EFE8FC] transition-colors"
-            >
-              <span>{t.howItWorks.ctaSecondary}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+      <section className="bg-[#DCCCF5] py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Breadcrumbs
+            items={[
+              { label: language === 'en' ? 'Home' : 'Beranda', href: '/' },
+              { label: language === 'en' ? 'How It Works' : 'Cara Kerja' },
+            ]}
+            onNavigate={onNavigate}
+            tone="onLavender"
+          />
+          <div className="text-center">
+            <p className="text-xs font-bold tracking-wide text-[#32143F]/80">
+              {t.howItWorks.eyebrow}
+            </p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.06] tracking-tight text-[#32143F]">
+              {language === 'en'
+                ? 'How Laundry Pickup & Delivery Works'
+                : 'Cara Pesan Laundry Antar Jemput Malang Kota'}
+            </h1>
+            <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-[#32143F]/85 font-medium">
+              {t.howItWorks.subtitle}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="/booking"
+                onClick={(e) => handleLink(e, '/booking')}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
+              >
+                <span>{t.howItWorks.ctaPrimary}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/pricing"
+                onClick={(e) => handleLink(e, '/pricing')}
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-bold text-[#32143F] hover:bg-[#EFE8FC] transition-colors"
+              >
+                <span>{t.howItWorks.ctaSecondary}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

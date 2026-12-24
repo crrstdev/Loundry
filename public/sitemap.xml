@@ -1,94 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
->
-  <url>
-    <loc>https://pickupmelaundry.my.id/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/" />
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/services</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/services" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/services?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/services" />
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/pricing" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/pricing?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/pricing" />
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/how-it-works</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/how-it-works" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/how-it-works?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/how-it-works" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/about</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/about" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/about?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/about" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/contact</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/contact" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/contact?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/contact" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/booking</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/booking" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/booking?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/booking" />
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/faq</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/faq" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/faq?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/faq" />
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/privacy-policy</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/privacy-policy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/privacy-policy?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/privacy-policy" />
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/terms-and-conditions</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/terms-and-conditions" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/terms-and-conditions?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/terms-and-conditions" />
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://pickupmelaundry.my.id/cancellation-policy</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://pickupmelaundry.my.id/cancellation-policy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://pickupmelaundry.my.id/cancellation-policy?lang=en" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://pickupmelaundry.my.id/cancellation-policy" />
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://pickupmelaundry.my.id/sitemap-pages.xml</loc>
+    <lastmod>2026-12-23</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://pickupmelaundry.my.id/sitemap-blog.xml</loc>
+    <lastmod>2026-12-20</lastmod>
+  </sitemap>
+</sitemapindex>

@@ -4,15 +4,20 @@ import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { Footer } from './components/Footer';
 import { AppRoute, Header } from './components/Header';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
+import { findBlogArticleBySlug, getBlogPath } from './data/blogArticles';
 import { AboutUsPage } from './pages/AboutUsPage';
+import { BlogArticlePage } from './pages/BlogArticlePage';
+import { BlogPage } from './pages/BlogPage';
 import { BookingPage } from './pages/BookingPage';
 import { ContactPage } from './pages/ContactPage';
 import { FaqPage } from './pages/FaqPage';
 import { HomePage } from './pages/HomePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { LegalPage } from './pages/LegalPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { PricingPage } from './pages/PricingPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { initOptionalAnalytics } from './utils/analytics';
 import { applyRouteSeo } from './utils/seo';
 
 const AdminCourierPage = lazy(() =>
@@ -55,23 +60,26 @@ const VALID_ROUTES: readonly AppRoute[] = [
   '/contact',
   '/booking',
   '/faq',
+  '/blog',
   '/privacy-policy',
   '/terms-and-conditions',
   '/cancellation-policy',
 ];
 
-function normalizePath(pathname: string): AppRoute {
+function matchRoute(pathname: string): AppRoute | 'blog-article' | 'not-found' {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  if (cleaned === '/about-us') {
-    return '/about';
-  }
-  if (cleaned === '/terms-conditions') {
-    return '/terms-and-conditions';
-  }
+  if (cleaned === '/about-us') return '/about';
+  if (cleaned === '/terms-conditions') return '/terms-and-conditions';
   if ((VALID_ROUTES as readonly string[]).includes(cleaned)) {
     return cleaned as AppRoute;
   }
-  return '/';
+  if (cleaned.startsWith('/blog/')) {
+    const slug = cleaned.slice('/blog/'.length);
+    if (slug && !slug.includes('/') && findBlogArticleBySlug(slug)) {
+      return 'blog-article';
+    }
+  }
+  return 'not-found';
 }
 
 function isPortalPathname(pathname: string): boolean {
@@ -134,27 +142,24 @@ function renderPortalRoute(pathname: string) {
 function AppShell() {
   const { language, t } = useLanguage();
   const [pathname, setPathname] = useState<string>(() => window.location.pathname);
-  const [route, setRoute] = useState<AppRoute>(() => normalizePath(window.location.pathname));
   const [search, setSearch] = useState<string>(() => window.location.search);
 
   const portalActive = isPortalPathname(pathname);
+  const matched = matchRoute(pathname);
+  const activeNavPath: AppRoute =
+    matched === 'blog-article' ? '/blog' : matched === 'not-found' ? '/' : matched;
 
   useEffect(() => {
-    if (!portalActive) {
-      applyRouteSeo(route, language, t);
-    } else if (pathname.startsWith('/verify-checklist/')) {
-      document.title = 'Verifikasi Dokumen Checklist · PickupMe Laundry';
-    } else if (pathname.startsWith('/admin')) {
-      document.title = 'Admin Kurir · PickupMe Laundry';
-    } else {
-      document.title = 'PickupMe Courier Portal';
-    }
-  }, [portalActive, pathname, route, language, t]);
+    initOptionalAnalytics();
+  }, []);
+
+  useEffect(() => {
+    applyRouteSeo(pathname, language, t, search);
+  }, [portalActive, pathname, search, language, t]);
 
   useEffect(() => {
     const handlePopState = () => {
       setPathname(window.location.pathname);
-      setRoute(normalizePath(window.location.pathname));
       setSearch(window.location.search);
     };
     window.addEventListener('popstate', handlePopState);
@@ -172,7 +177,6 @@ function AppShell() {
       }
 
       setPathname(nextPath);
-      setRoute(nextPath);
       setSearch(nextSearch);
 
       if (nextHash) {
@@ -192,6 +196,16 @@ function AppShell() {
     []
   );
 
+  const navigateBlog = useCallback((slug: string) => {
+    const nextPath = getBlogPath(slug);
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setPathname(nextPath);
+    setSearch('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   if (portalActive) {
     return renderPortalRoute(pathname);
   }
@@ -199,31 +213,48 @@ function AppShell() {
   const searchParams = new URLSearchParams(search);
   const initialServiceId = searchParams.get('service') ?? undefined;
   const initialWeight = searchParams.get('weight') ?? undefined;
+  const activeArticle =
+    matched === 'blog-article'
+      ? findBlogArticleBySlug(pathname.replace(/\/+$/, '').slice('/blog/'.length))
+      : undefined;
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#32143F]">
-      <Header currentPath={route} onNavigate={navigate} />
+      <Header currentPath={activeNavPath} onNavigate={navigate} />
 
       <main className="flex-1">
-        {route === '/' && <HomePage onNavigate={navigate} />}
-        {route === '/services' && <ServicesPage onNavigate={navigate} />}
-        {route === '/pricing' && <PricingPage onNavigate={navigate} />}
-        {route === '/how-it-works' && <HowItWorksPage onNavigate={navigate} />}
-        {route === '/about' && <AboutUsPage onNavigate={navigate} />}
-        {route === '/contact' && <ContactPage />}
-        {route === '/booking' && (
+        {matched === '/' && (
+          <HomePage onNavigate={navigate} onNavigateBlog={navigateBlog} />
+        )}
+        {matched === '/services' && <ServicesPage onNavigate={navigate} />}
+        {matched === '/pricing' && <PricingPage onNavigate={navigate} />}
+        {matched === '/how-it-works' && <HowItWorksPage onNavigate={navigate} />}
+        {matched === '/about' && <AboutUsPage onNavigate={navigate} />}
+        {matched === '/contact' && <ContactPage onNavigate={navigate} />}
+        {matched === '/booking' && (
           <BookingPage
             initialServiceId={initialServiceId}
             initialWeight={initialWeight}
             onNavigate={navigate}
           />
         )}
-        {route === '/faq' && <FaqPage />}
-        {route === '/privacy-policy' && <LegalPage mode="privacy" onNavigate={navigate} />}
-        {route === '/terms-and-conditions' && <LegalPage mode="terms" onNavigate={navigate} />}
-        {route === '/cancellation-policy' && (
+        {matched === '/faq' && <FaqPage onNavigate={navigate} />}
+        {matched === '/blog' && (
+          <BlogPage onNavigate={navigate} onNavigateBlog={navigateBlog} />
+        )}
+        {matched === 'blog-article' && activeArticle && (
+          <BlogArticlePage
+            article={activeArticle}
+            onNavigate={navigate}
+            onNavigateBlog={navigateBlog}
+          />
+        )}
+        {matched === '/privacy-policy' && <LegalPage mode="privacy" onNavigate={navigate} />}
+        {matched === '/terms-and-conditions' && <LegalPage mode="terms" onNavigate={navigate} />}
+        {matched === '/cancellation-policy' && (
           <LegalPage mode="cancellation" onNavigate={navigate} />
         )}
+        {matched === 'not-found' && <NotFoundPage onNavigate={navigate} />}
       </main>
 
       <Footer onNavigate={navigate} />
