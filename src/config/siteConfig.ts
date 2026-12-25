@@ -71,7 +71,7 @@ export const siteConfig: SiteConfig = {
   },
   social: {
     instagramHandle: '@pickupmelaundry.mlg',
-    instagramUrl: 'https://instagram.com/pickupmelaundry.mlg',
+    instagramUrl: 'https://www.instagram.com/pickupmelaundry.mlg/',
   },
   location: {
     officialOutletAddress: '',

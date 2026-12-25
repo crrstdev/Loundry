@@ -252,10 +252,10 @@ export function BlogPage({ onNavigate, onNavigateBlog }: BlogPageProps) {
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
-                href="/pricing"
+                href="/harga"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/pricing');
+                  onNavigate('/harga');
                 }}
                 className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#32143F] hover:bg-[#EFE8FC]"
               >

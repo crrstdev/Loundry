@@ -57,7 +57,9 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
     t.whatsappMessages.floatingPrefill
   )}`;
 
-  const latestArticles = BLOG_ARTICLES.slice(0, 3);
+  const latestArticles = [...BLOG_ARTICLES]
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 3);
 
   const handleLink = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -83,13 +85,13 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
               <h1 className="mt-4 font-display text-[2.1rem] sm:text-[2.85rem] lg:text-[3.35rem] font-extrabold leading-[1.08] tracking-[-0.025em] text-[#32143F]">
                 {language === 'en' ? (
                   <>
-                    Doorstep Laundry Pickup &amp; Delivery in{' '}
-                    <span className="text-white">Malang City</span> – PickupMe Laundry
+                    Convenient Doorstep Laundry Pickup &amp; Delivery in{' '}
+                    <span className="text-white">Malang City</span>
                   </>
                 ) : (
                   <>
-                    Jasa Laundry Antar Jemput di{' '}
-                    <span className="text-white">Malang Kota</span> – PickupMe Laundry
+                    Jasa Laundry Praktis dengan Layanan Antar Jemput di{' '}
+                    <span className="text-white">Malang Kota</span>
                   </>
                 )}
               </h1>
@@ -114,8 +116,8 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
                 </a>
 
                 <a
-                  href="/services"
-                  onClick={(e) => handleLink(e, '/services')}
+                  href="/layanan"
+                  onClick={(e) => handleLink(e, '/layanan')}
                   className="inline-flex min-h-[52px] items-center justify-center gap-1.5 px-3 py-3 text-sm font-bold text-[#32143F] hover:text-[#4e2163] transition-colors whitespace-nowrap underline underline-offset-4 decoration-[#32143F]/30 hover:decoration-[#32143F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#32143F] rounded"
                 >
                   <span>{t.hero.ctaSecondary}</span>
@@ -172,8 +174,8 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
                     {t.hero.miniTitle}
                   </p>
                   <a
-                    href="/pricing"
-                    onClick={(e) => handleLink(e, '/pricing')}
+                    href="/harga"
+                    onClick={(e) => handleLink(e, '/harga')}
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#32143F] shadow-sm hover:bg-[#EFE8FC] transition-colors whitespace-nowrap"
                   >
                     <span>{t.hero.miniCta}</span>
@@ -303,11 +305,17 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
                 {FEATURED_SERVICES.map((service) => {
                   const localized = t.services[service.id];
                   const unitText = service.unit === 'kg' ? t.common.perKg : t.common.perItem;
+                  const detailRoute: AppRoute =
+                    service.id === 'laundry-kiloan'
+                      ? '/laundry-kiloan'
+                      : service.id === 'cuci-dan-setrika'
+                      ? '/cuci-setrika'
+                      : '/laundry-bed-cover-sprei';
                   return (
                     <a
                       key={service.id}
-                      href={`/booking?service=${service.id}`}
-                      onClick={(e) => handleLink(e, '/booking', { query: `service=${service.id}` })}
+                      href={detailRoute}
+                      onClick={(e) => handleLink(e, detailRoute)}
                       className="flex flex-col items-start rounded-3xl bg-white p-5 text-left shadow-sm transition-transform duration-150 hover:-translate-y-1"
                     >
                       <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#DCCCF5] text-[#32143F]">
@@ -328,16 +336,16 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
 
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <a
-                  href="/services"
-                  onClick={(e) => handleLink(e, '/services')}
+                  href="/layanan"
+                  onClick={(e) => handleLink(e, '/layanan')}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-7 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
                 >
                   <span>{t.home.featuredCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="/pricing"
-                  onClick={(e) => handleLink(e, '/pricing')}
+                  href="/harga"
+                  onClick={(e) => handleLink(e, '/harga')}
                   className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#32143F] hover:bg-[#EFE8FC]"
                 >
                   {language === 'en' ? 'Pricing Table' : 'Tabel Harga'}
@@ -433,8 +441,8 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
                 : 'Lihat peta area layanan Malang Kota'}
             </a>
             <a
-              href="/contact"
-              onClick={(e) => handleLink(e, '/contact')}
+              href="/kontak"
+              onClick={(e) => handleLink(e, '/kontak')}
               className="underline underline-offset-4 decoration-[#32143F]/30 hover:decoration-[#32143F]"
             >
               {language === 'en' ? 'Contact our team' : 'Hubungi admin PickupMe Laundry'}
@@ -551,8 +559,8 @@ export function HomePage({ onNavigate, onNavigateBlog }: HomePageProps) {
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <a
-                  href="/pricing"
-                  onClick={(e) => handleLink(e, '/pricing')}
+                  href="/harga"
+                  onClick={(e) => handleLink(e, '/harga')}
                   className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-8 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
                 >
                   <span>{t.home.pricingBannerCta}</span>

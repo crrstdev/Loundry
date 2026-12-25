@@ -9,17 +9,20 @@ interface FooterProps {
   onNavigate: (path: AppRoute, options?: { hash?: string; query?: string }) => void;
 }
 
+const SERVICE_DETAIL_ROUTE: Record<string, AppRoute> = {
+  'laundry-kiloan': '/laundry-kiloan',
+  'cuci-dan-setrika': '/cuci-setrika',
+  'setrika-saja': '/cuci-setrika',
+  'bed-cover': '/laundry-bed-cover-sprei',
+  sprei: '/laundry-bed-cover-sprei',
+};
+
 export function Footer({ onNavigate }: FooterProps) {
   const { t, formatText } = useTranslation();
 
   const handleRoute = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {
     e.preventDefault();
     onNavigate(path);
-  };
-
-  const handleServiceBook = (e: React.MouseEvent<HTMLAnchorElement>, serviceId: string) => {
-    e.preventDefault();
-    onNavigate('/booking', { query: `service=${serviceId}` });
   };
 
   return (
@@ -64,12 +67,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="/services" onClick={(e) => handleRoute(e, '/services')} className="hover:text-white transition-colors">
+                <a href="/layanan" onClick={(e) => handleRoute(e, '/layanan')} className="hover:text-white transition-colors">
                   {t.nav.services}
                 </a>
               </li>
               <li>
-                <a href="/pricing" onClick={(e) => handleRoute(e, '/pricing')} className="hover:text-white transition-colors">
+                <a href="/harga" onClick={(e) => handleRoute(e, '/harga')} className="hover:text-white transition-colors">
                   {t.nav.pricing}
                 </a>
               </li>
@@ -79,12 +82,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="/about" onClick={(e) => handleRoute(e, '/about')} className="hover:text-white transition-colors">
+                <a href="/tentang-kami" onClick={(e) => handleRoute(e, '/tentang-kami')} className="hover:text-white transition-colors">
                   {t.nav.about}
                 </a>
               </li>
               <li>
-                <a href="/contact" onClick={(e) => handleRoute(e, '/contact')} className="hover:text-white transition-colors">
+                <a href="/kontak" onClick={(e) => handleRoute(e, '/kontak')} className="hover:text-white transition-colors">
                   {t.nav.contact}
                 </a>
               </li>
@@ -107,30 +110,33 @@ export function Footer({ onNavigate }: FooterProps) {
               {t.footer.servicesTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-              {siteConfig.services.map((service) => (
-                <li key={service.id}>
-                  {service.available ? (
-                    <a
-                      href={`/booking?service=${service.id}`}
-                      onClick={(e) => handleServiceBook(e, service.id)}
-                      className="hover:text-white transition-colors"
-                    >
-                      {t.services[service.id].name}
-                    </a>
-                  ) : (
-                    <a
-                      href="/services"
-                      onClick={(e) => handleRoute(e, '/services')}
-                      className="inline-flex items-center gap-1.5 text-white/60 hover:text-white/90 transition-colors"
-                    >
-                      <span>{t.services[service.id].name}</span>
-                      <span className="text-[11px] font-semibold text-[#FFC3A5]/85">
-                        ({t.common.comingSoon})
-                      </span>
-                    </a>
-                  )}
-                </li>
-              ))}
+              {siteConfig.services.map((service) => {
+                const detailRoute = SERVICE_DETAIL_ROUTE[service.id] ?? '/layanan';
+                return (
+                  <li key={service.id}>
+                    {service.available ? (
+                      <a
+                        href={detailRoute}
+                        onClick={(e) => handleRoute(e, detailRoute)}
+                        className="hover:text-white transition-colors"
+                      >
+                        {t.services[service.id].name}
+                      </a>
+                    ) : (
+                      <a
+                        href="/layanan"
+                        onClick={(e) => handleRoute(e, '/layanan')}
+                        className="inline-flex items-center gap-1.5 text-white/60 hover:text-white/90 transition-colors"
+                      >
+                        <span>{t.services[service.id].name}</span>
+                        <span className="text-[11px] font-semibold text-[#FFC3A5]/85">
+                          ({t.common.comingSoon})
+                        </span>
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -164,7 +170,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <span>{siteConfig.social.instagramHandle}</span>
               </a>
               <p className="pt-2 text-xs text-white/65">
-                {siteConfig.domain} · {t.common.operatingDays} ({t.common.operatingHours})
+                {siteConfig.domain} · {siteConfig.serviceAreaLabel}
               </p>
             </div>
           </div>

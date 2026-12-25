@@ -16,6 +16,7 @@ import { HowItWorksPage } from './pages/HowItWorksPage';
 import { LegalPage } from './pages/LegalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PricingPage } from './pages/PricingPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { initOptionalAnalytics } from './utils/analytics';
 import { applyRouteSeo } from './utils/seo';
@@ -53,11 +54,14 @@ const CourierVerifyPage = lazy(() =>
 
 const VALID_ROUTES: readonly AppRoute[] = [
   '/',
-  '/services',
-  '/pricing',
+  '/layanan',
+  '/laundry-kiloan',
+  '/cuci-setrika',
+  '/laundry-bed-cover-sprei',
+  '/harga',
   '/how-it-works',
-  '/about',
-  '/contact',
+  '/tentang-kami',
+  '/kontak',
   '/booking',
   '/faq',
   '/blog',
@@ -68,7 +72,10 @@ const VALID_ROUTES: readonly AppRoute[] = [
 
 function matchRoute(pathname: string): AppRoute | 'blog-article' | 'not-found' {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  if (cleaned === '/about-us') return '/about';
+  if (cleaned === '/services') return '/layanan';
+  if (cleaned === '/pricing') return '/harga';
+  if (cleaned === '/about' || cleaned === '/about-us') return '/tentang-kami';
+  if (cleaned === '/contact') return '/kontak';
   if (cleaned === '/terms-conditions') return '/terms-and-conditions';
   if ((VALID_ROUTES as readonly string[]).includes(cleaned)) {
     return cleaned as AppRoute;
@@ -226,11 +233,20 @@ function AppShell() {
         {matched === '/' && (
           <HomePage onNavigate={navigate} onNavigateBlog={navigateBlog} />
         )}
-        {matched === '/services' && <ServicesPage onNavigate={navigate} />}
-        {matched === '/pricing' && <PricingPage onNavigate={navigate} />}
+        {matched === '/layanan' && <ServicesPage onNavigate={navigate} />}
+        {matched === '/laundry-kiloan' && (
+          <ServiceDetailPage serviceSlug="laundry-kiloan" onNavigate={navigate} />
+        )}
+        {matched === '/cuci-setrika' && (
+          <ServiceDetailPage serviceSlug="cuci-setrika" onNavigate={navigate} />
+        )}
+        {matched === '/laundry-bed-cover-sprei' && (
+          <ServiceDetailPage serviceSlug="laundry-bed-cover-sprei" onNavigate={navigate} />
+        )}
+        {matched === '/harga' && <PricingPage onNavigate={navigate} />}
         {matched === '/how-it-works' && <HowItWorksPage onNavigate={navigate} />}
-        {matched === '/about' && <AboutUsPage onNavigate={navigate} />}
-        {matched === '/contact' && <ContactPage onNavigate={navigate} />}
+        {matched === '/tentang-kami' && <AboutUsPage onNavigate={navigate} />}
+        {matched === '/kontak' && <ContactPage onNavigate={navigate} />}
         {matched === '/booking' && (
           <BookingPage
             initialServiceId={initialServiceId}

@@ -86,8 +86,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
-                href="/pricing"
-                onClick={(e) => handleLink(e, '/pricing')}
+                href="/harga"
+                onClick={(e) => handleLink(e, '/harga')}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] transition-transform hover:-translate-y-0.5"
               >
                 <span>{t.servicesSection.viewPricingBtn}</span>
@@ -240,6 +240,32 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{t.servicesSection.askWaBtn}</span>
                         </a>
+
+                        {service.available && (
+                          <a
+                            href={
+                              service.id === 'laundry-kiloan'
+                                ? '/laundry-kiloan'
+                                : service.id === 'cuci-dan-setrika' || service.id === 'setrika-saja'
+                                ? '/cuci-setrika'
+                                : '/laundry-bed-cover-sprei'
+                            }
+                            onClick={(e) =>
+                              handleLink(
+                                e,
+                                service.id === 'laundry-kiloan'
+                                  ? '/laundry-kiloan'
+                                  : service.id === 'cuci-dan-setrika' || service.id === 'setrika-saja'
+                                  ? '/cuci-setrika'
+                                  : '/laundry-bed-cover-sprei'
+                              )
+                            }
+                            className="inline-flex items-center justify-center gap-1 pt-1 text-xs font-bold text-[#32143F]/80 underline underline-offset-4 decoration-[#32143F]/25 hover:text-[#32143F] hover:decoration-[#32143F]"
+                          >
+                            <span>{language === 'en' ? 'Service details' : 'Lihat detail layanan'}</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>
@@ -260,8 +286,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               </p>
             </div>
             <a
-              href="/pricing"
-              onClick={(e) => handleLink(e, '/pricing')}
+              href="/harga"
+              onClick={(e) => handleLink(e, '/harga')}
               className="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#32143F] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#431c54] whitespace-nowrap"
             >
               <span>{t.servicesSection.viewPricingBtn}</span>

@@ -155,10 +155,10 @@ export function AboutUsPage({ onNavigate }: AboutUsPageProps) {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="/services"
+                href="/layanan"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/services');
+                  onNavigate('/layanan');
                 }}
                 className="inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#EFE8FC] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#32143F] hover:bg-[#DCCCF5]"
               >

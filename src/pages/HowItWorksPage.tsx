@@ -52,8 +52,8 @@ export function HowItWorksPage({ onNavigate }: HowItWorksPageProps) {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="/pricing"
-                onClick={(e) => handleLink(e, '/pricing')}
+                href="/harga"
+                onClick={(e) => handleLink(e, '/harga')}
                 className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-xs font-bold text-[#32143F] hover:bg-[#EFE8FC] transition-colors"
               >
                 <span>{t.howItWorks.ctaSecondary}</span>

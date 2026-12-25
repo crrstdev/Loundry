@@ -174,8 +174,8 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
-                    href="/services"
-                    onClick={(e) => handleLink(e, '/services')}
+                    href="/layanan"
+                    onClick={(e) => handleLink(e, '/layanan')}
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white/80 px-6 py-2.5 text-xs font-bold text-[#32143F] hover:bg-white transition-colors"
                   >
                     <span>{t.pricing.ctaServices}</span>

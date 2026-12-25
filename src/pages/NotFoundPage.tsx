@@ -10,11 +10,13 @@ export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   const { language } = useTranslation();
 
   const links: Array<{ path: AppRoute; label: string }> = [
-    { path: '/services', label: language === 'en' ? 'Services' : 'Layanan' },
-    { path: '/pricing', label: language === 'en' ? 'Pricing' : 'Daftar Harga' },
+    { path: '/layanan', label: language === 'en' ? 'Services' : 'Layanan' },
+    { path: '/laundry-kiloan', label: language === 'en' ? 'Laundry by Weight' : 'Laundry Kiloan' },
+    { path: '/cuci-setrika', label: language === 'en' ? 'Wash & Iron' : 'Cuci Setrika' },
+    { path: '/harga', label: language === 'en' ? 'Pricing' : 'Daftar Harga' },
     { path: '/blog', label: 'Blog' },
     { path: '/faq', label: 'FAQ' },
-    { path: '/contact', label: language === 'en' ? 'Contact' : 'Kontak' },
+    { path: '/kontak', label: language === 'en' ? 'Contact' : 'Kontak' },
   ];
 
   return (

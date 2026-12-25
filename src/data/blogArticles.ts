@@ -818,6 +818,318 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
       ctaLabel: 'Book Laundry Now',
     },
   },
+  {
+    slug: 'keuntungan-laundry-antar-jemput-malang',
+    publishedAt: '2026-12-21',
+    updatedAt: '2026-12-25',
+    authorName: 'Tim PickupMe Laundry',
+    imageKey: 'pickupLaundryBag',
+    imageUrlPath: '/src/assets/images/pickup_laundry_bag_1797590618933.webp',
+    imageWidth: 896,
+    imageHeight: 1200,
+    relatedServiceIds: ['laundry-kiloan', 'cuci-dan-setrika', 'bed-cover'],
+    relatedSlugs: ['cara-menghitung-biaya-laundry', 'tips-memilih-jasa-laundry-di-malang'],
+    id: {
+      title: 'Keuntungan Menggunakan Laundry Antar Jemput di Malang Kota',
+      metaTitle: 'Keuntungan Laundry Antar Jemput Malang | PickupMe Laundry',
+      metaDescription:
+        'Ketahui manfaat nyata menggunakan jasa laundry antar jemput di Malang Kota bagi mahasiswa, pekerja, dan keluarga sibuk.',
+      excerpt:
+        'Tidak sempat bolak-balik ke outlet saat kuliah, kerja, atau hujan di Malang? Simak lima keuntungan praktis memakai layanan laundry antar jemput.',
+      category: 'Panduan Laundry',
+      readTimeLabel: '4 menit baca',
+      imageAlt: 'Tas pakaian kotor siap dijemput layanan laundry antar jemput Malang Kota',
+      intro: [
+        'Aktivitas kuliah, pekerjaan, hingga urusan rumah tangga sering membuat cucian menumpuk di akhir pekan. Di tengah cuaca Malang yang kerap hujan pada sore hari, membawa tumpukan pakaian atau bed cover ke outlet laundry pun jadi merepotkan.',
+        'Layanan laundry antar jemput hadir sebagai solusi praktis agar Anda dapat menyelesaikan kebutuhan cuci pakaian dari rumah, kos, atau apartemen di Malang Kota.',
+      ],
+      sections: [
+        {
+          heading: '1. Hemat Waktu dan Tenaga di Tengah Jadwal Padat',
+          paragraphs: [
+            'Anda tidak perlu meluangkan waktu khusus untuk berkendara bolak-balik mengantar dan mengambil cucian. Cukup jadwalkan penjemputan melalui WhatsApp, lalu kurir menjemput langsung di lokasi yang disepakati.',
+          ],
+        },
+        {
+          heading: '2. Lebih Praktis Saat Musim Hujan dan untuk Barang Besar',
+          paragraphs: [
+            'Membawa bed cover atau dua hingga tiga tas cucian saat hujan tentu tidak nyaman. Layanan pickup & delivery memudahkan penanganan barang berukuran besar seperti bed cover dan sprei tanpa perlu repot membawa sendiri.',
+          ],
+        },
+        {
+          heading: '3. Pencatatan Serah Terima yang Jelas',
+          paragraphs: [
+            'Setiap pesanan dicatat menggunakan checklist saat penjemputan sehingga jumlah item, layanan yang dipilih, serta catatan khusus seperti pakaian berisiko luntur terdokumentasi sejak awal.',
+          ],
+        },
+        {
+          heading: '4. Biaya Antar Jemput Tetap untuk Area Malang Kota',
+          paragraphs: [
+            'Di PickupMe Laundry, biaya pickup & delivery pulang-pergi bersifat tetap Rp10.000 per transaksi ditambah biaya layanan Rp2.500 (total Rp12.500) untuk lima kecamatan Malang Kota: Klojen, Blimbing, Lowokwaru, Sukun, dan Kedungkandang.',
+          ],
+        },
+      ],
+      conclusion:
+        'Dengan jadwal terencana dan biaya antar jemput tetap, rutinitas mencuci di Malang Kota menjadi lebih ringan dan efisien.',
+      ctaLabel: 'Pesan Laundry Antar Jemput',
+    },
+    en: {
+      title: 'Benefits of Using Doorstep Laundry Pickup & Delivery in Malang City',
+      metaTitle: 'Benefits of Laundry Pickup & Delivery Malang | PickupMe',
+      metaDescription:
+        'Discover how doorstep laundry pickup and delivery in Malang City saves time for students, busy professionals, and families.',
+      excerpt:
+        'Too busy to carry heavy laundry bags across town? Here are the practical benefits of scheduled doorstep pickup and delivery in Malang City.',
+      category: 'Laundry Guide',
+      readTimeLabel: '4 min read',
+      imageAlt: 'Laundry bag prepared for doorstep pickup and delivery in Malang City',
+      intro: [
+        'Between classes, office hours, and rainy afternoons in Malang, hauling laundry bags to an outlet can easily eat up your weekend.',
+        'Doorstep pickup and delivery lets you handle everyday clothes, bed covers, and bedsheets straight from your home or boarding house in Malang City.',
+      ],
+      sections: [
+        {
+          heading: '1. Save Time on Busy Days',
+          paragraphs: [
+            'Skip the back-and-forth trips. Book a pickup slot via WhatsApp and let our courier collect and return your garments right to your door.',
+          ],
+        },
+        {
+          heading: '2. Effortless for Rainy Days and Bulky Bedding',
+          paragraphs: [
+            'Thick bed covers and multi-bag weekly loads are far easier to send out via scheduled courier rather than carrying them on a motorbike.',
+          ],
+        },
+        {
+          heading: '3. Documented Handover Checklist',
+          paragraphs: [
+            'Item counts, selected service types, and color-bleeding notes are recorded at pickup so every order stays accurate.',
+          ],
+        },
+        {
+          heading: '4. Flat Round-Trip Delivery Across Malang City',
+          paragraphs: [
+            'PickupMe Laundry charges a flat Rp10.000 round-trip pickup & delivery fee plus a Rp2.500 service fee (Rp12.500 total) across Klojen, Blimbing, Lowokwaru, Sukun, and Kedungkandang.',
+          ],
+        },
+      ],
+      conclusion:
+        'With predictable pickup slots and flat citywide fees, keeping laundry fresh in Malang City takes only a minute to arrange.',
+      ctaLabel: 'Book Pickup & Delivery',
+    },
+  },
+  {
+    slug: 'cara-menghitung-biaya-laundry',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-25',
+    authorName: 'Tim PickupMe Laundry',
+    imageKey: 'clayWashingMachine',
+    imageUrlPath: '/src/assets/images/clay_washing_machine_1797672674520.webp',
+    imageWidth: 1024,
+    imageHeight: 1024,
+    relatedServiceIds: ['laundry-kiloan', 'cuci-dan-setrika', 'bed-cover', 'sprei'],
+    relatedSlugs: ['perbedaan-laundry-kiloan-dan-cuci-setrika', 'keuntungan-laundry-antar-jemput-malang'],
+    id: {
+      title: 'Cara Menghitung Biaya Laundry Antar Jemput Agar Tidak Salah Estimasi',
+      metaTitle: 'Cara Menghitung Biaya Laundry Malang | PickupMe Laundry',
+      metaDescription:
+        'Panduan praktis rumus menghitung biaya laundry kiloan, cuci setrika, bed cover, dan sprei lengkap dengan contoh perhitungan tarif PickupMe Laundry Malang.',
+      excerpt:
+        'Ingin tahu perkiraan total sebelum kurir datang? Pelajari rumus hitung biaya laundry berdasarkan berat, item, dan tarif antar jemput tetap.',
+      category: 'Panduan Harga',
+      readTimeLabel: '4 menit baca',
+      imageAlt: 'Ilustrasi mesin cuci bersih untuk simulasi perhitungan biaya laundry kiloan',
+      intro: [
+        'Menghitung perkiraan biaya laundry sejak awal membantu Anda mengatur pengeluaran bulanan dan memilih paket layanan yang paling sesuai kebutuhan.',
+        'Prinsipnya sederhana: kalikan berat atau jumlah item dengan tarif layanan, lalu tambahkan biaya antar jemput PP dan biaya layanan per transaksi.',
+      ],
+      sections: [
+        {
+          heading: 'Rumus Dasar Perhitungan Biaya Laundry',
+          paragraphs: [
+            'Total Estimasi = (Berat/Jumlah × Tarif Layanan) + Pickup & Delivery PP Rp10.000 + Biaya Layanan Rp2.500.',
+          ],
+          bullets: [
+            'Laundry Kiloan: Rp8.000/kg',
+            'Cuci & Setrika: Rp11.000/kg',
+            'Setrika Saja: Rp8.000/kg',
+            'Sprei: Rp25.000/item',
+            'Bed Cover: Rp37.000/item',
+          ],
+        },
+        {
+          heading: 'Contoh Perhitungan Nyata',
+          paragraphs: [
+            'Berikut tiga contoh perhitungan agar Anda mudah membayangkan total biaya akhir:',
+          ],
+          bullets: [
+            'Laundry Kiloan 5 kg: (5 × Rp8.000) + Rp10.000 + Rp2.500 = Rp40.000 + Rp12.500 = Rp52.500.',
+            'Cuci & Setrika 4 kg: (4 × Rp11.000) + Rp10.000 + Rp2.500 = Rp44.000 + Rp12.500 = Rp56.500.',
+            '1 Bed Cover + 1 Sprei: Rp37.000 + Rp25.000 + Rp10.000 + Rp2.500 = Rp74.500.',
+          ],
+        },
+        {
+          heading: 'Perhatikan Ketentuan Berat Akhir',
+          paragraphs: [
+            'Untuk layanan per kilogram, nominal pada saat pemesanan adalah estimasi awal. Berat akhir dan tagihan final selalu mengikuti hasil penimbangan resmi setelah pakaian diterima tim PickupMe Laundry.',
+          ],
+        },
+      ],
+      conclusion:
+        'Agar lebih hemat biaya antar jemput, Anda bisa mengumpulkan cucian mingguan atau menggabungkan pakaian harian dengan sprei dalam satu transaksi pickup. Cek rinciannya di halaman Harga dan kalkulator pemesanan.',
+      ctaLabel: 'Hitung Estimasi Sekarang',
+    },
+    en: {
+      title: 'How to Calculate Laundry Pickup & Delivery Costs Accurately',
+      metaTitle: 'How to Calculate Laundry Costs in Malang | PickupMe',
+      metaDescription:
+        'Simple formula and real examples to estimate laundry by weight, wash and iron, bed cover, and bedsheet pricing in Malang City.',
+      excerpt:
+        'Want to know your expected bill before pickup? Learn the exact cost formula combining service rates, flat delivery, and service fees.',
+      category: 'Pricing Guide',
+      readTimeLabel: '4 min read',
+      imageAlt: 'Clean washing machine illustration representing transparent laundry pricing',
+      intro: [
+        'Estimating your laundry cost ahead of time makes monthly budgeting easier and helps you pick the right service tier.',
+        'The formula is straightforward: multiply weight or item count by the service rate, then add the flat round-trip pickup fee and per-order service fee.',
+      ],
+      sections: [
+        {
+          heading: 'Basic Laundry Cost Formula',
+          paragraphs: [
+            'Estimated Total = (Weight/Items × Service Rate) + Round-Trip Pickup & Delivery Rp10.000 + Service Fee Rp2.500.',
+          ],
+          bullets: [
+            'Laundry by Weight: Rp8.000/kg',
+            'Wash & Iron: Rp11.000/kg',
+            'Ironing Only: Rp8.000/kg',
+            'Bedsheets: Rp25.000/item',
+            'Bed Cover: Rp37.000/item',
+          ],
+        },
+        {
+          heading: 'Real Calculation Examples',
+          paragraphs: [
+            'Here are three transparent examples using official PickupMe Laundry rates:',
+          ],
+          bullets: [
+            'Laundry by Weight 5 kg: (5 × Rp8.000) + Rp10.000 + Rp2.500 = Rp52.500.',
+            'Wash & Iron 4 kg: (4 × Rp11.000) + Rp10.000 + Rp2.500 = Rp56.500.',
+            '1 Bed Cover + 1 Bedsheet: Rp37.000 + Rp25.000 + Rp10.000 + Rp2.500 = Rp74.500.',
+          ],
+        },
+        {
+          heading: 'About Final Weighed Totals',
+          paragraphs: [
+            'Booking totals for per-kg services are initial estimates. Your final invoice always reflects the verified official scale weight after collection.',
+          ],
+        },
+      ],
+      conclusion:
+        'Combining weekly laundry or bedding into a single pickup helps stretch your flat Rp10.000 round-trip delivery fee further.',
+      ctaLabel: 'Estimate Your Cost',
+    },
+  },
+  {
+    slug: 'tips-merawat-pakaian-mahasiswa-malang',
+    publishedAt: '2026-12-25',
+    updatedAt: '2026-12-25',
+    authorName: 'Tim PickupMe Laundry',
+    imageKey: 'heroFoldedLaundry',
+    imageUrlPath: '/src/assets/images/hero_folded_laundry_1797590617631.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
+    relatedServiceIds: ['laundry-kiloan', 'cuci-dan-setrika'],
+    relatedSlugs: ['cara-menghitung-biaya-laundry', 'keuntungan-laundry-antar-jemput-malang'],
+    id: {
+      title: 'Tips Merawat Pakaian untuk Mahasiswa di Malang Agar Hemat dan Tetap Rapi',
+      metaTitle: 'Tips Merawat Pakaian Mahasiswa Malang | PickupMe Laundry',
+      metaDescription:
+        'Panduan praktis mahasiswa kos di Malang Kota mengatur jadwal laundry mingguan, memisahkan baju luntur, dan menjaga pakaian tetap wangi saat musim hujan.',
+      excerpt:
+        'Hidup di kos dengan jadwal kuliah padat dan cuaca Malang yang lembap? Terapkan kebiasaan laundry sederhana ini agar baju awet dan pengeluaran terkendali.',
+      category: 'Tips Mahasiswa',
+      readTimeLabel: '4 menit baca',
+      imageAlt: 'Tumpukan pakaian kuliah dan kaos harian terlipat rapi untuk mahasiswa Malang',
+      intro: [
+        'Bagi mahasiswa yang tinggal di kos sekitar Lowokwaru, Klojen, atau Blimbing, urusan mencuci dan menjemur pakaian sering terkendala ruang jemur terbatas, jadwal kuliah padat, serta hujan sore hari.',
+        'Dengan sedikit strategi, pakaian harian maupun baju presentasi dapat selalu rapi tanpa menguras waktu dan uang saku.',
+      ],
+      sections: [
+        {
+          heading: '1. Jadwalkan Laundry Rutin Seminggu Sekali',
+          paragraphs: [
+            'Mengirim cucian terlalu sedikit berkali-kali membuat biaya antar jemput kurang efisien. Kumpulkan cucian selama 5 hingga 7 hari untuk sekali penjemputan agar lebih hemat dan teratur.',
+          ],
+        },
+        {
+          heading: '2. Pisahkan Kemeja Kuliah dan Pakaian Santai',
+          paragraphs: [
+            'Kaos kos, celana rumah, dan handuk cukup memakai layanan Laundry Kiloan (Rp8.000/kg). Untuk kemeja presentasi, jas almamater berbahan ringan, atau pakaian rapi, pilih layanan Cuci & Setrika (Rp11.000/kg).',
+          ],
+        },
+        {
+          heading: '3. Jangan Menumpuk Pakaian Lembap di Keranjang',
+          paragraphs: [
+            'Kaos olahraga atau jaket yang basah terkena hujan sebaiknya diangin-anginkan dulu sebelum dimasukkan ke kantong laundry. Ini mencegah bau apek dan bintik jamur pada serat kain.',
+          ],
+        },
+        {
+          heading: '4. Tandai Baju Baru atau Mudah Luntur',
+          paragraphs: [
+            'Sebelum menyerahkan tas laundry kepada kurir, pisahkan baju baru berwarna gelap atau merah pekat dalam plastik tersendiri dan sampaikan saat pencatatan checklist.',
+          ],
+        },
+      ],
+      conclusion:
+        'Dengan ritme laundry mingguan yang terencana, mahasiswa di Malang Kota dapat fokus pada kuliah dan kegiatan kampus tanpa khawatir kehabisan baju bersih.',
+      ctaLabel: 'Pesan Laundry Kiloan Sekarang',
+    },
+    en: {
+      title: 'Practical Laundry Tips for University Students in Malang City',
+      metaTitle: 'Laundry Tips for Students in Malang | PickupMe Laundry',
+      metaDescription:
+        'Easy habits for students living in Malang boarding houses to budget weekly laundry, prevent mildew during rainy months, and keep campus outfits crisp.',
+      excerpt:
+        'Tight dorm drying space and busy class schedules? Use these simple weekly laundry habits to save money and keep clothes fresh in Malang.',
+      category: 'Student Tips',
+      readTimeLabel: '4 min read',
+      imageAlt: 'Neatly folded everyday campus wear prepared for students in Malang',
+      intro: [
+        'For university students living across Lowokwaru, Klojen, or Blimbing, small drying racks, packed schedules, and rainy afternoons make laundry a weekly hurdle.',
+        'A few simple routines keep outfits neat and laundry budgets predictable.',
+      ],
+      sections: [
+        {
+          heading: '1. Batch Laundry Once a Week',
+          paragraphs: [
+            'Sending small loads repeatedly wastes delivery fees. Gather 5 to 7 days of clothes into one weekly pickup to get the best value from the flat Rp10.000 round-trip fee.',
+          ],
+        },
+        {
+          heading: '2. Match Services to Garment Types',
+          paragraphs: [
+            'Everyday tees and loungewear fit Laundry by Weight (Rp8.000/kg), while presentation shirts and campus outfits shine with Wash & Iron (Rp11.000/kg).',
+          ],
+        },
+        {
+          heading: '3. Air Out Damp Clothes Before Bagging',
+          paragraphs: [
+            'Never toss rain-soaked jackets or sweaty gym shirts straight into a closed laundry bag. Let them air dry first to stop musty odors.',
+          ],
+        },
+        {
+          heading: '4. Flag New Dark Items',
+          paragraphs: [
+            'Put new denim or deep-dyed shirts in a separate pouch and mention them on the courier handover checklist.',
+          ],
+        },
+      ],
+      conclusion:
+        'A predictable weekly pickup keeps Malang students focused on classes instead of chores.',
+      ctaLabel: 'Book Laundry by Weight',
+    },
+  },
 ];
 
 export function findBlogArticleBySlug(slug: string): BlogArticle | undefined {

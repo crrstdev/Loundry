@@ -20,7 +20,7 @@ export function LegalPage({ mode, onNavigate }: LegalPageProps) {
       label: t.legal.navCancellation,
       active: mode === 'cancellation',
     },
-    { path: '/contact', label: t.legal.navContact, active: false },
+    { path: '/kontak', label: t.legal.navContact, active: false },
   ];
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: AppRoute) => {

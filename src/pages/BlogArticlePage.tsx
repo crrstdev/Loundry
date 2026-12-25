@@ -202,13 +202,19 @@ export function BlogArticlePage({
               {relatedServices.map((service) => {
                 const localized = t.services[service.id];
                 const unitText = service.unit === 'kg' ? t.common.perKg : t.common.perItem;
+                const detailRoute: AppRoute =
+                  service.id === 'laundry-kiloan'
+                    ? '/laundry-kiloan'
+                    : service.id === 'cuci-dan-setrika' || service.id === 'setrika-saja'
+                    ? '/cuci-setrika'
+                    : '/laundry-bed-cover-sprei';
                 return (
                   <a
                     key={service.id}
-                    href={`/booking?service=${service.id}`}
+                    href={detailRoute}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('/booking', { query: `service=${service.id}` });
+                      onNavigate(detailRoute);
                     }}
                     className="rounded-2xl border border-[#32143F]/10 bg-[#F7F6F8] p-5 hover:border-[#32143F]/30 transition-colors"
                   >
@@ -227,20 +233,20 @@ export function BlogArticlePage({
             </div>
             <div className="mt-4 flex flex-wrap gap-4 text-xs font-bold text-[#32143F]">
               <a
-                href="/services"
+                href="/layanan"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/services');
+                  onNavigate('/layanan');
                 }}
                 className="underline underline-offset-2 hover:text-[#4e2163]"
               >
                 {language === 'en' ? 'View all services' : 'Lihat semua layanan'}
               </a>
               <a
-                href="/pricing"
+                href="/harga"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate('/pricing');
+                  onNavigate('/harga');
                 }}
                 className="underline underline-offset-2 hover:text-[#4e2163]"
               >

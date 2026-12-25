@@ -89,13 +89,13 @@ function buildOrganizationAndBusinessNodes(): Array<Record<string, unknown>> {
     sameAs.push(BUSINESS_IDENTITY.googleBusinessProfileUrl);
   }
 
+  // Only include locality, region, and country (never invent or expose a streetAddress unless verified storefront).
   const address: Record<string, string> = {
     '@type': 'PostalAddress',
     addressLocality: 'Malang',
     addressRegion: BUSINESS_IDENTITY.serviceRegion,
     addressCountry: BUSINESS_IDENTITY.countryCode,
   };
-  // Only include streetAddress when an official walk-in storefront address is configured.
   if (BUSINESS_IDENTITY.officialOutletStreetAddress) {
     address.streetAddress = BUSINESS_IDENTITY.officialOutletStreetAddress;
   }
@@ -106,39 +106,38 @@ function buildOrganizationAndBusinessNodes(): Array<Record<string, unknown>> {
     '@id': `${CANONICAL_ORIGIN}/#organization`,
     name: BUSINESS_IDENTITY.brandName,
     alternateName: BUSINESS_IDENTITY.alternateNames,
-    url: CANONICAL_ORIGIN,
+    url: `${CANONICAL_ORIGIN}/`,
     logo: `${CANONICAL_ORIGIN}/favicon.svg`,
     telephone: BUSINESS_IDENTITY.whatsappE164,
     sameAs,
   };
 
+  // Deliberately omit openingHoursSpecification, aggregateRating, review, and unverified streetAddress.
   const localBusinessNode: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'DryCleaningOrLaundry',
     '@id': `${CANONICAL_ORIGIN}/#business`,
     name: BUSINESS_IDENTITY.brandName,
     alternateName: BUSINESS_IDENTITY.alternateNames,
-    url: CANONICAL_ORIGIN,
+    url: `${CANONICAL_ORIGIN}/`,
     image: `${CANONICAL_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`,
     telephone: BUSINESS_IDENTITY.whatsappE164,
     priceRange: BUSINESS_IDENTITY.priceRange,
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: BUSINESS_IDENTITY.openingHoursSpecification.dayOfWeek,
-        opens: BUSINESS_IDENTITY.openingHoursSpecification.opens,
-        closes: BUSINESS_IDENTITY.openingHoursSpecification.closes,
-      },
-    ],
     address,
-    areaServed: BUSINESS_IDENTITY.districts.map((district) => ({
-      '@type': 'AdministrativeArea',
-      name: `${district}, ${BUSINESS_IDENTITY.serviceAreaName}`,
-      containedInPlace: {
+    areaServed: [
+      {
         '@type': 'City',
-        name: BUSINESS_IDENTITY.serviceAreaName,
+        name: BUSINESS_IDENTITY.serviceAreaCountryLabel,
       },
-    })),
+      ...BUSINESS_IDENTITY.districts.map((district) => ({
+        '@type': 'AdministrativeArea',
+        name: `${district}, ${BUSINESS_IDENTITY.serviceAreaName}`,
+        containedInPlace: {
+          '@type': 'City',
+          name: BUSINESS_IDENTITY.serviceAreaCountryLabel,
+        },
+      })),
+    ],
     sameAs,
   };
 
@@ -147,12 +146,31 @@ function buildOrganizationAndBusinessNodes(): Array<Record<string, unknown>> {
     '@type': 'WebSite',
     '@id': `${CANONICAL_ORIGIN}/#website`,
     name: BUSINESS_IDENTITY.brandName,
-    url: CANONICAL_ORIGIN,
+    url: `${CANONICAL_ORIGIN}/`,
     inLanguage: ['id', 'en'],
     publisher: { '@id': `${CANONICAL_ORIGIN}/#organization` },
   };
 
   return [orgNode, localBusinessNode, websiteNode];
+}
+
+function buildWebPageNode(
+  title: string,
+  description: string,
+  canonicalUrl: string,
+  lang: SupportedLang
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    name: title,
+    description,
+    url: canonicalUrl,
+    inLanguage: lang,
+    isPartOf: { '@id': `${CANONICAL_ORIGIN}/#website` },
+    about: { '@id': `${CANONICAL_ORIGIN}/#business` },
+  };
 }
 
 function buildBreadcrumbSchema(
@@ -168,6 +186,45 @@ function buildBreadcrumbSchema(
       name: item.name,
       item: buildCanonicalUrl(item.path, lang),
     })),
+  };
+}
+
+function buildSingleServiceSchema(
+  serviceIds: string[],
+  schemaName: string,
+  schemaDescription: string,
+  canonicalUrl: string,
+  lang: SupportedLang
+): Record<string, unknown> {
+  const matched = orderedLaundryServices.filter(
+    (s) => serviceIds.includes(s.id) && s.available && s.price !== null
+  );
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: schemaName,
+    description: schemaDescription,
+    url: canonicalUrl,
+    serviceType: schemaName,
+    provider: { '@id': `${CANONICAL_ORIGIN}/#business` },
+    areaServed: {
+      '@type': 'City',
+      name: BUSINESS_IDENTITY.serviceAreaCountryLabel,
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: schemaName,
+      itemListElement: matched.map((service) => ({
+        '@type': 'Offer',
+        price: service.price,
+        priceCurrency: 'IDR',
+        unitText: service.unit === 'kg' ? 'kg' : 'item',
+        description:
+          lang === 'en'
+            ? `Excludes flat round-trip pickup & delivery Rp${additionalFees.pickupDelivery.toLocaleString('id-ID')} and service fee Rp${additionalFees.serviceFee.toLocaleString('id-ID')}.`
+            : `Belum termasuk Pickup & Delivery PP Rp${additionalFees.pickupDelivery.toLocaleString('id-ID')} dan Biaya Layanan Rp${additionalFees.serviceFee.toLocaleString('id-ID')}.`,
+      })),
+    },
   };
 }
 
@@ -187,6 +244,14 @@ function buildServicesSchema(lang: SupportedLang): Record<string, unknown> {
     'setrika-saja': 'Ironing Only Service Malang City',
   };
 
+  const urlMap: Record<string, string> = {
+    'laundry-kiloan': `${CANONICAL_ORIGIN}/laundry-kiloan`,
+    'cuci-dan-setrika': `${CANONICAL_ORIGIN}/cuci-setrika`,
+    'setrika-saja': `${CANONICAL_ORIGIN}/cuci-setrika`,
+    'bed-cover': `${CANONICAL_ORIGIN}/laundry-bed-cover-sprei`,
+    sprei: `${CANONICAL_ORIGIN}/laundry-bed-cover-sprei`,
+  };
+
   const available = orderedLaundryServices.filter((s) => s.available && s.price !== null);
   return {
     '@context': 'https://schema.org',
@@ -198,10 +263,11 @@ function buildServicesSchema(lang: SupportedLang): Record<string, unknown> {
       item: {
         '@type': 'Service',
         name: (lang === 'en' ? namesEn : namesId)[service.id] || service.id,
+        url: urlMap[service.id] || `${CANONICAL_ORIGIN}/layanan`,
         provider: { '@id': `${CANONICAL_ORIGIN}/#business` },
         areaServed: {
           '@type': 'City',
-          name: BUSINESS_IDENTITY.serviceAreaName,
+          name: BUSINESS_IDENTITY.serviceAreaCountryLabel,
         },
         offers: {
           '@type': 'Offer',
@@ -291,6 +357,7 @@ export function resolveSeoForRequest(
         hreflangs: buildHreflangAlternates(getBlogPath(article.slug)),
         jsonLd: [
           ...buildOrganizationAndBusinessNodes(),
+          buildWebPageNode(content.metaTitle, content.metaDescription, canonicalUrl, lang),
           buildBreadcrumbSchema(
             [
               { name: lang === 'en' ? 'Home' : 'Beranda', path: '/' },
@@ -311,12 +378,12 @@ export function resolveSeoForRequest(
             author: {
               '@type': 'Organization',
               name: article.authorName,
-              url: CANONICAL_ORIGIN,
+              url: `${CANONICAL_ORIGIN}/`,
             },
             publisher: { '@id': `${CANONICAL_ORIGIN}/#organization` },
             mainEntityOfPage: {
               '@type': 'WebPage',
-              '@id': canonicalUrl,
+              '@id': `${canonicalUrl}#webpage`,
             },
           },
         ],
@@ -333,9 +400,28 @@ export function resolveSeoForRequest(
     const localized = entry[lang];
     const hasTxParams = hasNoindexBookingParams(cleaned, search);
     const canonicalUrl = buildCanonicalUrl(entry.path, lang);
-    const jsonLd: Array<Record<string, unknown>> = [...buildOrganizationAndBusinessNodes()];
+    const jsonLd: Array<Record<string, unknown>> = [
+      ...buildOrganizationAndBusinessNodes(),
+      buildWebPageNode(localized.title, localized.description, canonicalUrl, lang),
+    ];
 
-    if (entry.path !== '/') {
+    const isServiceDetail =
+      entry.path === '/laundry-kiloan' ||
+      entry.path === '/cuci-setrika' ||
+      entry.path === '/laundry-bed-cover-sprei';
+
+    if (isServiceDetail) {
+      jsonLd.push(
+        buildBreadcrumbSchema(
+          [
+            { name: lang === 'en' ? 'Home' : 'Beranda', path: '/' },
+            { name: lang === 'en' ? 'Services' : 'Layanan', path: '/layanan' },
+            { name: localized.breadcrumb, path: entry.path },
+          ],
+          lang
+        )
+      );
+    } else if (entry.path !== '/') {
       jsonLd.push(
         buildBreadcrumbSchema(
           [
@@ -347,8 +433,40 @@ export function resolveSeoForRequest(
       );
     }
 
-    if (entry.path === '/services' || entry.path === '/pricing') {
+    if (entry.path === '/layanan' || entry.path === '/harga') {
       jsonLd.push(buildServicesSchema(lang));
+    }
+
+    if (entry.path === '/laundry-kiloan') {
+      jsonLd.push(
+        buildSingleServiceSchema(
+          ['laundry-kiloan'],
+          lang === 'en' ? 'Laundry by Weight Malang City' : 'Laundry Kiloan Malang Kota',
+          localized.description,
+          canonicalUrl,
+          lang
+        )
+      );
+    } else if (entry.path === '/cuci-setrika') {
+      jsonLd.push(
+        buildSingleServiceSchema(
+          ['cuci-dan-setrika', 'setrika-saja'],
+          lang === 'en' ? 'Wash and Iron Service Malang City' : 'Jasa Cuci Setrika Malang Kota',
+          localized.description,
+          canonicalUrl,
+          lang
+        )
+      );
+    } else if (entry.path === '/laundry-bed-cover-sprei') {
+      jsonLd.push(
+        buildSingleServiceSchema(
+          ['bed-cover', 'sprei'],
+          lang === 'en' ? 'Bed Cover and Bedsheet Laundry Malang City' : 'Laundry Bed Cover dan Sprei Malang Kota',
+          localized.description,
+          canonicalUrl,
+          lang
+        )
+      );
     }
 
     if (entry.path === '/' || entry.path === '/faq') {
@@ -581,7 +699,7 @@ export function injectSeoIntoHtml(
     updated = updated.replace('</head>', `${headBlock}\n  </head>`);
   }
 
-  const noscriptBlock = `<!-- SEO_NOSCRIPT_START --><noscript><main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;color:#32143F;"><h1>${escapeHtmlAttr(meta.noscriptHeading)}</h1><p>${escapeHtmlAttr(meta.noscriptSummary)}</p><nav aria-label="Navigasi Utama"><a href="/">Beranda</a> · <a href="/services">Layanan</a> · <a href="/pricing">Harga</a> · <a href="/how-it-works">Cara Kerja</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/about">Tentang Kami</a> · <a href="/contact">Kontak</a> · <a href="/booking">Pesan Laundry</a></nav></main></noscript><!-- SEO_NOSCRIPT_END -->`;
+  const noscriptBlock = `<!-- SEO_NOSCRIPT_START --><noscript><main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;color:#32143F;"><h1>${escapeHtmlAttr(meta.noscriptHeading)}</h1><p>${escapeHtmlAttr(meta.noscriptSummary)}</p><nav aria-label="Navigasi Utama"><a href="/">Beranda</a> · <a href="/layanan">Layanan</a> · <a href="/laundry-kiloan">Laundry Kiloan</a> · <a href="/cuci-setrika">Cuci Setrika</a> · <a href="/laundry-bed-cover-sprei">Bed Cover &amp; Sprei</a> · <a href="/harga">Harga</a> · <a href="/how-it-works">Cara Kerja</a> · <a href="/blog">Blog</a> · <a href="/faq">FAQ</a> · <a href="/tentang-kami">Tentang Kami</a> · <a href="/kontak">Kontak</a> · <a href="/booking">Pesan Laundry</a></nav></main></noscript><!-- SEO_NOSCRIPT_END -->`;
 
   const noscriptRegex = /<!-- SEO_NOSCRIPT_START -->[\s\S]*?<!-- SEO_NOSCRIPT_END -->/;
   if (noscriptRegex.test(updated)) {
